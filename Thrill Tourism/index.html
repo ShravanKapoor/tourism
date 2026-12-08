@@ -6,16 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thrill Tourism</title>
     <meta name="description"
-        content="Find Himalayan treks in Himachal Pradesh by difficulty, altitude and season, from Triund to Pin Parvati Pass.">
+        content="Find Himalayan treks across India, Nepal and Tibet by difficulty, altitude and season, and see every trailhead on a map.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
         integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
     <script defer src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"
         integrity="sha384-lFfU+kVPBF9H3h8c1O+KQNuTRX7dilL8RZiy/kxQiYulHvYCHv4z+eba37GD2qTC"
+        crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
         crossorigin="anonymous"></script>
     <script defer src="script.js"></script>
 </head>
@@ -31,11 +36,11 @@
             </a>
             <nav class="main-nav" id="mainNav" aria-label="Main">
                 <a href="#treks">Treks</a>
+                <a href="#map">Map</a>
                 <a href="#altitude">Altitude</a>
                 <a href="#seasons">Seasons</a>
                 <a href="#match">Trek match</a>
                 <a href="#notes">Trail notes</a>
-                <a href="#map">Map</a>
             </nav>
             <div class="header-actions">
                 <button type="button" class="btn btn-ghost js-near-me" aria-label="Sort treks by distance from me">
@@ -98,30 +103,31 @@
             </svg>
 
             <div class="wrap hero-content">
-                <p class="eyebrow hero-eyebrow">Himalayan treks · Himachal Pradesh</p>
+                <p class="eyebrow hero-eyebrow">Himalayan treks · India, Nepal &amp; Tibet</p>
                 <h1 class="hero-title" id="heroTitle">
                     <span class="word" style="--i:0">Walk</span> <span class="word" style="--i:1">above</span>
                     <span class="word" style="--i:2">the</span> <span class="word accent" style="--i:3">clouds.</span>
                 </h1>
-                <p class="hero-lede">Find your next trail by altitude, days and season, from a weekend ridge walk to
-                    a glacier crossing at 5,319&nbsp;m. Talk to hosts and guides directly, with no commission.</p>
+                <p class="hero-lede">From a weekend ridge walk above Dharamshala to the 5,630&nbsp;m Drolma La on the
+                    Kailash kora. Find treks in Kashmir, Ladakh, Zanskar, Spiti, Himachal, Uttarakhand, Sikkim, Nepal
+                    and Tibet by altitude, days and season, and see every trailhead on the map.</p>
                 <div class="hero-ctas">
                     <a href="#treks" class="btn btn-signal btn-lg">Find your trek <i class="bi bi-arrow-down"
                             aria-hidden="true"></i></a>
-                    <a href="#match" class="btn btn-glass btn-lg">Take the trek match</a>
+                    <a href="#map" class="btn btn-glass btn-lg"><i class="bi bi-map" aria-hidden="true"></i> Open the trail map</a>
                 </div>
                 <dl class="hero-stats">
                     <div>
                         <dt>Treks</dt>
-                        <dd><span class="count" data-to="12">12</span></dd>
+                        <dd><span class="count" id="statTreks" data-to="41">41</span></dd>
                     </div>
                     <div>
                         <dt>Highest pass</dt>
-                        <dd><span class="count" data-to="5319">5,319</span> m</dd>
+                        <dd><span class="count" id="statHigh" data-to="5630">5,630</span> m</dd>
                     </div>
                     <div>
-                        <dt>Trail days</dt>
-                        <dd>1–<span class="count" data-to="11">11</span></dd>
+                        <dt>Regions</dt>
+                        <dd><span class="count" id="statRegions" data-to="9">9</span></dd>
                     </div>
                 </dl>
             </div>
@@ -134,8 +140,8 @@
                 <div class="section-head">
                     <p class="eyebrow">Trek finder</p>
                     <h2 id="treksTitle">Choose your trail</h2>
-                    <p class="section-lede">Filter by how hard, how long and when you want to go. Click a trek for
-                        its route, season and packing list.</p>
+                    <p class="section-lede">Filter by region, how hard, how long and when you want to go. Click a
+                        trek for its route, season, permits and packing list.</p>
                 </div>
 
                 <form class="finder" id="finder" role="search" aria-label="Filter treks">
@@ -143,7 +149,7 @@
                         <label for="search">Search</label>
                         <div class="input-icon">
                             <i class="bi bi-search" aria-hidden="true"></i>
-                            <input type="search" id="search" placeholder="Trek, valley or village" autocomplete="off">
+                            <input type="search" id="search" placeholder="Trek, region or village" autocomplete="off">
                         </div>
                     </div>
                     <fieldset class="field">
@@ -156,8 +162,8 @@
                         </div>
                     </fieldset>
                     <div class="field">
-                        <label for="maxDays">Up to <output id="maxDaysOut" for="maxDays">11</output> days</label>
-                        <input type="range" id="maxDays" min="1" max="11" value="11" step="1">
+                        <label for="maxDays">Up to <output id="maxDaysOut" for="maxDays">14</output> days</label>
+                        <input type="range" id="maxDays" min="1" max="14" value="14" step="1">
                     </div>
                     <div class="field">
                         <label for="month">Month</label>
@@ -210,6 +216,35 @@
             </div>
         </section>
 
+        <!-- Trail map -->
+        <section class="section section-mist" id="map" aria-labelledby="mapTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Trail map</p>
+                    <h2 id="mapTitle">Every trek, from Kashmir to Tibet</h2>
+                    <p class="section-lede" id="mapCaption" aria-live="polite">Pick a region, or click a pin for the
+                        trek.</p>
+                </div>
+                <div class="area-chips" id="areaChips" role="group" aria-label="Zoom to a region"></div>
+                <div class="map-layout">
+                    <div class="map-frame">
+                        <div class="trek-map" id="trekMap" role="region" aria-label="Map of the treks"></div>
+                        <ul class="map-legend" aria-label="Pin colours">
+                            <li><span class="dot easy" aria-hidden="true"></span>Easy</li>
+                            <li><span class="dot moderate" aria-hidden="true"></span>Moderate</li>
+                            <li><span class="dot hard" aria-hidden="true"></span>Hard</li>
+                        </ul>
+                    </div>
+                    <div class="map-side">
+                        <p class="map-count" id="mapCount"></p>
+                        <ul class="map-list" id="mapList"></ul>
+                    </div>
+                </div>
+                <p class="map-note">The map follows the finder's filters. Pins mark each trek's main destination and
+                    are approximate.</p>
+            </div>
+        </section>
+
         <!-- Altitude chart -->
         <section class="section section-dark" id="altitude" aria-labelledby="altitudeTitle">
             <div class="wrap">
@@ -219,11 +254,12 @@
                     <p class="section-lede">Each peak is a trek's highest point. Above about 2,500 m some people get
                         altitude sickness, so plan rest days and go up slowly.</p>
                 </div>
+                <div class="chart-tabs" id="chartTabs" role="group" aria-label="Show treks in"></div>
                 <div class="chart-wrap">
                     <svg class="alt-chart" id="altChart" role="img" aria-labelledby="altChartTitle"></svg>
                     <div class="chart-tip" id="chartTip" hidden></div>
                 </div>
-                <p class="chart-note">Heights are approximate. Tap a peak to open that trek.</p>
+                <p class="chart-note">Heights are approximate. Tap a peak to open that trek; scroll sideways to see them all.</p>
             </div>
         </section>
 
@@ -249,7 +285,7 @@
                 <div class="section-head">
                     <p class="eyebrow">Trek match</p>
                     <h2 id="matchTitle">Not sure where to start?</h2>
-                    <p class="section-lede">Answer three questions and we'll suggest a trail.</p>
+                    <p class="section-lede">Answer four questions and we'll suggest a trail.</p>
                 </div>
                 <div class="quiz" id="quiz">
                     <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
@@ -277,9 +313,10 @@
                     <details class="note">
                         <summary><i class="bi bi-cloud-rain-heavy" aria-hidden="true"></i> Weather and monsoon
                         </summary>
-                        <p>July and August bring heavy rain and landslides to most of Himachal. Rain-shadow routes
-                            such as Hampta Pass and Pin Parvati are the usual monsoon choices. Start early in the
-                            day, since afternoons often bring cloud and storms.</p>
+                        <p>July and August bring heavy rain and landslides to Uttarakhand, Himachal, Sikkim and
+                            Nepal. The rain-shadow regions, Ladakh, Zanskar, Spiti and Tibet, are at their best then.
+                            Nepal and Sikkim are busiest in spring and autumn. Start early in the day, since
+                            afternoons often bring cloud and storms.</p>
                     </details>
                     <details class="note">
                         <summary><i class="bi bi-backpack" aria-hidden="true"></i> What to pack</summary>
@@ -294,29 +331,12 @@
                     </details>
                     <details class="note">
                         <summary><i class="bi bi-person-badge" aria-hidden="true"></i> Guides and permits</summary>
-                        <p>For high passes and glacier crossings, go with a registered local guide. Some areas,
-                            such as national parks and the higher passes, need forest department permits, so check
-                            before you go.</p>
+                        <p>For high passes and glacier crossings, go with a registered local guide. National parks
+                            need permits; border areas of Ladakh, Spiti and Sikkim need Inner Line or Restricted Area
+                            Permits; Nepal requires park permits and, for most foreign trekkers, a licensed guide; and
+                            Tibet can only be visited on a guided tour with a Tibet Travel Permit. Each trek lists
+                            what to check.</p>
                     </details>
-                </div>
-            </div>
-        </section>
-
-        <!-- Map -->
-        <section class="section section-mist" id="map" aria-labelledby="mapTitle">
-            <div class="wrap">
-                <div class="section-head">
-                    <p class="eyebrow">Map</p>
-                    <h2 id="mapTitle">Where the trails start</h2>
-                    <p class="section-lede" id="mapCaption" aria-live="polite">Pick a trek to see its trailhead.</p>
-                </div>
-                <div class="map-layout">
-                    <div class="map-frame">
-                        <iframe id="mapFrame" title="Map of the selected trek"
-                            src="https://maps.google.com/maps?q=Himachal%20Pradesh&amp;z=7&amp;output=embed"
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                    </div>
-                    <ul class="map-list" id="mapList"></ul>
                 </div>
             </div>
         </section>
@@ -365,6 +385,9 @@
 
             <h3>Best months</h3>
             <div class="season-strip season-strip-lg" id="dlgSeason"></div>
+
+            <h3>Permits and access</h3>
+            <p class="dlg-permit" id="dlgPermit"></p>
 
             <h3>Packing checklist <span class="pack-count" id="packCount"></span></h3>
             <div class="pack-bar" aria-hidden="true"><span id="packBar"></span></div>

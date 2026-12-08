@@ -1,5 +1,6 @@
-/* Thrill Tourism: trek finder, altitude chart, season planner, trek match,
-   map and trek details. Animations use Motion (motion.dev) when it has
+/* Thrill Tourism: trek finder, trail map, altitude chart, season planner,
+   trek match and trek details for treks across the Indian Himalaya, Nepal
+   and Tibet. Animations use Motion (motion.dev) when it has
    loaded and the visitor hasn't asked for reduced motion. */
 
 /* ======================================================================
@@ -8,124 +9,402 @@
    months: 1 = January … 12 = December, the usual trekking window.
    ====================================================================== */
 const TREKS = [
-    {
-        id: 'triund', name: 'Triund', short: 'Triund',
-        region: 'Dharamshala', base: 'McLeod Ganj', mapQuery: 'Triund, Himachal Pradesh',
-        lat: 32.259, lng: 76.355, maxAlt: 2850, days: 2, km: 18, difficulty: 'easy',
-        months: [3, 4, 5, 6, 9, 10, 11, 12], tags: ['ridge', 'meadow'],
-        route: ['McLeod Ganj', 'Galu Devi Temple', 'Magic View Café', 'Triund ridge'],
-        summary: 'A short, steep climb to a grassy ridge facing the Dhauladhar range. The classic first overnight trek in Himachal.'
-    },
-    {
-        id: 'kareri-lake', name: 'Kareri Lake', short: 'Kareri',
-        region: 'Dharamshala', base: 'Kareri village', mapQuery: 'Kareri Lake, Himachal Pradesh',
-        lat: 32.318, lng: 76.28, maxAlt: 2934, days: 3, km: 26, difficulty: 'easy',
-        months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'forest'],
-        route: ['Kareri village', 'Reoti', 'Kareri Lake'],
-        summary: 'Follows a mountain stream through oak and pine forest to a shallow lake fed by Dhauladhar snowmelt.'
-    },
-    {
-        id: 'prashar-lake', name: 'Prashar Lake', short: 'Prashar',
-        region: 'Mandi', base: 'Baggi', mapQuery: 'Prashar Lake, Mandi',
-        lat: 31.754, lng: 77.101, maxAlt: 2730, days: 2, km: 16, difficulty: 'easy',
-        months: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12], tags: ['lake', 'temple'],
-        route: ['Baggi', 'Forest trail', 'Prashar Lake'],
-        summary: 'A meadow lake with a floating island and a three-tiered pagoda temple, with views over the Dhauladhar and Pir Panjal. Good in winter snow too.'
-    },
-    {
-        id: 'serolsar-lake', name: 'Jalori Pass to Serolsar Lake', short: 'Serolsar',
-        region: 'Tirthan & Banjar', base: 'Jalori Pass', mapQuery: 'Jalori Pass, Himachal Pradesh',
-        lat: 31.53, lng: 77.37, maxAlt: 3120, days: 1, km: 10, difficulty: 'easy',
-        months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'forest'],
-        route: ['Jalori Pass', 'Oak forest trail', 'Serolsar Lake'],
-        summary: 'A gentle day walk from the top of Jalori Pass through oak forest to a small sacred lake.'
-    },
-    {
-        id: 'kheerganga', name: 'Kheerganga', short: 'Kheerganga',
-        region: 'Parvati Valley', base: 'Barshaini', mapQuery: 'Kheerganga, Himachal Pradesh',
-        lat: 31.996, lng: 77.51, maxAlt: 2960, days: 2, km: 24, difficulty: 'easy',
-        months: [4, 5, 6, 9, 10, 11], tags: ['hot-spring', 'meadow'],
-        route: ['Barshaini', 'Nakthan', 'Rudranag waterfall', 'Kheerganga'],
-        summary: 'Village and forest trails up the Parvati Valley to open meadows with a natural hot spring at the top.'
-    },
-    {
-        id: 'churdhar', name: 'Churdhar Peak', short: 'Churdhar',
-        region: 'Near Shimla', base: 'Nohradhar', mapQuery: 'Churdhar, Himachal Pradesh',
-        lat: 30.87, lng: 77.46, maxAlt: 3647, days: 2, km: 36, difficulty: 'moderate',
-        months: [4, 5, 6, 9, 10, 11], tags: ['summit', 'temple'],
-        route: ['Nohradhar', 'Jamnala', 'Teesri', 'Churdhar summit'],
-        summary: 'The highest peak of the outer Himalaya, topped by a Shirgul Maharaj shrine. The closest big summit to Shimla and Chandigarh.'
-    },
-    {
-        id: 'chandrakhani-pass', name: 'Chandrakhani Pass', short: 'Chandrakhani',
-        region: 'Kullu Valley', base: 'Rumsu', mapQuery: 'Chandrakhani Pass, Himachal Pradesh',
-        lat: 32.09, lng: 77.24, maxAlt: 3660, days: 3, km: 22, difficulty: 'moderate',
-        months: [5, 6, 9, 10], tags: ['pass', 'ridge'],
-        route: ['Naggar', 'Rumsu', 'Chandrakhani Pass', 'Malana'],
-        summary: 'A ridge walk above Naggar with wide views of the Pir Panjal and Parvati ranges, descending to the village of Malana.'
-    },
-    {
-        id: 'beas-kund', name: 'Beas Kund', short: 'Beas Kund',
-        region: 'Manali', base: 'Solang', mapQuery: 'Beas Kund, Himachal Pradesh',
-        lat: 32.37, lng: 77.08, maxAlt: 3700, days: 3, km: 16, difficulty: 'moderate',
-        months: [5, 6, 9, 10], tags: ['lake', 'glacier'],
-        route: ['Solang', 'Dhundi', 'Bakarthach', 'Beas Kund'],
-        summary: 'The glacial source of the Beas river, in a bowl beneath Hanuman Tibba and the Seven Sisters peaks.'
-    },
-    {
-        id: 'bhrigu-lake', name: 'Bhrigu Lake', short: 'Bhrigu',
-        region: 'Manali', base: 'Gulaba', mapQuery: 'Bhrigu Lake, Himachal Pradesh',
-        lat: 32.285, lng: 77.226, maxAlt: 4235, days: 4, km: 26, difficulty: 'moderate',
-        months: [5, 6, 9, 10], tags: ['lake', 'meadow'],
-        route: ['Gulaba', 'Jonker Thatch', 'Rola Kholi', 'Bhrigu Lake'],
-        summary: 'Wide alpine meadows climb to a high lake that often stays frozen into early summer.'
-    },
-    {
-        id: 'hampta-pass', name: 'Hampta Pass', short: 'Hampta',
-        region: 'Manali', base: 'Jobra', mapQuery: 'Hampta Pass, Himachal Pradesh',
-        lat: 32.26, lng: 77.36, maxAlt: 4270, days: 5, km: 26, difficulty: 'moderate',
-        months: [6, 7, 8, 9], tags: ['pass', 'valley'],
-        route: ['Jobra', 'Chika', 'Balu ka Ghera', 'Hampta Pass', 'Shea Goru', 'Chatru'],
-        summary: 'A crossover from the green Kullu valley into the stark rain-shadow desert of Lahaul. One of the few treks that works in the monsoon.'
-    },
-    {
-        id: 'indrahar-pass', name: 'Indrahar Pass', short: 'Indrahar',
-        region: 'Dharamshala', base: 'McLeod Ganj', mapQuery: 'Indrahar Pass, Himachal Pradesh',
-        lat: 32.33, lng: 76.38, maxAlt: 4342, days: 4, km: 35, difficulty: 'hard',
-        months: [5, 6, 9, 10], tags: ['pass', 'ridge'],
-        route: ['McLeod Ganj', 'Triund', 'Lahesh Caves', 'Indrahar Pass'],
-        summary: 'Carries on past Triund over boulder fields to a pass on the Dhauladhar crest, looking down into the Chamba valley.'
-    },
-    {
-        id: 'pin-parvati-pass', name: 'Pin Parvati Pass', short: 'Pin Parvati',
-        region: 'Parvati Valley', base: 'Barshaini', mapQuery: 'Pin Parvati Pass, Himachal Pradesh',
-        lat: 31.95, lng: 77.83, maxAlt: 5319, days: 11, km: 110, difficulty: 'hard',
-        months: [7, 8, 9], tags: ['pass', 'glacier'],
-        route: ['Barshaini', 'Kheerganga', 'Tunda Bhuj', 'Thakur Kuan', 'Odi Thach', 'Mantalai Lake', 'Pin Parvati Pass', 'Mud'],
-        summary: 'A long, expedition-style crossing from the Parvati Valley over glaciers into the Pin Valley of Spiti. For experienced trekkers with a guide.'
-    }
+    ...inArea('Himachal Pradesh', 'India', [
+        {
+            id: 'triund', name: 'Triund', short: 'Triund',
+            region: 'Dharamshala', base: 'McLeod Ganj', mapQuery: 'Triund, Himachal Pradesh',
+            lat: 32.259, lng: 76.355, maxAlt: 2850, days: 2, km: 18, difficulty: 'easy',
+            months: [3, 4, 5, 6, 9, 10, 11, 12], tags: ['ridge', 'meadow'],
+            route: ['McLeod Ganj', 'Galu Devi Temple', 'Magic View Café', 'Triund ridge'],
+            summary: 'A short, steep climb to a grassy ridge facing the Dhauladhar range. The classic first overnight trek in Himachal.'
+        },
+        {
+            id: 'kareri-lake', name: 'Kareri Lake', short: 'Kareri',
+            region: 'Dharamshala', base: 'Kareri village', mapQuery: 'Kareri Lake, Himachal Pradesh',
+            lat: 32.318, lng: 76.28, maxAlt: 2934, days: 3, km: 26, difficulty: 'easy',
+            months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'forest'],
+            route: ['Kareri village', 'Reoti', 'Kareri Lake'],
+            summary: 'Follows a mountain stream through oak and pine forest to a shallow lake fed by Dhauladhar snowmelt.'
+        },
+        {
+            id: 'prashar-lake', name: 'Prashar Lake', short: 'Prashar',
+            region: 'Mandi', base: 'Baggi', mapQuery: 'Prashar Lake, Mandi',
+            lat: 31.754, lng: 77.101, maxAlt: 2730, days: 2, km: 16, difficulty: 'easy',
+            months: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12], tags: ['lake', 'temple'],
+            route: ['Baggi', 'Forest trail', 'Prashar Lake'],
+            summary: 'A meadow lake with a floating island and a three-tiered pagoda temple, with views over the Dhauladhar and Pir Panjal. Good in winter snow too.'
+        },
+        {
+            id: 'serolsar-lake', name: 'Jalori Pass to Serolsar Lake', short: 'Serolsar',
+            region: 'Tirthan & Banjar', base: 'Jalori Pass', mapQuery: 'Jalori Pass, Himachal Pradesh',
+            lat: 31.53, lng: 77.37, maxAlt: 3120, days: 1, km: 10, difficulty: 'easy',
+            months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'forest'],
+            route: ['Jalori Pass', 'Oak forest trail', 'Serolsar Lake'],
+            summary: 'A gentle day walk from the top of Jalori Pass through oak forest to a small sacred lake.'
+        },
+        {
+            id: 'kheerganga', name: 'Kheerganga', short: 'Kheerganga',
+            region: 'Parvati Valley', base: 'Barshaini', mapQuery: 'Kheerganga, Himachal Pradesh',
+            lat: 31.996, lng: 77.51, maxAlt: 2960, days: 2, km: 24, difficulty: 'easy',
+            months: [4, 5, 6, 9, 10, 11], tags: ['hot-spring', 'meadow'],
+            route: ['Barshaini', 'Nakthan', 'Rudranag waterfall', 'Kheerganga'],
+            summary: 'Village and forest trails up the Parvati Valley to open meadows with a natural hot spring at the top.'
+        },
+        {
+            id: 'churdhar', name: 'Churdhar Peak', short: 'Churdhar',
+            region: 'Near Shimla', base: 'Nohradhar', mapQuery: 'Churdhar, Himachal Pradesh',
+            lat: 30.87, lng: 77.46, maxAlt: 3647, days: 2, km: 36, difficulty: 'moderate',
+            months: [4, 5, 6, 9, 10, 11], tags: ['summit', 'temple'],
+            route: ['Nohradhar', 'Jamnala', 'Teesri', 'Churdhar summit'],
+            summary: 'The highest peak of the outer Himalaya, topped by a Shirgul Maharaj shrine. The closest big summit to Shimla and Chandigarh.'
+        },
+        {
+            id: 'chandrakhani-pass', name: 'Chandrakhani Pass', short: 'Chandrakhani',
+            region: 'Kullu Valley', base: 'Rumsu', mapQuery: 'Chandrakhani Pass, Himachal Pradesh',
+            lat: 32.09, lng: 77.24, maxAlt: 3660, days: 3, km: 22, difficulty: 'moderate',
+            months: [5, 6, 9, 10], tags: ['pass', 'ridge'],
+            route: ['Naggar', 'Rumsu', 'Chandrakhani Pass', 'Malana'],
+            summary: 'A ridge walk above Naggar with wide views of the Pir Panjal and Parvati ranges, descending to the village of Malana.'
+        },
+        {
+            id: 'beas-kund', name: 'Beas Kund', short: 'Beas Kund',
+            region: 'Manali', base: 'Solang', mapQuery: 'Beas Kund, Himachal Pradesh',
+            lat: 32.37, lng: 77.08, maxAlt: 3700, days: 3, km: 16, difficulty: 'moderate',
+            months: [5, 6, 9, 10], tags: ['lake', 'glacier'],
+            route: ['Solang', 'Dhundi', 'Bakarthach', 'Beas Kund'],
+            summary: 'The glacial source of the Beas river, in a bowl beneath Hanuman Tibba and the Seven Sisters peaks.'
+        },
+        {
+            id: 'bhrigu-lake', name: 'Bhrigu Lake', short: 'Bhrigu',
+            region: 'Manali', base: 'Gulaba', mapQuery: 'Bhrigu Lake, Himachal Pradesh',
+            lat: 32.285, lng: 77.226, maxAlt: 4235, days: 4, km: 26, difficulty: 'moderate',
+            months: [5, 6, 9, 10], tags: ['lake', 'meadow'],
+            route: ['Gulaba', 'Jonker Thatch', 'Rola Kholi', 'Bhrigu Lake'],
+            summary: 'Wide alpine meadows climb to a high lake that often stays frozen into early summer.'
+        },
+        {
+            id: 'hampta-pass', name: 'Hampta Pass', short: 'Hampta',
+            region: 'Manali', base: 'Jobra', mapQuery: 'Hampta Pass, Himachal Pradesh',
+            lat: 32.26, lng: 77.36, maxAlt: 4270, days: 5, km: 26, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['pass', 'valley'],
+            route: ['Jobra', 'Chika', 'Balu ka Ghera', 'Hampta Pass', 'Shea Goru', 'Chatru'],
+            summary: 'A crossover from the green Kullu valley into the stark rain-shadow desert of Lahaul. One of the few treks that works in the monsoon.'
+        },
+        {
+            id: 'indrahar-pass', name: 'Indrahar Pass', short: 'Indrahar',
+            region: 'Dharamshala', base: 'McLeod Ganj', mapQuery: 'Indrahar Pass, Himachal Pradesh',
+            lat: 32.33, lng: 76.38, maxAlt: 4342, days: 4, km: 35, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['pass', 'ridge'],
+            route: ['McLeod Ganj', 'Triund', 'Lahesh Caves', 'Indrahar Pass'],
+            summary: 'Carries on past Triund over boulder fields to a pass on the Dhauladhar crest, looking down into the Chamba valley.'
+        },
+        {
+            id: 'pin-parvati-pass', name: 'Pin Parvati Pass', short: 'Pin Parvati',
+            region: 'Parvati Valley', base: 'Barshaini', mapQuery: 'Pin Parvati Pass, Himachal Pradesh',
+            lat: 31.95, lng: 77.83, maxAlt: 5319, days: 11, km: 110, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'glacier'],
+            route: ['Barshaini', 'Kheerganga', 'Tunda Bhuj', 'Thakur Kuan', 'Odi Thach', 'Mantalai Lake', 'Pin Parvati Pass', 'Mud'],
+            summary: 'A long, expedition-style crossing from the Parvati Valley over glaciers into the Pin Valley of Spiti. For experienced trekkers with a guide.'
+        }
+    ]),
+
+    ...inArea('Uttarakhand', 'India', [
+        {
+            id: 'kedarkantha', name: 'Kedarkantha', short: 'Kedarkantha',
+            region: 'Uttarkashi', base: 'Sankri', mapQuery: 'Kedarkantha, Uttarakhand',
+            lat: 31.023, lng: 78.171, maxAlt: 3800, days: 5, km: 20, difficulty: 'easy',
+            months: [12, 1, 2, 3, 4], tags: ['summit', 'forest'],
+            route: ['Sankri', 'Juda ka Talab', 'Kedarkantha Base', 'Kedarkantha summit'],
+            summary: 'The best-known winter trek in India: pine forest, a frozen pond and a short summit push with a view over Swargarohini and Bandarpoonch.'
+        },
+        {
+            id: 'har-ki-dun', name: 'Har Ki Dun', short: 'Har Ki Dun',
+            region: 'Uttarkashi', base: 'Sankri', mapQuery: 'Har Ki Dun, Uttarakhand',
+            lat: 31.148, lng: 78.419, maxAlt: 3566, days: 7, km: 47, difficulty: 'moderate',
+            months: [4, 5, 6, 9, 10, 11], tags: ['valley', 'meadow'],
+            route: ['Sankri', 'Taluka', 'Osla', 'Kalkattiyadhar', 'Har Ki Dun'],
+            summary: 'A cradle-shaped valley below the Swargarohini peaks, reached through old wooden villages along the Supin river.'
+        },
+        {
+            id: 'valley-of-flowers', name: 'Valley of Flowers', short: 'V. of Flowers',
+            region: 'Chamoli', base: 'Govindghat', mapQuery: 'Valley of Flowers National Park',
+            lat: 30.728, lng: 79.605, maxAlt: 3658, days: 4, km: 38, difficulty: 'easy',
+            months: [7, 8, 9], tags: ['meadow', 'valley', 'temple'],
+            route: ['Govindghat', 'Ghangaria', 'Valley of Flowers', 'Hemkund Sahib (optional, 4,329 m)'],
+            summary: 'A UNESCO World Heritage valley that bursts into hundreds of kinds of wildflower during the monsoon. Hemkund Sahib lake is a steep side trip.'
+        },
+        {
+            id: 'brahmatal', name: 'Brahmatal', short: 'Brahmatal',
+            region: 'Chamoli', base: 'Lohajung', mapQuery: 'Brahmatal, Uttarakhand',
+            lat: 30.152, lng: 79.627, maxAlt: 3734, days: 6, km: 24, difficulty: 'moderate',
+            months: [12, 1, 2, 3], tags: ['lake', 'ridge'],
+            route: ['Lohajung', 'Bekaltal', 'Brahmatal lake', 'Brahmatal top'],
+            summary: 'A winter ridge walk past two frozen lakes, facing Trishul and Nanda Ghunti the whole way.'
+        },
+        {
+            id: 'chandrashila', name: 'Tungnath & Chandrashila', short: 'Chandrashila',
+            region: 'Rudraprayag', base: 'Chopta', mapQuery: 'Chandrashila, Uttarakhand',
+            lat: 30.493, lng: 79.218, maxAlt: 4000, days: 2, km: 10, difficulty: 'easy',
+            months: [3, 4, 5, 6, 9, 10, 11, 12], tags: ['summit', 'temple'],
+            route: ['Chopta', 'Tungnath temple', 'Chandrashila summit'],
+            summary: 'A paved path to Tungnath, the highest Shiva temple in the world, then a short scramble to a 4,000 m summit facing Nanda Devi and Chaukhamba.'
+        },
+        {
+            id: 'dayara-bugyal', name: 'Dayara Bugyal', short: 'Dayara',
+            region: 'Uttarkashi', base: 'Raithal', mapQuery: 'Dayara Bugyal, Uttarakhand',
+            lat: 30.852, lng: 78.553, maxAlt: 3408, days: 4, km: 21, difficulty: 'easy',
+            months: [10, 11, 12, 1, 2, 3, 4, 5], tags: ['meadow', 'forest'],
+            route: ['Raithal', 'Gui', 'Dayara Bugyal', 'Bakaria Top'],
+            summary: 'Some of the widest high meadows in India, green in autumn and deep in snow in winter, with the Gangotri peaks on the skyline.'
+        }
+    ]),
+
+    ...inArea('Kashmir', 'India', [
+        {
+            id: 'kashmir-great-lakes', name: 'Kashmir Great Lakes', short: 'Great Lakes',
+            region: 'Sonamarg', base: 'Sonamarg', mapQuery: 'Gadsar Lake, Kashmir',
+            lat: 34.402, lng: 75.067, maxAlt: 4200, days: 7, km: 75, difficulty: 'moderate',
+            months: [7, 8, 9], tags: ['lake', 'pass', 'meadow'],
+            route: ['Sonamarg', 'Nichnai', 'Vishansar Lake', 'Gadsar Pass', 'Satsar', 'Gangabal', 'Naranag'],
+            summary: 'Seven alpine lakes, three passes and endless meadows. Often called the most beautiful trek in India.'
+        },
+        {
+            id: 'tarsar-marsar', name: 'Tarsar Marsar', short: 'Tarsar',
+            region: 'Pahalgam', base: 'Aru', mapQuery: 'Tarsar Lake, Kashmir',
+            lat: 34.143, lng: 75.153, maxAlt: 4000, days: 7, km: 48, difficulty: 'moderate',
+            months: [7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Aru', 'Lidderwat', 'Shekwas', 'Tarsar Lake', 'Sundersar Lake', 'Marsar viewpoint'],
+            summary: 'Twin turquoise lakes above the Lidder valley, with easy riverside camps in between.'
+        }
+    ]),
+
+    ...inArea('Ladakh', 'India', [
+        {
+            id: 'markha-valley', name: 'Markha Valley', short: 'Markha',
+            region: 'Hemis National Park', base: 'Chilling', mapQuery: 'Markha, Ladakh',
+            lat: 33.84, lng: 77.47, maxAlt: 5260, days: 7, km: 75, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['pass', 'valley', 'temple'],
+            route: ['Chilling', 'Skiu', 'Markha', 'Hankar', 'Nimaling', 'Kongmaru La', 'Chogdo'],
+            summary: 'The classic Ladakh trek: river crossings, gompas and homestays, then the 5,260 m Kongmaru La below Kang Yatse.'
+        },
+        {
+            id: 'sham-valley', name: 'Sham Valley', short: 'Sham Valley',
+            region: 'Lower Ladakh', base: 'Likir', mapQuery: 'Hemis Shukpachan, Ladakh',
+            lat: 34.27, lng: 77.2, maxAlt: 3874, days: 3, km: 25, difficulty: 'easy',
+            months: [4, 5, 6, 7, 8, 9, 10], tags: ['valley', 'temple'],
+            route: ['Likir', 'Yangthang', 'Hemis Shukpachan', 'Temisgam'],
+            summary: 'The "baby trek" of Ladakh: low passes between monastery villages with homestays every night. A good way to acclimatise.'
+        },
+        {
+            id: 'rumtse-tso-moriri', name: 'Rumtse to Tso Moriri', short: 'Tso Moriri',
+            region: 'Changthang', base: 'Rumtse', mapQuery: 'Tso Moriri, Ladakh',
+            lat: 32.9, lng: 78.31, maxAlt: 5400, days: 8, km: 90, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['lake', 'pass'],
+            route: ['Rumtse', 'Kyamar', 'Tisaling', 'Pangunagu (Tso Kar)', 'Nuruchan', 'Gyama', 'Korzok, Tso Moriri'],
+            summary: 'A high, remote crossing of the Changthang plateau past nomad camps and wild asses to the deep blue Tso Moriri.'
+        }
+    ]),
+
+    ...inArea('Zanskar', 'India', [
+        {
+            id: 'chadar', name: 'Chadar (frozen river)', short: 'Chadar',
+            region: 'Zanskar gorge', base: 'Leh', mapQuery: 'Nerak, Zanskar',
+            lat: 33.78, lng: 77.1, maxAlt: 3400, days: 8, km: 62, difficulty: 'hard',
+            months: [1, 2], tags: ['river', 'valley'],
+            route: ['Leh (acclimatise)', 'Shingra Koma', 'Tibb cave', 'Nerak frozen waterfall'],
+            summary: 'A walk on the frozen Zanskar river through a deep gorge at -20 °C, sleeping in caves and tents. Only possible in the coldest weeks.'
+        },
+        {
+            id: 'shingo-la', name: 'Darcha to Padum over Shingo La', short: 'Shingo La',
+            region: 'Lahaul to Zanskar', base: 'Darcha', mapQuery: 'Shingo La',
+            lat: 32.86, lng: 77.27, maxAlt: 5091, days: 9, km: 120, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'temple', 'valley'],
+            route: ['Darcha', 'Palamo', 'Zanskar Sumdo', 'Lakhang', 'Shingo La', 'Kargyak', 'Purne', 'Phugtal Monastery', 'Padum'],
+            summary: 'An old trade route from Lahaul into the heart of Zanskar, passing Phugtal, a monastery built into a cliff cave.'
+        }
+    ]),
+
+    ...inArea('Spiti', 'India', [
+        {
+            id: 'pin-bhaba-pass', name: 'Pin Bhaba Pass', short: 'Pin Bhaba',
+            region: 'Kinnaur to Pin Valley', base: 'Kafnu', mapQuery: 'Pin Bhaba Pass',
+            lat: 31.88, lng: 78.01, maxAlt: 4915, days: 6, km: 50, difficulty: 'hard',
+            months: [6, 7, 8, 9], tags: ['pass', 'valley'],
+            route: ['Kafnu', 'Mulling', 'Karah', 'Phutsirang', 'Pin Bhaba Pass', 'Mud'],
+            summary: 'A dramatic crossover from the green forests of Kinnaur to the bare, colourful desert of the Pin Valley.'
+        },
+        {
+            id: 'dhankar-lake', name: 'Dhankar Lake', short: 'Dhankar',
+            region: 'Spiti Valley', base: 'Dhankar', mapQuery: 'Dhankar Lake, Spiti',
+            lat: 32.093, lng: 78.222, maxAlt: 4140, days: 1, km: 5, difficulty: 'easy',
+            months: [5, 6, 7, 8, 9, 10], tags: ['lake', 'temple'],
+            route: ['Dhankar Monastery', 'Dhankar Lake'],
+            summary: 'A short, breathless climb from a cliff-top monastery to a small lake facing the Manirang peaks. Best after a few days in Spiti.'
+        },
+        {
+            id: 'parang-la', name: 'Parang La', short: 'Parang La',
+            region: 'Spiti to Changthang', base: 'Kibber', mapQuery: 'Parang La',
+            lat: 32.53, lng: 78.13, maxAlt: 5580, days: 8, km: 90, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'glacier', 'lake'],
+            route: ['Kibber', 'Dumla', 'Thaltak', 'Borochen', 'Parang La', 'Datang Yongma', 'Kiangdom', 'Korzok, Tso Moriri'],
+            summary: 'An ancient trade route from Spiti over a glacier pass and down the long Pare Chu valley to Tso Moriri.'
+        }
+    ]),
+
+    ...inArea('Sikkim & Darjeeling', 'India', [
+        {
+            id: 'goecha-la', name: 'Goecha La', short: 'Goecha La',
+            region: 'Khangchendzonga National Park', base: 'Yuksom', mapQuery: 'Goecha La, Sikkim',
+            lat: 27.6, lng: 88.18, maxAlt: 4600, days: 10, km: 90, difficulty: 'hard',
+            months: [4, 5, 10, 11], tags: ['pass', 'lake', 'summit'],
+            route: ['Yuksom', 'Sachen', 'Tshoka', 'Dzongri', 'Thansing', 'Lamuney', 'Samiti Lake', 'Goecha La viewpoint'],
+            summary: 'Face to face with Kangchenjunga, the world\'s third-highest mountain. Most groups turn at the first viewpoint (about 4,600 m); the pass itself (about 4,940 m) is often closed.'
+        },
+        {
+            id: 'dzongri', name: 'Dzongri', short: 'Dzongri',
+            region: 'Khangchendzonga National Park', base: 'Yuksom', mapQuery: 'Dzongri, Sikkim',
+            lat: 27.52, lng: 88.2, maxAlt: 4170, days: 6, km: 50, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['summit', 'meadow', 'forest'],
+            route: ['Yuksom', 'Sachen', 'Tshoka', 'Dzongri', 'Dzongri top'],
+            summary: 'Rhododendron forest and yak meadows to a sunrise viewpoint over Kangchenjunga and Pandim. The shorter half of Goecha La.'
+        },
+        {
+            id: 'sandakphu', name: 'Sandakphu & Phalut', short: 'Sandakphu',
+            region: 'Singalila National Park', base: 'Manebhanjan', mapQuery: 'Sandakphu',
+            lat: 27.106, lng: 88.003, maxAlt: 3636, days: 6, km: 65, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11, 12], tags: ['ridge', 'summit'],
+            route: ['Manebhanjan', 'Tumling', 'Kalipokhri', 'Sandakphu', 'Sabargram', 'Phalut', 'Gorkhey'],
+            summary: 'A ridge walk on the India–Nepal border with four of the five highest mountains in view: Everest, Kangchenjunga, Lhotse and Makalu.'
+        }
+    ]),
+
+    ...inArea('Nepal', 'Nepal', [
+        {
+            id: 'everest-base-camp', name: 'Everest Base Camp', short: 'Everest BC',
+            region: 'Khumbu', base: 'Lukla', mapQuery: 'Everest Base Camp, Nepal',
+            lat: 28.003, lng: 86.853, maxAlt: 5545, days: 12, km: 130, difficulty: 'hard',
+            months: [3, 4, 5, 10, 11], tags: ['glacier', 'summit', 'temple'],
+            route: ['Lukla', 'Phakding', 'Namche Bazaar', 'Tengboche', 'Dingboche', 'Lobuche', 'Gorak Shep', 'Everest Base Camp', 'Kala Patthar'],
+            summary: 'Through Sherpa villages and monasteries to the foot of the Khumbu Icefall, with sunrise on Everest from Kala Patthar (5,545 m).'
+        },
+        {
+            id: 'gokyo-lakes', name: 'Gokyo Lakes & Gokyo Ri', short: 'Gokyo',
+            region: 'Khumbu', base: 'Lukla', mapQuery: 'Gokyo Ri, Nepal',
+            lat: 27.962, lng: 86.683, maxAlt: 5357, days: 12, km: 92, difficulty: 'hard',
+            months: [3, 4, 5, 10, 11], tags: ['lake', 'summit', 'glacier'],
+            route: ['Lukla', 'Namche Bazaar', 'Dole', 'Machhermo', 'Gokyo', 'Gokyo Ri'],
+            summary: 'A quieter Everest-region trek to a chain of turquoise lakes beside the Ngozumpa glacier. Gokyo Ri has one of the best views of Everest.'
+        },
+        {
+            id: 'annapurna-base-camp', name: 'Annapurna Base Camp', short: 'Annapurna BC',
+            region: 'Annapurna', base: 'Nayapul', mapQuery: 'Annapurna Base Camp, Nepal',
+            lat: 28.531, lng: 83.878, maxAlt: 4130, days: 9, km: 110, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['glacier', 'hot-spring', 'forest'],
+            route: ['Nayapul', 'Ghandruk', 'Chhomrong', 'Bamboo', 'Deurali', 'Machhapuchhre Base Camp', 'Annapurna Base Camp'],
+            summary: 'Into the Annapurna Sanctuary, a ring of 7,000 m and 8,000 m peaks, with tea-house stops and the Jhinu hot springs on the way down.'
+        },
+        {
+            id: 'annapurna-circuit', name: 'Annapurna Circuit', short: 'Ann. Circuit',
+            region: 'Annapurna', base: 'Besisahar', mapQuery: 'Thorong La, Nepal',
+            lat: 28.794, lng: 83.938, maxAlt: 5416, days: 14, km: 160, difficulty: 'hard',
+            months: [3, 4, 5, 10, 11], tags: ['pass', 'valley', 'temple'],
+            route: ['Besisahar', 'Chame', 'Pisang', 'Manang', 'Yak Kharka', 'Thorong Phedi', 'Thorong La', 'Muktinath', 'Jomsom'],
+            summary: 'Round the Annapurna massif from rice terraces to the dry Tibetan-style Manang valley, over the 5,416 m Thorong La.'
+        },
+        {
+            id: 'poon-hill', name: 'Ghorepani Poon Hill', short: 'Poon Hill',
+            region: 'Annapurna', base: 'Nayapul', mapQuery: 'Poon Hill, Nepal',
+            lat: 28.4, lng: 83.689, maxAlt: 3210, days: 4, km: 45, difficulty: 'easy',
+            months: [10, 11, 12, 1, 2, 3, 4, 5], tags: ['summit', 'forest'],
+            route: ['Nayapul', 'Tikhedhunga', 'Ghorepani', 'Poon Hill', 'Tadapani', 'Ghandruk'],
+            summary: 'A short tea-house trek through rhododendron forest to a famous sunrise over Dhaulagiri and Annapurna South.'
+        },
+        {
+            id: 'langtang-valley', name: 'Langtang Valley', short: 'Langtang',
+            region: 'Langtang', base: 'Syabrubesi', mapQuery: 'Kyanjin Gompa, Nepal',
+            lat: 28.211, lng: 85.562, maxAlt: 4773, days: 7, km: 65, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['valley', 'summit', 'temple'],
+            route: ['Syabrubesi', 'Lama Hotel', 'Langtang village', 'Kyanjin Gompa', 'Kyanjin Ri'],
+            summary: 'The closest big valley to Kathmandu: Tamang villages, yak cheese and glaciers, topped by Kyanjin Ri at 4,773 m.'
+        },
+        {
+            id: 'manaslu-circuit', name: 'Manaslu Circuit', short: 'Manaslu',
+            region: 'Gorkha', base: 'Soti Khola', mapQuery: 'Larkya La, Nepal',
+            lat: 28.67, lng: 84.55, maxAlt: 5106, days: 14, km: 177, difficulty: 'hard',
+            months: [3, 4, 5, 9, 10, 11], tags: ['pass', 'valley', 'temple'],
+            route: ['Soti Khola', 'Jagat', 'Deng', 'Namrung', 'Samagaon', 'Samdo', 'Dharmasala', 'Larkya La', 'Bimthang', 'Dharapani'],
+            summary: 'A wilder, quieter circuit round the world\'s eighth-highest mountain, crossing the Larkya La. A restricted area, so a permit and guide are required.'
+        }
+    ]),
+
+    ...inArea('Tibet', 'Tibet', [
+        {
+            id: 'kailash-kora', name: 'Mount Kailash Kora', short: 'Kailash',
+            region: 'Ngari', base: 'Darchen', mapQuery: 'Mount Kailash',
+            lat: 31.09, lng: 81.33, maxAlt: 5630, days: 3, km: 52, difficulty: 'hard',
+            months: [5, 6, 7, 8, 9], tags: ['pass', 'temple'],
+            route: ['Darchen', 'Dirapuk Monastery', 'Drolma La', 'Zuthulphuk Monastery', 'Darchen'],
+            summary: 'The pilgrim circuit of Mount Kailash, sacred to Hindus, Buddhists, Jains and Bon. The 5,630 m Drolma La is the high point.'
+        },
+        {
+            id: 'everest-north', name: 'Tingri to Everest North Base Camp', short: 'Everest N.',
+            region: 'Shigatse', base: 'Old Tingri', mapQuery: 'Everest North Base Camp',
+            lat: 28.141, lng: 86.851, maxAlt: 5200, days: 4, km: 70, difficulty: 'hard',
+            months: [4, 5, 9, 10], tags: ['glacier', 'pass', 'temple'],
+            route: ['Old Tingri', 'Lungthang', 'Lamna La', 'Zommug', 'Rongbuk Monastery', 'Everest North Base Camp'],
+            summary: 'Across the high Tibetan plateau to Rongbuk, the highest monastery in the world, and the full north face of Everest.'
+        },
+        {
+            id: 'ganden-samye', name: 'Ganden to Samye', short: 'Ganden–Samye',
+            region: 'Lhasa', base: 'Ganden Monastery', mapQuery: 'Ganden Monastery',
+            lat: 29.6, lng: 91.5, maxAlt: 5250, days: 4, km: 80, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['pass', 'temple', 'lake'],
+            route: ['Ganden Monastery', 'Hepu', 'Shuga La', 'Yamalung Hermitage', 'Samye Monastery'],
+            summary: 'A pilgrim trail between two great monasteries, over two high passes and past nomad camps and small lakes.'
+        }
+    ])
 ];
+
+function inArea(area, country, list) {
+    return list.map(t => ({ ...t, area, country }));
+}
+
+// Regions in map order (west to east), with a note on permits and access.
+// Rules change, so the dialog asks people to check before they travel.
+const AREAS = {
+    'Kashmir': 'Carry photo ID: the army checks it at posts along the route. Weather turns fast on the passes, so go with a registered operator.',
+    'Ladakh': 'Spend two or three days in Leh (about 3,500 m) before you start. Areas near the border need an Inner Line Permit.',
+    'Zanskar': 'Acclimatise in Leh first. Chadar runs only while the river is frozen solid and must be booked through a registered operator, with a medical check in Leh.',
+    'Himachal Pradesh': 'Some routes cross national parks or high passes that need a forest department permit. Glacier crossings should be done with a registered guide.',
+    'Spiti': 'Spend a couple of nights in Kaza (about 3,800 m) before high routes. Routes towards Tso Moriri run near the border and may need an Inner Line Permit.',
+    'Uttarakhand': 'Treks in national parks and sanctuaries need a forest department permit and entry fee, usually arranged by your trek operator.',
+    'Nepal': 'Treks need a national park or conservation area permit. Foreign trekkers are generally required to go with a licensed guide, and restricted areas such as Manaslu need a special permit.',
+    'Tibet': 'Foreign visitors need a Tibet Travel Permit through a licensed Tibetan tour operator and must travel with a guide. Kailash and Everest need further permits.',
+    'Sikkim & Darjeeling': 'Khangchendzonga National Park needs a park permit and a registered guide; foreign nationals also need a Restricted Area Permit. Singalila (Sandakphu) needs a park permit and local guide.'
+};
+const AREA_ORDER = Object.keys(AREAS);
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTH_NOTES = [
-    'Deep winter. Most trails are under snow. Lower lakes such as Prashar make good snow treks with warm gear.',
-    'Still winter. Short days and heavy snow above about 3,000 m.',
-    'Snow melts on the lower trails and Triund opens up. Higher routes are still snowbound.',
-    'Spring. Rhododendrons flower on the forest trails and the mid-altitude treks open.',
-    'Pre-monsoon season starts. Most trails are open, though high passes can still hold old snow.',
-    'The busiest month. Long days and open passes, with the monsoon arriving towards the end.',
-    'Monsoon. Landslides and swollen streams on most routes. Rain-shadow crossings such as Hampta Pass are the usual choice.',
-    'Monsoon continues. Stick to rain-shadow routes and check road conditions before you travel.',
-    'After the monsoon: clear skies, green meadows and the best month for high passes.',
-    'Crisp, clear weather. Excellent for passes and lakes before the first snow.',
-    'Cold nights and clear days. Lower trails are still good, and high passes start to close.',
-    'Winter sets in. Keep to lower trails and expect snow and short days.'
+    'Deep winter. High trails are snowbound. Kedarkantha, Brahmatal and Dayara are the classic snow treks, and the Chadar ice walk opens in Zanskar.',
+    'Still winter, with heavy snow above about 3,000 m. Chadar and the snow treks of Uttarakhand carry on; Poon Hill in Nepal stays clear and cold.',
+    'Snow melts on the lower trails. Spring arrives in Nepal and Sikkim, and the rhododendron forests start to flower.',
+    'Spring. Rhododendrons flower from Sikkim to the Annapurnas, and the Everest region gets busy. Mid-altitude Himalayan treks open.',
+    'Peak spring season in Nepal and the eastern Himalaya. Most Indian trails are open, though high passes can still hold old snow.',
+    'Long days and open passes. The monsoon reaches Sikkim, Nepal and Uttarakhand late in the month, so Ladakh and Kashmir open up.',
+    'Monsoon. Landslides and swollen streams in Uttarakhand, Himachal, Sikkim and Nepal. Head for rain-shadow Ladakh, Zanskar, Spiti and Tibet, or the Valley of Flowers in bloom.',
+    'Monsoon continues. Kashmir, Ladakh, Spiti and Tibet are at their best; check road conditions before you travel elsewhere.',
+    'After the monsoon: clear skies and green meadows. The best month for high passes in India, and the autumn season begins in Nepal.',
+    'Crisp, clear weather everywhere. Peak season in Nepal and Sikkim, and excellent for passes and lakes before the first snow.',
+    'Cold nights and clear days. Lower trails and Nepal tea-house treks are still good; high passes start to close.',
+    'Winter sets in. Keep to lower trails such as Kedarkantha, Brahmatal, Poon Hill and Sandakphu, and expect snow and short days.'
 ];
 const PACK_BASE = [
     'Broken-in trekking boots', 'Rain shell jacket', 'Fleece or warm mid-layer', 'Down or synthetic jacket',
     'Headlamp and spare batteries', 'Water bottle and purification', 'Sunscreen and sunglasses',
-    'First-aid kit and your medicines', 'Trail snacks', 'Bag to carry rubbish back down'
+    'First-aid kit and your medicines', 'Trail snacks', 'Bag to carry rubbish back down',
+    'Photo ID and printed permits'
 ];
 const PACK_HIGH = ['Warm hat and gloves', 'Trekking poles'];
 const PACK_SNOW = ['Microspikes or gaiters for snow', 'Sleeping bag rated below freezing'];
@@ -133,6 +412,8 @@ const DIFF_LEVEL = { easy: 1, moderate: 2, hard: 3 };
 const DIFF_LABEL = { easy: 'Easy', moderate: 'Moderate', hard: 'Hard' };
 const AMS_ALT = 2500;
 const NOW_MONTH = new Date().getMonth() + 1;
+const MAX_DAYS = Math.max(...TREKS.map(t => t.days));
+const MAX_ALT = Math.max(...TREKS.map(t => t.maxAlt));
 
 /* ---------- Motion ---------- */
 
@@ -308,7 +589,7 @@ function trekArt(trek, { w = 320, h = 180 } = {}) {
 const state = {
     query: '',
     difficulty: 'all',
-    maxDays: 11,
+    maxDays: MAX_DAYS,
     month: 0,
     region: 'all',
     sort: 'alt-desc',
@@ -348,7 +629,10 @@ const els = {
 
 function fillFinderOptions() {
     MONTH_NAMES.forEach((name, i) => els.month.add(new Option(name, i + 1)));
-    [...new Set(TREKS.map(t => t.region))].sort().forEach(r => els.region.add(new Option(r, r)));
+    AREA_ORDER.forEach(a => els.region.add(new Option(`${a} (${TREKS.filter(t => t.area === a).length})`, a)));
+    els.maxDays.max = MAX_DAYS;
+    els.maxDays.value = MAX_DAYS;
+    els.maxDays.defaultValue = MAX_DAYS;
 }
 
 function filteredTreks() {
@@ -358,8 +642,8 @@ function filteredTreks() {
         if (state.difficulty !== 'all' && t.difficulty !== state.difficulty) return false;
         if (t.days > state.maxDays) return false;
         if (state.month && !t.months.includes(state.month)) return false;
-        if (state.region !== 'all' && t.region !== state.region) return false;
-        if (q && !`${t.name} ${t.region} ${t.base} ${t.route.join(' ')} ${t.tags.join(' ')}`.toLowerCase().includes(q)) return false;
+        if (state.region !== 'all' && t.area !== state.region) return false;
+        if (q && !`${t.name} ${t.region} ${t.area} ${t.country} ${t.base} ${t.route.join(' ')} ${t.tags.join(' ')}`.toLowerCase().includes(q)) return false;
         return true;
     }).map(t => ({ ...t, distance: state.userPos ? distanceKm(state.userPos, t) : undefined }));
 
@@ -397,7 +681,7 @@ function cardHtml(t) {
             <i class="bi bi-heart${fav ? '-fill' : ''}" aria-hidden="true"></i>
         </button>
         <div class="trek-body">
-            <p class="trek-region"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${escapeHtml(t.region)} · from ${escapeHtml(t.base)}</p>
+            <p class="trek-region"><i class="bi bi-geo-alt" aria-hidden="true"></i> ${escapeHtml(t.region)}, ${escapeHtml(t.area)}</p>
             <h3 class="trek-name"><button type="button" class="trek-open" data-action="open">${escapeHtml(t.name)}</button></h3>
             <p class="trek-facts">
                 <span><b>${t.days}</b> day${t.days > 1 ? 's' : ''}</span>
@@ -436,6 +720,7 @@ function renderFinder() {
     }
     firstFinderRender = false;
     cards.forEach(addTilt);
+    updateMap(list);
 }
 
 function addTilt(card) {
@@ -500,50 +785,80 @@ function bindFinder() {
    Altitude chart
    ====================================================================== */
 
-function renderChart() {
+let chartArea = 'all';
+let chartSeen = false;
+
+function renderChartTabs() {
+    const tabs = $('#chartTabs');
+    tabs.innerHTML = ['all', ...AREA_ORDER].map(a => `
+        <button type="button" class="chip" data-area="${escapeHtml(a)}" aria-pressed="${a === chartArea}">
+            ${a === 'all' ? 'All regions' : escapeHtml(a)}</button>`).join('');
+    tabs.addEventListener('click', e => {
+        const b = e.target.closest('[data-area]');
+        if (!b || b.dataset.area === chartArea) return;
+        chartArea = b.dataset.area;
+        $$('[data-area]', tabs).forEach(x => x.setAttribute('aria-pressed', x === b));
+        renderChart(true);
+    });
+}
+
+function renderChart(animate = false) {
     const svg = $('#altChart');
-    const W = 1000, H = 440, top = 30, bottom = 380, left = 50, right = 20, maxY = 6000;
+    const treks = TREKS.filter(t => chartArea === 'all' || t.area === chartArea).sort((a, b) => a.maxAlt - b.maxAlt);
+    const top = 30, bottom = 380, left = 50, right = 20, maxY = 6000;
+    // Wide enough that every peak stays readable; the chart scrolls sideways when needed.
+    const step = Math.max((1000 - left - right) / treks.length, 46);
+    const W = left + right + step * treks.length;
+    const tilt = step < 90;
+    const H = tilt ? 470 : 440;
     const y = alt => bottom - (alt / maxY) * (bottom - top);
-    const treks = [...TREKS].sort((a, b) => a.maxAlt - b.maxAlt);
-    const step = (W - left - right) / treks.length;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.minWidth = W > 1000 ? `${W * 0.8}px` : '';
+    svg.style.maxWidth = treks.length < 5 ? '720px' : '';
+    svg.classList.toggle('dense', step < 62);
 
     const grid = [0, 1000, 2000, 3000, 4000, 5000, 6000].map(v =>
         `<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${v ? fmt(v) : '0 m'}</text>`).join('');
 
     const peaks = treks.map((t, i) => {
         const cx = left + step * (i + 0.5);
-        const half = step * 0.62;
+        const half = Math.min(step * 0.62, 70);
         const py = y(t.maxAlt);
         const capY = py + (bottom - py) * 0.18;
         const capHalf = half * 0.18;
         const cap = t.maxAlt >= 4000
             ? `<path d="M${cx - capHalf} ${capY} L${cx} ${py} L${cx + capHalf} ${capY} Z" fill="#f4f8f8" class="cap"/>` : '';
+        const label = tilt
+            ? `<text class="label" x="${cx + 4}" y="${bottom + 30}" text-anchor="end" transform="rotate(-40 ${cx + 4} ${bottom + 30})">${escapeHtml(t.short)}</text>`
+            : `<text class="label" x="${cx}" y="${bottom + 32}" text-anchor="middle">${escapeHtml(t.short)}</text>`;
         return `<g class="peak" data-id="${t.id}" tabindex="0" role="button"
-                aria-label="${escapeHtml(t.name)}, ${fmt(t.maxAlt)} metres, ${DIFF_LABEL[t.difficulty]}. Open details.">
+                aria-label="${escapeHtml(t.name)}, ${escapeHtml(t.area)}, ${fmt(t.maxAlt)} metres, ${DIFF_LABEL[t.difficulty]}. Open details.">
             <path d="M${cx - half} ${bottom} L${cx} ${py} L${cx + half} ${bottom} Z" fill="${i % 2 ? '#3f6b61' : '#4c7b70'}"/>
             ${cap}
             <text class="peak-value" x="${cx}" y="${py - 8}" text-anchor="middle">${fmt(t.maxAlt)}</text>
-            <text class="label" x="${cx}" y="${bottom + 18}" text-anchor="middle">${escapeHtml(t.short)}</text>
-            <circle cx="${cx}" cy="${bottom + 30}" r="4" style="fill:var(--${t.difficulty})"/>
+            <circle cx="${cx}" cy="${bottom + 14}" r="4" style="fill:var(--${t.difficulty})"/>
+            ${label}
         </g>`;
     }).join('');
 
-    svg.innerHTML = `<title id="altChartTitle">Highest point of each trek, from ${fmt(treks[0].maxAlt)} m to ${fmt(treks[treks.length - 1].maxAlt)} m</title>
+    const where = chartArea === 'all' ? 'all regions' : chartArea;
+    svg.innerHTML = `<title id="altChartTitle">Highest point of each trek in ${escapeHtml(where)}, from ${fmt(treks[0].maxAlt)} m to ${fmt(treks[treks.length - 1].maxAlt)} m</title>
         <g class="grid">${grid}</g>
         <g class="peaks">${peaks}</g>
         <g class="ams"><line x1="${left}" x2="${W - right}" y1="${y(AMS_ALT)}" y2="${y(AMS_ALT)}"/>
-            <text x="${W - right}" y="${y(AMS_ALT) - 8}" text-anchor="end">2,500 m · altitude sickness possible above</text></g>`;
+            <text x="${left + 8}" y="${y(AMS_ALT) - 8}">2,500 m · altitude sickness possible above</text></g>`;
 
     const tip = $('#chartTip');
     const wrap = svg.parentElement;
+    tip.hidden = true;
+    wrap.scrollLeft = 0;
     const show = g => {
         const t = byId(g.dataset.id);
         $$('.peak.active', svg).forEach(p => p.classList.remove('active'));
         g.classList.add('active');
         const r = g.querySelector('path').getBoundingClientRect();
         const wr = wrap.getBoundingClientRect();
-        tip.innerHTML = `<b>${escapeHtml(t.name)}</b>${fmt(t.maxAlt)} m · ${t.days} day${t.days > 1 ? 's' : ''} · ${DIFF_LABEL[t.difficulty]}`;
+        tip.innerHTML = `<b>${escapeHtml(t.name)}</b>${fmt(t.maxAlt)} m · ${t.days} day${t.days > 1 ? 's' : ''} · ${DIFF_LABEL[t.difficulty]}<br>${escapeHtml(t.area)}`;
         tip.style.left = `${r.left + r.width / 2 - wr.left + wrap.scrollLeft}px`;
         tip.style.top = `${r.top - wr.top}px`;
         tip.hidden = false;
@@ -561,14 +876,23 @@ function renderChart() {
     });
 
     if (M) {
-        // Peaks rise from the ground when the chart scrolls into view.
+        // Peaks rise from the ground when the chart scrolls into view, and
+        // again whenever you switch region.
         const shapes = $$('.peak path', svg);
         shapes.forEach(p => { p.style.transformBox = 'fill-box'; p.style.transformOrigin = '50% 100%'; });
-        M.inView(svg, () => {
-            animateIn(shapes, { scaleY: [0, 1] }, { delay: M.stagger(0.06), duration: 0.9 });
-            animateIn($$('.peak-value', svg), { opacity: [0, 1] }, { delay: M.stagger(0.06, { startDelay: 0.5 }) });
-            animateIn($('.ams', svg), { opacity: [0, 1] }, { delay: 1.1, duration: 0.8 });
-        }, { amount: 0.3 });
+        const dense = svg.classList.contains('dense');
+        const rise = (speed = 1) => {
+            animateIn(shapes, { scaleY: [0, 1] }, { delay: M.stagger(0.06 / speed), duration: 0.9 / speed });
+            if (!dense) animateIn($$('.peak-value', svg), { opacity: [0, 1] }, { delay: M.stagger(0.06 / speed, { startDelay: 0.5 / speed }) });
+            animateIn($('.ams', svg), { opacity: [0, 1] }, { delay: 1.1 / speed, duration: 0.8 });
+        };
+        if (animate || chartSeen) {
+            rise(treks.length > 16 ? 2.5 : 1.4);
+        } else {
+            if (!dense) $$('.peak-value', svg).forEach(v => { v.style.opacity = 0; });
+            M.animate(shapes, { scaleY: 0 }, { duration: 0 }); // flat until the chart is in view
+            M.inView(svg, () => { chartSeen = true; rise(treks.length > 16 ? 2 : 1); }, { amount: 0.2 });
+        }
     }
 }
 
@@ -641,8 +965,16 @@ const QUESTIONS = [
     {
         key: 'days', q: 'How many days can you spend on the trail?', options: [
             { v: 2, icon: 'bi-calendar-event', t: 'A weekend', s: '1 to 2 days' },
-            { v: 5, icon: 'bi-calendar-week', t: 'Most of a week', s: '3 to 5 days' },
-            { v: 11, icon: 'bi-calendar-range', t: 'A week or more', s: 'Up to 11 days' }
+            { v: 7, icon: 'bi-calendar-week', t: 'About a week', s: '3 to 7 days' },
+            { v: 14, icon: 'bi-calendar-range', t: 'Two weeks', s: 'Up to 14 days' }
+        ]
+    },
+    {
+        key: 'where', q: 'Where would you like to go?', options: [
+            { v: 'India', icon: 'bi-geo-alt', t: 'Indian Himalaya', s: 'Kashmir and Ladakh to Uttarakhand and Sikkim' },
+            { v: 'Nepal', icon: 'bi-geo-alt', t: 'Nepal', s: 'Everest, Annapurna, Langtang, Manaslu' },
+            { v: 'Tibet', icon: 'bi-geo-alt', t: 'Tibet', s: 'Kailash, Everest north side, old monastery trails' },
+            { v: 'any', icon: 'bi-globe-asia-australia', t: 'Anywhere', s: 'Surprise me' }
         ]
     },
     {
@@ -663,6 +995,7 @@ function scoreTrek(t, a) {
     score += t.days <= a.days ? 4 - 0.4 * (a.days - t.days) : -6 * (t.days - a.days);
     const wants = { lake: ['lake'], pass: ['pass'], summit: ['summit', 'ridge'], meadow: ['meadow', 'hot-spring'] }[a.want];
     if (t.tags.some(tag => wants.includes(tag))) score += 5;
+    if (a.where && a.where !== 'any' && t.country !== a.where) score -= 20;
     if (t.months.includes(NOW_MONTH)) score += 0.5;
     return score;
 }
@@ -693,7 +1026,7 @@ function renderQuiz(direction = 1) {
                     <div>
                         <span class="pill ${best.difficulty}">${DIFF_LABEL[best.difficulty]}</span>
                         <h4>${escapeHtml(best.name)}</h4>
-                        <p>${best.days} day${best.days > 1 ? 's' : ''} · up to ${fmt(best.maxAlt)} m · best ${monthRange(best.months)}</p>
+                        <p>${escapeHtml(best.area)} · ${best.days} day${best.days > 1 ? 's' : ''} · up to ${fmt(best.maxAlt)} m · best ${monthRange(best.months)}</p>
                     </div>
                 </div>
                 <p class="quiz-alts">Also worth a look:
@@ -736,36 +1069,255 @@ function bindQuiz() {
    Map
    ====================================================================== */
 
-function mapEmbedUrl(query, zoom = 11) {
-    return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
-}
+/* Leaflet draws a zoomable terrain map with a pin for every trek. If
+   Leaflet can't load, a simple drawn map of the same pins is shown instead. */
+
+const mapState = {
+    map: null,
+    markers: new Map(),
+    user: null,
+    region: null,
+    visible: TREKS,
+    selected: null
+};
 
 function mapLinkUrl(query) {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-function setMap(query, caption, zoom) {
-    const frame = $('#mapFrame');
-    if (frame) frame.src = mapEmbedUrl(query, zoom);
-    $('#mapCaption').textContent = caption;
+function setMapCaption(text) {
+    $('#mapCaption').textContent = text;
 }
 
-function showTrekOnMap(trek, scroll = true) {
-    setMap(trek.mapQuery, `${trek.name}: starts from ${trek.base}, ${trek.region}.`, 11);
-    $$('#mapList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === trek.id));
-    if (scroll) $('#map').scrollIntoView();
+function popupHtml(t) {
+    return `<div class="map-popup">
+        <span class="pill ${t.difficulty}">${DIFF_LABEL[t.difficulty]}</span>
+        <b>${escapeHtml(t.name)}</b>
+        <span>${escapeHtml(t.region)}, ${escapeHtml(t.area)}</span>
+        <span class="mono">${fmt(t.maxAlt)} m · ${t.days} day${t.days > 1 ? 's' : ''} · ${monthRange(t.months)}</span>
+        <button type="button" class="btn btn-signal btn-sm" data-open="${t.id}">View trek</button>
+    </div>`;
 }
 
-function renderMapList() {
-    const list = $('#mapList');
-    list.innerHTML = [...TREKS].sort((a, b) => a.name.localeCompare(b.name)).map(t => `
-        <li><button type="button" data-id="${t.id}" aria-pressed="false">
-            <span class="dot ${t.difficulty}" aria-hidden="true"></span>${escapeHtml(t.name)}
-            <span class="mono">${fmt(t.maxAlt)} m</span></button></li>`).join('');
-    list.addEventListener('click', e => {
+function pinHtml(t) {
+    return `<span class="pin-wrap"><span class="pin ${t.difficulty}"><i class="bi bi-triangle-fill" aria-hidden="true"></i></span></span>`;
+}
+
+function initMap() {
+    const el = $('#trekMap');
+    if (window.L) {
+        initLeaflet(el);
+    } else {
+        el.classList.add('schematic');
+        renderSchematic(el);
+    }
+    renderAreaChips();
+    mapState.region = state.region;
+    setMapCaption(`${TREKS.length} treks across ${AREA_ORDER.length} regions. Pick a region to zoom in, or click a pin for the trek.`);
+    $('#mapList').addEventListener('click', e => {
         const b = e.target.closest('[data-id]');
         if (b) showTrekOnMap(byId(b.dataset.id), false);
     });
+    // Buttons inside a map popup open the trek.
+    el.addEventListener('click', e => {
+        const b = e.target.closest('[data-open]');
+        if (b) openTrek(byId(b.dataset.open), b);
+    });
+}
+
+function initLeaflet(el) {
+    const L = window.L;
+    const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5, minZoom: 4, worldCopyJump: false });
+    mapState.map = map;
+    const terrain = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        maxZoom: 17,
+        attribution: 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
+    }).addTo(map);
+    const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    });
+    L.control.layers({ Terrain: terrain, Streets: streets }, null, { position: 'topright' }).addTo(map);
+    L.control.scale({ imperial: false }).addTo(map);
+
+    // Scroll-wheel zoom only once you've clicked into the map, so the page
+    // keeps scrolling normally. On touch screens one finger scrolls the page
+    // until you tap the map; pinch-zoom always works.
+    map.on('click focus', () => map.scrollWheelZoom.enable());
+    map.on('mouseout blur', () => map.scrollWheelZoom.disable());
+    if (window.matchMedia('(pointer: coarse)').matches) {
+        map.dragging.disable();
+        el.classList.add('locked');
+        map.on('click', () => { map.dragging.enable(); el.classList.remove('locked'); });
+    }
+
+    TREKS.forEach(t => {
+        const marker = L.marker([t.lat, t.lng], {
+            icon: L.divIcon({ className: 'trek-pin', html: pinHtml(t), iconSize: [28, 28], iconAnchor: [14, 26], popupAnchor: [0, -24] }),
+            title: t.name,
+            alt: `${t.name}, ${DIFF_LABEL[t.difficulty]}`,
+            riseOnHover: true
+        });
+        marker.bindPopup(popupHtml(t), { minWidth: 200 });
+        marker.bindTooltip(t.name, { direction: 'top', offset: [0, -24] });
+        marker.on('popupopen', () => selectTrekInList(t.id));
+        marker.addTo(map);
+        mapState.markers.set(t.id, marker);
+    });
+    // Smaller pins when zoomed out, so neighbouring treks don't hide each other.
+    const sizePins = () => el.classList.toggle('far', map.getZoom() < 7);
+    map.on('zoomend', sizePins);
+    map.fitBounds(L.latLngBounds(TREKS.map(t => [t.lat, t.lng])), { padding: [30, 30] });
+    sizePins();
+}
+
+/* ---------- Fallback: a drawn map without tiles ---------- */
+
+const SCHEMATIC = { w: 1000, h: 560, lon: [72.8, 92.4], lat: [26.4, 35.4] };
+
+function project(lat, lng) {
+    const { w, h, lon, lat: la } = SCHEMATIC;
+    return [((lng - lon[0]) / (lon[1] - lon[0])) * w, ((la[1] - lat) / (la[1] - la[0])) * h];
+}
+
+function renderSchematic(el) {
+    const { w, h } = SCHEMATIC;
+    // The main Himalayan crest, roughly, as a guide line.
+    const crest = [[35.3, 73.6], [34.3, 75.4], [33.2, 76.6], [32.3, 77.7], [31.2, 78.6], [30.4, 79.9], [29.8, 81], [29.1, 82.5],
+        [28.6, 84], [28.2, 85.6], [27.95, 86.9], [27.75, 88.2], [27.9, 89.6], [27.85, 91], [27.6, 92.3]];
+    const line = crest.map(([la, lo], i) => `${i ? 'L' : 'M'}${project(la, lo).map(v => v.toFixed(1)).join(' ')}`).join(' ');
+    const labels = [['TIBET (CHINA)', 32.4, 86], ['NEPAL', 29.35, 82.6], ['INDIA', 27.4, 78.5], ['BHUTAN', 27.35, 90.5]]
+        .map(([n, la, lo]) => { const [x, y] = project(la, lo); return `<text class="country" x="${x}" y="${y}">${n}</text>`; }).join('');
+    const grid = [74, 78, 82, 86, 90].map(lo => { const [x] = project(30, lo); return `<line x1="${x}" x2="${x}" y1="0" y2="${h}"/>`; }).join('')
+        + [28, 30, 32, 34].map(la => { const [, y] = project(la, 80); return `<line x1="0" x2="${w}" y1="${y}" y2="${y}"/>`; }).join('');
+    const pins = TREKS.map(t => {
+        const [x, y] = project(t.lat, t.lng);
+        return `<g class="s-pin ${t.difficulty}" data-id="${t.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="0" role="button"
+            aria-label="${escapeHtml(t.name)}, ${escapeHtml(t.area)}, ${fmt(t.maxAlt)} metres. Open details.">
+            <title>${escapeHtml(t.name)} · ${fmt(t.maxAlt)} m</title>
+            <circle r="13" class="halo"/><circle r="7"/></g>`;
+    }).join('');
+    el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="group" aria-label="Simplified map of the treks">
+        <rect width="${w}" height="${h}" class="land"/>
+        <g class="s-grid">${grid}</g>
+        <path d="${line}" class="crest"/>
+        ${labels}
+        <g class="s-pins">${pins}</g>
+    </svg>
+    <p class="schematic-note">Simplified map. Pins are approximate; open a trek for directions.</p>`;
+    el.addEventListener('click', e => {
+        const g = e.target.closest('.s-pin');
+        if (g) openTrek(byId(g.dataset.id), g);
+    });
+    el.addEventListener('keydown', e => {
+        const g = e.target.closest('.s-pin');
+        if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openTrek(byId(g.dataset.id), g); }
+    });
+}
+
+/* ---------- Keeping the map in step with the finder ---------- */
+
+function renderAreaChips() {
+    const wrap = $('#areaChips');
+    wrap.innerHTML = ['all', ...AREA_ORDER].map(a => `
+        <button type="button" class="chip" data-area="${escapeHtml(a)}" aria-pressed="${state.region === a}">
+            ${a === 'all' ? 'All regions' : escapeHtml(a)}
+            <small>${a === 'all' ? TREKS.length : TREKS.filter(t => t.area === a).length}</small></button>`).join('');
+    wrap.addEventListener('click', e => {
+        const b = e.target.closest('[data-area]');
+        if (!b) return;
+        els.region.value = b.dataset.area;
+        readFinder();
+        renderFinder();
+    });
+}
+
+function updateMap(list) {
+    if (!$('#mapList')) return;
+    mapState.visible = list;
+    const ids = new Set(list.map(t => t.id));
+
+    if (mapState.map) {
+        mapState.markers.forEach((marker, id) => {
+            const on = ids.has(id);
+            if (on && !mapState.map.hasLayer(marker)) marker.addTo(mapState.map);
+            if (!on && mapState.map.hasLayer(marker)) marker.remove();
+        });
+    } else {
+        $$('.s-pin').forEach(g => g.classList.toggle('off', !ids.has(g.dataset.id)));
+    }
+
+    $$('#areaChips [data-area]').forEach(b => b.setAttribute('aria-pressed', b.dataset.area === state.region));
+
+    // Side list, grouped by region.
+    const groups = AREA_ORDER.map(a => [a, list.filter(t => t.area === a).sort((x, y) => x.name.localeCompare(y.name))])
+        .filter(([, items]) => items.length);
+    $('#mapList').innerHTML = groups.map(([a, items]) => `
+        <li class="map-group"><span>${escapeHtml(a)}</span></li>
+        ${items.map(t => `<li><button type="button" data-id="${t.id}" aria-pressed="${t.id === mapState.selected}">
+            <span class="dot ${t.difficulty}" aria-hidden="true"></span>${escapeHtml(t.name)}
+            <span class="mono">${fmt(t.maxAlt)} m</span></button></li>`).join('')}`).join('')
+        || '<li class="map-empty">No trek matches the finder\'s filters.</li>';
+    $('#mapCount').textContent = `${list.length} trek${list.length === 1 ? '' : 's'} on the map`;
+
+    if (state.region !== mapState.region) {
+        mapState.region = state.region;
+        const area = state.region === 'all' ? TREKS : TREKS.filter(t => t.area === state.region);
+        fitMapTo(area);
+        setMapCaption(state.region === 'all'
+            ? `${TREKS.length} treks across ${AREA_ORDER.length} regions. Pick a region to zoom in, or click a pin for the trek.`
+            : `${state.region}: ${AREAS[state.region]}`);
+    }
+}
+
+function fitMapTo(treks, maxZoom = 9) {
+    const map = mapState.map;
+    if (!map || !treks.length) return;
+    const bounds = window.L.latLngBounds(treks.map(t => [t.lat, t.lng]));
+    if (mapState.user && state.sort === 'distance') bounds.extend(mapState.user.getLatLng());
+    if (M) map.flyToBounds(bounds, { padding: [40, 40], maxZoom, duration: 1.1 });
+    else map.fitBounds(bounds, { padding: [40, 40], maxZoom, animate: false });
+}
+
+function selectTrekInList(id) {
+    mapState.selected = id;
+    $$('#mapList button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    const t = byId(id);
+    setMapCaption(`${t.name}: ${t.days} day${t.days > 1 ? 's' : ''} from ${t.base}, ${t.region}, ${t.area}. Highest point ${fmt(t.maxAlt)} m.`);
+}
+
+function showTrekOnMap(trek, scroll = true) {
+    selectTrekInList(trek.id);
+    if (scroll) $('#map').scrollIntoView();
+    const map = mapState.map;
+    if (map) {
+        const marker = mapState.markers.get(trek.id);
+        if (!map.hasLayer(marker)) marker.addTo(map); // show it even if the filters hide it
+        const go = () => marker.openPopup();
+        if (M) {
+            map.once('moveend', go);
+            map.flyTo([trek.lat, trek.lng], 10, { duration: 1.4 });
+        } else {
+            map.setView([trek.lat, trek.lng], 10, { animate: false });
+            go();
+        }
+    } else {
+        $$('.s-pin').forEach(g => g.classList.toggle('active', g.dataset.id === trek.id));
+        const pin = $(`.s-pin[data-id="${trek.id}"]`);
+        pin?.parentNode.appendChild(pin); // draw on top
+        if (M && pin) animateIn(pin.querySelector('.halo'), { scale: [1, 2.2, 1] }, { duration: 0.8 });
+    }
+}
+
+function showUserOnMap(pos) {
+    const map = mapState.map;
+    if (!map) return;
+    if (mapState.user) mapState.user.remove();
+    mapState.user = window.L.circleMarker([pos.lat, pos.lng], {
+        radius: 9, color: '#fff', weight: 3, fillColor: '#2c7be5', fillOpacity: 1
+    }).bindTooltip('You are here', { direction: 'top', permanent: false }).addTo(map);
+    const nearest = [...TREKS].sort((a, b) => distanceKm(pos, a) - distanceKm(pos, b)).slice(0, 4);
+    fitMapTo(nearest, 8);
 }
 
 /* ======================================================================
@@ -802,7 +1354,7 @@ function nearMe() {
         els.sort.value = 'distance';
         readFinder();
         renderFinder();
-        setMap(`${state.userPos.lat},${state.userPos.lng}`, 'Showing your location. Treks are sorted nearest first.', 9);
+        showUserOnMap(state.userPos);
         $('#treks').scrollIntoView();
     }, err => {
         setNearMeBusy(false);
@@ -859,7 +1411,7 @@ function openTrek(t, opener) {
     pill.className = `pill ${t.difficulty}`;
     pill.textContent = DIFF_LABEL[t.difficulty];
     $('#dlgTitle').textContent = t.name;
-    $('#dlgRegion').textContent = `${t.region} · trailhead: ${t.base}`;
+    $('#dlgRegion').textContent = `${t.region}, ${t.area} · trailhead: ${t.base}`;
     $('#dlgStats').innerHTML = [
         ['High point', `${fmt(t.maxAlt)} m`],
         ['Days', t.days],
@@ -872,6 +1424,7 @@ function openTrek(t, opener) {
     ams.textContent = `This trek climbs to ${fmt(t.maxAlt)} m. Go up slowly, drink plenty of water and turn back if headache or nausea get worse.`;
     $('#dlgRoute').innerHTML = t.route.map(s => `<li>${escapeHtml(s)}</li>`).join('');
     $('#dlgSeason').innerHTML = seasonStrip(t.months, true);
+    $('#dlgPermit').textContent = `${AREAS[t.area]} Rules change, so check the latest before you travel.`;
     $('#dlgDirections').href = mapLinkUrl(t.mapQuery);
     paintDialogFav(t);
     renderPack(t);
@@ -922,6 +1475,16 @@ function bindDialog() {
    Page motion: hero parallax, counters, reveals, scroll progress, altimeter
    ====================================================================== */
 
+function fillHeroStats() {
+    const stats = { statTreks: TREKS.length, statHigh: MAX_ALT, statRegions: AREA_ORDER.length };
+    Object.entries(stats).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.dataset.to = value;
+        el.textContent = fmt(value);
+    });
+}
+
 function setupHero() {
     const hero = $('#hero');
     const layers = $$('.hero-scene .layer');
@@ -955,7 +1518,7 @@ function setupHero() {
 
 function setupReveals() {
     if (!M) return;
-    M.inView('.section-head, .finder, .chart-wrap, .season-panel, .quiz, .note, .map-layout, .host-inner', el => {
+    M.inView('.section-head, .finder, .chart-tabs, .chart-wrap, .season-panel, .quiz, .note, .area-chips, .map-layout, .host-inner', el => {
         animateIn(el, { opacity: [0, 1], y: [36, 0] }, { duration: 0.8 });
     }, { amount: 0.15 });
 }
@@ -963,7 +1526,7 @@ function setupReveals() {
 function setupScrollProgress() {
     const bar = $('.scroll-progress');
     const value = $('#altimeterValue');
-    const low = 1000, high = Math.max(...TREKS.map(t => t.maxAlt));
+    const low = 1000, high = MAX_ALT;
     const update = p => {
         bar.style.transform = `scaleX(${p})`;
         value.textContent = fmt(low + (high - low) * p);
@@ -1014,12 +1577,14 @@ function setupNav() {
 fillFinderOptions();
 readFinder();
 bindFinder();
+initMap();
 renderFinder();
+renderChartTabs();
 renderChart();
 renderMonths();
 bindQuiz();
-renderMapList();
 bindDialog();
+fillHeroStats();
 setupHero();
 setupReveals();
 setupScrollProgress();

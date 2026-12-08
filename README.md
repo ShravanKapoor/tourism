@@ -1,22 +1,24 @@
 # Thrill Tourism
 
-Thrill Tourism helps trekkers find Himalayan trails in Himachal Pradesh and contact local hosts and guides directly, with no commission fees. It is plain HTML, CSS and JavaScript, with no build step.
+Thrill Tourism helps trekkers find Himalayan trails across India, Nepal and Tibet and contact local hosts and guides directly, with no commission fees. It is plain HTML, CSS and JavaScript, with no build step.
 
 Status: beta. Everything runs in the browser; there is no backend yet.
 
 ## Features
 
 - Hero with a layered mountain scene that moves with scrolling and the pointer
+- 41 treks in nine regions: Kashmir, Ladakh, Zanskar, Himachal Pradesh, Spiti, Uttarakhand, Sikkim & Darjeeling, Nepal and Tibet
 - Trek finder: search, difficulty, number of days, month, region, sorting and saved favourites
-- Altitude chart comparing every trek's high point against the 2,500 m altitude-sickness line
+- Trail map ([Leaflet](https://leafletjs.com) with OpenTopoMap terrain or OpenStreetMap streets): a pin for every trek, region buttons that zoom in, and pins and list that follow the finder's filters. If Leaflet can't load, a simplified drawn map is shown instead
+- Altitude chart comparing every trek's high point against the 2,500 m altitude-sickness line, with a tab for each region
 - Season planner showing which treks are usually open in each month
-- Trek match: three questions that suggest a trek
-- Trek details: route, best months, altitude advice and a packing checklist that remembers what you've ticked
-- Map of each trailhead, and "Near me" to sort treks by distance (needs https or localhost)
+- Trek match: four questions that suggest a trek
+- Trek details: route, best months, altitude advice, permit notes for the region and a packing checklist that remembers what you've ticked
+- "Near me" to sort treks by distance and show you on the map (needs https or localhost)
 - Trail notes on altitude sickness, weather, packing, leave-no-trace and permits
 - Animations use [Motion](https://motion.dev) and turn off for visitors who prefer reduced motion
 
-Trek facts (altitudes, distances, days, seasons) are approximate. Edit the `TREKS` list at the top of `Thrill Tourism/script.js` to add or change a trek; every section updates from it.
+Trek facts (altitudes, distances, days, seasons, coordinates) and permit rules are approximate and change over time, so check them before you rely on them. Edit the `TREKS` list at the top of `Thrill Tourism/script.js` to add or change a trek; every section updates from it. Each region's treks sit in an `inArea(...)` block, and the permit note for each region is in `AREAS` just below.
 
 ## Structure
 
