@@ -135,7 +135,7 @@ function seasonStrip(months) {
 
 function photoCredit(p) {
     const licence = p.licenceUrl ? `<a href="${esc(p.licenceUrl)}" rel="license noopener">${esc(p.licence)}</a>` : esc(p.licence);
-    return `Photo: ${esc(p.artist || 'Unknown')}, ${licence}, via <a href="${esc(p.page)}" rel="noopener">Wikimedia Commons</a>`;
+    return `Photo: ${esc(p.artist || 'Unknown')}, ${licence}, via <a href="${esc(p.page)}" rel="noopener">${esc(p.source || 'Wikimedia Commons')}</a>`;
 }
 
 const ogDefault = `${SITE}${APP_PATH}images/og-default.jpg`;
@@ -351,13 +351,13 @@ function creditsPage() {
         const p = TREK_PHOTOS[t.id];
         return `<li><a href="../${t.id}/"><b>${esc(t.name)}</b></a> · ${esc(p.title)}<br>${photoCredit(p)}</li>`;
     });
-    return `${head({ title: 'Photo credits | Thrill Tourism', description: 'Credits and licences for the trek photos on Thrill Tourism, all from Wikimedia Commons.', canonical: url, base, image: ogDefault, imageAlt: 'Thrill Tourism' })}
+    return `${head({ title: 'Photo credits | Thrill Tourism', description: 'Credits and licences for the trek photos on Thrill Tourism, from Wikimedia Commons and Flickr.', canonical: url, base, image: ogDefault, imageAlt: 'Thrill Tourism' })}
 <body class="trek-page">
     ${siteHeader(base)}
     <main id="main" class="wrap az">
         <header class="tp-head">
             <h1>Photo credits</h1>
-            <p class="tp-summary">The trek photos come from Wikimedia Commons under free licences. Thank you to every photographer. Click a licence to read its terms. Treks without a photo show a drawn mountain scene instead.</p>
+            <p class="tp-summary">The trek photos come from Wikimedia Commons and Flickr (found through Openverse) under free licences. Thank you to every photographer. Click a licence to read its terms. Treks without a photo show a drawn mountain scene instead.</p>
         </header>
         ${rows.length ? `<ul class="credits">${rows.join('\n')}</ul>` : '<p>No photos yet.</p>'}
     </main>

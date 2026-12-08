@@ -167,7 +167,7 @@ const photoFor = t => (typeof TREK_PHOTOS !== 'undefined' && TREK_PHOTOS[t.id]) 
 
 function photoCredit(p) {
     const licence = p.licenceUrl ? `<a href="${escapeHtml(p.licenceUrl)}" target="_blank" rel="license noopener">${escapeHtml(p.licence)}</a>` : escapeHtml(p.licence);
-    return `Photo: ${escapeHtml(p.artist || 'Unknown')}, ${licence}, via <a href="${escapeHtml(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+    return `Photo: ${escapeHtml(p.artist || 'Unknown')}, ${licence}, via <a href="${escapeHtml(p.page)}" target="_blank" rel="noopener">${escapeHtml(p.source || 'Wikimedia Commons')}</a>`;
 }
 
 function cardHtml(t) {

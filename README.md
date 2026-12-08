@@ -19,7 +19,7 @@ Status: beta. Everything runs in the browser; there is no backend yet.
 - **Live 7-day mountain weather** at each trek's high point from [Open-Meteo](https://open-meteo.com) (free, no key; kept for 3 hours and shown offline)
 - **Share button** (the phone's share sheet, or copy link, WhatsApp and email) and a **printable trek sheet**
 - **Offline app**: installable, opens with no signal, and "Save for offline" keeps a trek page on the device
-- **Trek photos** from Wikimedia Commons with credits (`/treks/credits/`). Treks without a photo show a drawn mountain scene
+- **Trek photos** from Wikimedia Commons and Flickr (found with [Openverse](https://openverse.org)) under free licences, with credits (`/treks/credits/`). Treks without a photo show a drawn mountain scene
 - "Near me" to sort treks by distance and show you on the map (needs https or localhost)
 - Trail notes on altitude sickness, weather, packing, leave-no-trace and permits
 - Animations use [Motion](https://motion.dev) and turn off for visitors who prefer reduced motion
