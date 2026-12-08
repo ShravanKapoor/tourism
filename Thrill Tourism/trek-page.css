@@ -126,7 +126,7 @@
     height: 100%;
     padding: .9rem 1rem;
     border-radius: 14px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     text-decoration: none;
     transition: border-color .2s, transform .2s var(--ease);
@@ -223,7 +223,7 @@
 .credits li {
     padding: .8rem 1rem;
     border-radius: 12px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     font-size: .9rem;
 }

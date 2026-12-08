@@ -16,6 +16,10 @@
     <meta property="og:image:alt" content="Thrill Tourism: Himalayan treks">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0b201c">
+    <script>
+        // Set light or dark before the page draws: saved choice, else the device setting.
+        try { document.documentElement.dataset.theme = localStorage.getItem('tt-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) { }
+    </script>
     <link rel="manifest" href="../../Thrill%20Tourism/../manifest.webmanifest">
     <link rel="icon" href="../../Thrill%20Tourism/images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../../Thrill%20Tourism/images/favicon-32.png" sizes="32x32" type="image/png">
@@ -45,6 +49,9 @@
                 <a href="../../Thrill%20Tourism/#match">Trek match</a>
             </nav>
             <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+                    <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                </button>
                 <button type="button" class="btn btn-ghost" id="installApp" hidden>
                     <i class="bi bi-download" aria-hidden="true"></i><span class="hide-sm"> Install app</span>
                 </button>
@@ -130,7 +137,7 @@
             <li><span class="lg-high" aria-hidden="true"></span>Day's high point</li>
             
         </ul>
-                <div class="profile-plot"><svg class="profile-svg" viewBox="0 0 720 300" role="img" aria-labelledby="profTitle-phuktal" xmlns="http://www.w3.org/2000/svg"><title id="profTitle-phuktal">Sleeping altitude for each night of the Phuktal Monastery trek, from 3,700 m at the start to a highest night of 3,850 m. Follows the acclimatisation guideline.</title><line x1="58" x2="702" y1="266" y2="266" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="270" text-anchor="end" class="prof-axis">3,000 m</text><line x1="58" x2="702" y1="186" y2="186" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="190" text-anchor="end" class="prof-axis">3,500 m</text><line x1="58" x2="702" y1="106" y2="106" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="110" text-anchor="end" class="prof-axis">4,000 m</text><line x1="58" x2="702" y1="26" y2="26" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="30" text-anchor="end" class="prof-axis">4,500 m</text><text x="58" y="290" text-anchor="middle" class="prof-axis">Start</text><text x="380" y="290" text-anchor="middle" class="prof-axis">1</text><text x="702" y="290" text-anchor="middle" class="prof-axis">2</text><path d="M58 154 L380 130 L702 154 L702 266 L58 266 Z" fill="rgba(45,81,72,.09)"/><path d="M58 154 L380 130 L702 154" fill="none" stroke="#2d5148" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58" cy="154" r="4.5" fill="#2d5148" stroke="#ffffff" stroke-width="2"/><circle cx="380" cy="130" r="4.5" fill="#2d5148" stroke="#ffffff" stroke-width="2"/><circle cx="702" cy="154" r="4.5" fill="#2d5148" stroke="#ffffff" stroke-width="2"/><rect class="prof-hit" x="219" y="26" width="322" height="240" fill="transparent" data-tip="Day 1: Purne to Phuktal Gompa
+                <div class="profile-plot"><svg class="profile-svg" viewBox="0 0 720 300" role="img" aria-labelledby="profTitle-phuktal" xmlns="http://www.w3.org/2000/svg"><title id="profTitle-phuktal">Sleeping altitude for each night of the Phuktal Monastery trek, from 3,700 m at the start to a highest night of 3,850 m. Follows the acclimatisation guideline.</title><line class="pf-grid" x1="58" x2="702" y1="266" y2="266" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="270" text-anchor="end" class="prof-axis">3,000 m</text><line class="pf-grid" x1="58" x2="702" y1="186" y2="186" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="190" text-anchor="end" class="prof-axis">3,500 m</text><line class="pf-grid" x1="58" x2="702" y1="106" y2="106" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="110" text-anchor="end" class="prof-axis">4,000 m</text><line class="pf-grid" x1="58" x2="702" y1="26" y2="26" stroke="#d3ddd9" stroke-width="1"/><text x="50" y="30" text-anchor="end" class="prof-axis">4,500 m</text><text x="58" y="290" text-anchor="middle" class="prof-axis">Start</text><text x="380" y="290" text-anchor="middle" class="prof-axis">1</text><text x="702" y="290" text-anchor="middle" class="prof-axis">2</text><path class="pf-area" d="M58 154 L380 130 L702 154 L702 266 L58 266 Z" fill="rgba(45,81,72,.09)"/><path class="pf-line" d="M58 154 L380 130 L702 154" fill="none" stroke="#2d5148" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle class="pf-dot" cx="58" cy="154" r="4.5" fill="#2d5148" stroke="#ffffff" stroke-width="2"/><circle class="pf-dot" cx="380" cy="130" r="4.5" fill="#2d5148" stroke="#ffffff" stroke-width="2"/><circle class="pf-dot" cx="702" cy="154" r="4.5" fill="#2d5148" stroke="#ffffff" stroke-width="2"/><rect class="prof-hit" x="219" y="26" width="322" height="240" fill="transparent" data-tip="Day 1: Purne to Phuktal Gompa
 Sleep at 3,850 m (+150 m)" data-x="380"/><rect class="prof-hit" x="541" y="26" width="322" height="240" fill="transparent" data-tip="Day 2: Back to Purne
 Sleep at 3,700 m (−150 m)" data-x="702"/></svg><div class="prof-tip" role="status" hidden></div></div>
                 <figcaption>Sleeping altitude by night. The guideline: above 3,000 m, sleep no more than 500 m higher each night and rest every 3 to 4 days. Altitudes are approximate.</figcaption>

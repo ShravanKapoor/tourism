@@ -223,13 +223,13 @@ const TT = (() => {
 
         // Grid and axis labels
         for (let a = lo; a <= hi; a += stepY) {
-            out.push(`<line x1="${pad.l}" x2="${w - pad.r}" y1="${r1(y(a))}" y2="${r1(y(a))}" stroke="${C.grid}" stroke-width="1"/>`);
+            out.push(`<line class="pf-grid" x1="${pad.l}" x2="${w - pad.r}" y1="${r1(y(a))}" y2="${r1(y(a))}" stroke="${C.grid}" stroke-width="1"/>`);
             out.push(`<text x="${pad.l - 8}" y="${r1(y(a) + 4)}" text-anchor="end" class="prof-axis">${fmtNum(a)} m</text>`);
         }
         // 3,000 m reference
         if (RULE.from > lo && RULE.from < hi) {
             const yr = r1(y(RULE.from));
-            out.push(`<line x1="${pad.l}" x2="${w - pad.r}" y1="${yr}" y2="${yr}" stroke="${C.ink}" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>`);
+            out.push(`<line class="pf-ref" x1="${pad.l}" x2="${w - pad.r}" y1="${yr}" y2="${yr}" stroke="${C.ink}" stroke-width="1" stroke-dasharray="4 4" opacity=".55"/>`);
             out.push(`<text x="${w - pad.r}" y="${yr - 6}" text-anchor="end" class="prof-ref">3,000 m: go slower above this</text>`);
         }
         // X labels
@@ -244,7 +244,7 @@ const TT = (() => {
         // Area and line for sleeping altitude
         const pts = [[x(0), y(itin.start)], ...nights.map((d, i) => [x(i + 1), y(d.sleep)])];
         const linePath = pts.map(([px, py], i) => `${i ? 'L' : 'M'}${r1(px)} ${r1(py)}`).join(' ');
-        out.push(`<path d="${linePath} L${r1(x(n))} ${pad.t + ph} L${pad.l} ${pad.t + ph} Z" fill="${C.area}"/>`);
+        out.push(`<path class="pf-area" d="${linePath} L${r1(x(n))} ${pad.t + ph} L${pad.l} ${pad.t + ph} Z" fill="${C.area}"/>`);
 
         // Dotted climbs to the day's high point
         nights.forEach((d, i) => {
@@ -252,25 +252,25 @@ const TT = (() => {
             if (d.high && d.high > Math.max(d.sleep, prevSleep) + 40) {
                 const hx = r1((x(i) + x(i + 1)) / 2);
                 const hy = r1(y(d.high));
-                out.push(`<path d="M${r1(pts[i][0])} ${r1(pts[i][1])} L${hx} ${hy} L${r1(pts[i + 1][0])} ${r1(pts[i + 1][1])}" fill="none" stroke="${C.high}" stroke-width="1.5" stroke-dasharray="2 3"/>`);
-                out.push(`<circle cx="${hx}" cy="${hy}" r="4" fill="${C.surface}" stroke="${C.high}" stroke-width="2"/>`);
+                out.push(`<path class="pf-high" d="M${r1(pts[i][0])} ${r1(pts[i][1])} L${hx} ${hy} L${r1(pts[i + 1][0])} ${r1(pts[i + 1][1])}" fill="none" stroke="${C.high}" stroke-width="1.5" stroke-dasharray="2 3"/>`);
+                out.push(`<circle class="pf-high-dot" cx="${hx}" cy="${hy}" r="4" fill="${C.surface}" stroke="${C.high}" stroke-width="2"/>`);
             }
         });
 
-        out.push(`<path d="${linePath}" fill="none" stroke="${C.line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+        out.push(`<path class="pf-line" d="${linePath}" fill="none" stroke="${C.line}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
 
         // Night markers: dot, or a warning triangle with its gain
-        out.push(`<circle cx="${r1(pts[0][0])}" cy="${r1(pts[0][1])}" r="4.5" fill="${C.line}" stroke="${C.surface}" stroke-width="2"/>`);
+        out.push(`<circle class="pf-dot" cx="${r1(pts[0][0])}" cy="${r1(pts[0][1])}" r="4.5" fill="${C.line}" stroke="${C.surface}" stroke-width="2"/>`);
         nights.forEach((d, i) => {
             const [px, py] = pts[i + 1];
             if (d.flag) {
                 const s = 7;
-                out.push(`<path d="M${r1(px)} ${r1(py - s)} L${r1(px + s)} ${r1(py + s * 0.75)} L${r1(px - s)} ${r1(py + s * 0.75)} Z" fill="${C.warn}" stroke="${C.surface}" stroke-width="2" stroke-linejoin="round"/>`);
+                out.push(`<path class="pf-warn" d="M${r1(px)} ${r1(py - s)} L${r1(px + s)} ${r1(py + s * 0.75)} L${r1(px - s)} ${r1(py + s * 0.75)} Z" fill="${C.warn}" stroke="${C.surface}" stroke-width="2" stroke-linejoin="round"/>`);
                 if (d.jump) {
                     out.push(`<text x="${r1(px)}" y="${r1(py - s - 6)}" text-anchor="middle" class="prof-flag">+${fmtNum(d.gain)}</text>`);
                 }
             } else {
-                out.push(`<circle cx="${r1(px)}" cy="${r1(py)}" r="4.5" fill="${C.line}" stroke="${C.surface}" stroke-width="2"/>`);
+                out.push(`<circle class="pf-dot" cx="${r1(px)}" cy="${r1(py)}" r="4.5" fill="${C.line}" stroke="${C.surface}" stroke-width="2"/>`);
             }
         });
 
@@ -515,8 +515,45 @@ const TT = (() => {
         window.addEventListener('appinstalled', () => { btn.hidden = true; });
     }
 
+    /* ---------- Light / dark theme ----------
+       The page's <head> sets data-theme before it draws (no flash). This wires the
+       button: a saved choice wins; with no choice the device setting is followed. */
+
+    function setupTheme(btn) {
+        const root = document.documentElement;
+        const media = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+        const saved = () => { try { return localStorage.getItem('tt-theme'); } catch { return null; } };
+        const paint = () => {
+            const dark = root.dataset.theme === 'dark';
+            document.querySelectorAll('.brand img').forEach(img => {
+                img.src = img.src.replace(dark ? /logo\.svg$/ : /logo-reversed\.svg$/, dark ? 'logo-reversed.svg' : 'logo.svg');
+            });
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.content = dark ? '#0f1816' : '#0b201c';
+            if (!btn) return;
+            btn.setAttribute('aria-pressed', dark);
+            btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+            btn.title = btn.getAttribute('aria-label');
+            btn.innerHTML = `<i class="bi bi-${dark ? 'sun' : 'moon-stars'}" aria-hidden="true"></i>`;
+        };
+        const set = theme => { root.dataset.theme = theme; paint(); };
+        if (!root.dataset.theme) set(saved() || (media && media.matches ? 'dark' : 'light'));
+        paint();
+        if (btn) {
+            btn.hidden = false;
+            btn.addEventListener('click', () => {
+                const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                try { localStorage.setItem('tt-theme', next); } catch { /* not saved: this visit only */ }
+                set(next);
+            });
+        }
+        if (media && media.addEventListener) {
+            media.addEventListener('change', e => { if (!saved()) set(e.matches ? 'dark' : 'light'); });
+        }
+    }
+
     return {
-        packList, checkAcclim, profileSvg, itineraryHtml, bindProfile, nightNote,
+        setupTheme, packList, checkAcclim, profileSvg, itineraryHtml, bindProfile, nightNote,
         weatherUrl, renderWeather, share, registerSW, setupInstall, esc, fmtNum
     };
 })();

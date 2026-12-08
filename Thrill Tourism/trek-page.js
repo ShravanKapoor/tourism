@@ -14,6 +14,7 @@
     const me = document.currentScript && document.currentScript.src;
     if (me) TT.registerSW(new URL('../sw.js', me).href);
     TT.setupInstall($('#installApp'));
+    TT.setupTheme($('#themeToggle'));
 
     /* Mobile menu */
     const nav = $('#mainNav');

@@ -17,6 +17,26 @@
     --moderate: #c98a0b;
     --hard: #d1401b;
 
+    /* Surfaces and status colours, swapped for dark mode below */
+    --surface: #ffffff;
+    --contrast: #13201c;
+    --on-contrast: #ffffff;
+    --glass: rgba(255, 255, 255, .92);
+    --header-bg: rgba(246, 248, 246, .88);
+    --notice-bg: #fff4e6;
+    --notice-ink: #7a3b06;
+    --notice-line: #f6d3ad;
+    --warn: #b26b00;
+    --warn-ink: #8a5200;
+    --warn-bg: #fff7e8;
+    --warn-line: #f1d49a;
+    --map-bg: #dfe9e6;
+    --land: #e3ece8;
+    --land-line: #b9cbc4;
+    --profile-line: #2d5148;
+    --profile-area: rgba(45, 81, 72, .09);
+    --icon: #2d5148;
+
     --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
     --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -202,16 +222,16 @@ h3 {
     padding: .4em .9em;
     border-radius: 999px;
     border: 1.5px solid var(--line);
-    background: #fff;
+    background: var(--surface);
     font-size: .9rem;
     font-weight: 600;
     cursor: pointer;
 }
 
 .chip[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
+    background: var(--contrast);
+    border-color: var(--contrast);
+    color: var(--on-contrast);
 }
 
 .chip[aria-pressed="true"] .bi-heart::before {
@@ -249,9 +269,9 @@ h3 {
     margin-block: 1rem;
     padding: .8rem 1rem;
     border-radius: 10px;
-    background: #fff4e6;
-    color: #7a3b06;
-    border: 1px solid #f6d3ad;
+    background: var(--notice-bg);
+    color: var(--notice-ink);
+    border: 1px solid var(--notice-line);
 }
 
 /* ---------- Scroll progress and header ---------- */
@@ -270,7 +290,7 @@ h3 {
     position: sticky;
     top: env(safe-area-inset-top, 0px);
     z-index: 50;
-    background: rgba(246, 248, 246, .88);
+    background: var(--header-bg);
     backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--line);
 }
@@ -332,13 +352,30 @@ h3 {
     align-items: center;
 }
 
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--ink);
+}
+
 .menu-toggle {
     display: none;
     width: 42px;
     height: 42px;
     border-radius: 10px;
     border: 1.5px solid var(--line);
-    background: #fff;
+    background: var(--surface);
     font-size: 1.4rem;
     cursor: pointer;
 }
@@ -576,7 +613,7 @@ h3 {
     gap: 1rem;
     align-items: end;
     padding: 1.25rem;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: 0 10px 30px -18px rgba(11, 32, 28, .35);
@@ -670,7 +707,7 @@ input[type="range"] {
 }
 
 .segmented input:checked+span {
-    background: #fff;
+    background: var(--surface);
     color: var(--ink);
     box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
 }
@@ -711,7 +748,7 @@ input[type="range"] {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
@@ -773,7 +810,7 @@ input[type="range"] {
     place-items: center;
     border-radius: 50%;
     border: 0;
-    background: rgba(255, 255, 255, .92);
+    background: var(--glass);
     color: var(--signal);
     font-size: 1.05rem;
     cursor: pointer;
@@ -986,7 +1023,7 @@ input[type="range"] {
     pointer-events: none;
     padding: .6rem .8rem;
     border-radius: 10px;
-    background: #fff;
+    background: var(--surface);
     color: var(--ink);
     font-size: .85rem;
     box-shadow: 0 10px 24px rgba(0, 0, 0, .3);
@@ -1019,7 +1056,7 @@ input[type="range"] {
     padding: .9rem 0 .7rem;
     border-radius: 12px;
     border: 1.5px solid var(--line);
-    background: #fff;
+    background: var(--surface);
     cursor: pointer;
     font: 700 .85rem/1 var(--font-mono);
     text-transform: uppercase;
@@ -1050,9 +1087,9 @@ input[type="range"] {
 }
 
 .month-btn[aria-selected="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #fff;
+    background: var(--contrast);
+    border-color: var(--contrast);
+    color: var(--on-contrast);
 }
 
 .month-btn[aria-selected="true"] small {
@@ -1067,7 +1104,7 @@ input[type="range"] {
     margin-top: 1.5rem;
     padding: 1.5rem;
     border-radius: var(--radius);
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
 }
 
@@ -1128,7 +1165,7 @@ input[type="range"] {
 }
 
 .quiz {
-    background: #fff;
+    background: var(--surface);
     border-radius: var(--radius);
     border: 1px solid var(--line);
     padding: 1.75rem;
@@ -1281,7 +1318,7 @@ input[type="range"] {
 .note {
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: #fff;
+    background: var(--surface);
     overflow: hidden;
 }
 
@@ -1356,7 +1393,7 @@ input[type="range"] {
 
 .trek-map {
     height: clamp(380px, 64vh, 620px);
-    background: #dfe9e6;
+    background: var(--map-bg);
     font: inherit;
 }
 
@@ -1370,7 +1407,7 @@ input[type="range"] {
     list-style: none;
     padding: .35rem .7rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .92);
+    background: var(--glass);
     font-size: .78rem;
     font-weight: 600;
     pointer-events: none;
@@ -1436,7 +1473,7 @@ input[type="range"] {
     padding: .6rem .9rem;
     border-radius: 10px;
     border: 1.5px solid transparent;
-    background: #fff;
+    background: var(--surface);
     text-align: left;
     cursor: pointer;
 }
@@ -1598,7 +1635,7 @@ input[type="range"] {
 .trek-map.schematic {
     position: relative;
     height: auto;
-    background: #e3ece8;
+    background: var(--land);
 }
 
 .trek-map.schematic svg {
@@ -1608,7 +1645,7 @@ input[type="range"] {
 }
 
 .schematic .land {
-    fill: #e3ece8;
+    fill: var(--land);
 }
 
 .schematic .s-grid line {
@@ -1617,7 +1654,7 @@ input[type="range"] {
 
 .schematic .crest {
     fill: none;
-    stroke: #b9cbc4;
+    stroke: var(--land-line);
     stroke-width: 26;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -1800,7 +1837,7 @@ input[type="range"] {
     border: 0;
     border-radius: 20px;
     padding: 0;
-    background: #fff;
+    background: var(--surface);
     color: var(--ink);
     box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .6);
     overflow-y: auto;
@@ -1830,7 +1867,7 @@ input[type="range"] {
     height: 40px;
     border-radius: 50%;
     border: 0;
-    background: rgba(255, 255, 255, .92);
+    background: var(--glass);
     font-size: 1rem;
     cursor: pointer;
 }
@@ -1913,8 +1950,8 @@ input[type="range"] {
     height: 1.5rem;
     margin-right: .4rem;
     border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
+    background: var(--contrast);
+    color: var(--on-contrast);
     font: 700 .7rem/1 var(--font-mono);
 }
 
@@ -2021,7 +2058,7 @@ input[type="range"] {
 
 .wx-icon {
     font-size: 1.5rem;
-    color: var(--pine-3);
+    color: var(--icon);
     margin-block: .2rem;
 }
 
@@ -2083,12 +2120,12 @@ input[type="range"] {
 }
 
 .acclim-warning {
-    background: #fff7e8;
-    border-color: #f1d49a;
+    background: var(--warn-bg);
+    border-color: var(--warn-line);
 }
 
 .acclim-warning > .bi {
-    color: #b26b00;
+    color: var(--warn);
 }
 
 .acclim-head {
@@ -2109,7 +2146,7 @@ input[type="range"] {
 }
 
 .acclim-warning .acclim-label {
-    background: #b26b00;
+    background: var(--warn);
 }
 
 .acclim p + p {
@@ -2141,7 +2178,7 @@ input[type="range"] {
 .lg-line {
     width: 22px;
     height: 2px;
-    background: #2d5148;
+    background: var(--profile-line);
     position: relative;
 }
 
@@ -2153,7 +2190,7 @@ input[type="range"] {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #2d5148;
+    background: var(--profile-line);
 }
 
 .lg-high {
@@ -2161,7 +2198,7 @@ input[type="range"] {
     height: 10px;
     border-radius: 50%;
     border: 2px solid var(--stone);
-    background: #fff;
+    background: var(--surface);
 }
 
 .lg-warn {
@@ -2169,7 +2206,7 @@ input[type="range"] {
     height: 0;
     border-left: 6px solid transparent;
     border-right: 6px solid transparent;
-    border-bottom: 11px solid #b26b00;
+    border-bottom: 11px solid var(--warn);
 }
 
 .dlg-body > *,
@@ -2189,6 +2226,41 @@ input[type="range"] {
     height: auto;
 }
 
+.pf-grid {
+    stroke: var(--line);
+}
+
+.pf-ref {
+    stroke: var(--ink);
+}
+
+.pf-area {
+    fill: var(--profile-area);
+}
+
+.pf-line {
+    stroke: var(--profile-line);
+}
+
+.pf-dot {
+    fill: var(--profile-line);
+    stroke: var(--surface);
+}
+
+.pf-high {
+    stroke: var(--stone);
+}
+
+.pf-high-dot {
+    fill: var(--surface);
+    stroke: var(--stone);
+}
+
+.pf-warn {
+    fill: var(--warn);
+    stroke: var(--surface);
+}
+
 .prof-axis {
     font: 500 11px var(--font-mono);
     fill: var(--stone);
@@ -2197,7 +2269,7 @@ input[type="range"] {
 .prof-ref,
 .prof-flag {
     paint-order: stroke;
-    stroke: #fff;
+    stroke: var(--surface);
     stroke-width: 4px;
     stroke-linejoin: round;
 }
@@ -2283,12 +2355,12 @@ input[type="range"] {
 .itin-flag {
     grid-column: 2 / -1;
     font-size: .85rem;
-    color: #8a5200;
+    color: var(--warn-ink);
     font-weight: 600;
 }
 
 .itin-flag .bi {
-    color: #b26b00;
+    color: var(--warn);
 }
 
 /* ---------- Share menu and photo credits ---------- */
@@ -2300,7 +2372,7 @@ input[type="range"] {
     min-width: 190px;
     padding: .35rem;
     border-radius: 12px;
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--line);
     box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .35);
 }
@@ -2407,6 +2479,70 @@ input[type="range"] {
 
     .itin-flag {
         grid-column: 1 / -1;
+    }
+}
+
+
+/* ---------- Dark mode ----------
+   Chosen with the moon button (saved), or from the device setting until then.
+   Screen only: the printed trek sheet always uses the light colours. */
+
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --snow: #0f1816;
+        --mist: #1b2825;
+        --line: #2f403b;
+        --ink: #e4ece8;
+        --stone: #a3b4ad;
+        --signal-ink: #ff8f61;
+        --sky: #35545c;
+        --easy: #5f9e48;
+        --surface: #16221f;
+        --contrast: #e4ece8;
+        --on-contrast: #0f1816;
+        --glass: rgba(22, 34, 31, .92);
+        --header-bg: rgba(15, 24, 22, .88);
+        --notice-bg: #2b1f12;
+        --notice-ink: #f5c89c;
+        --notice-line: #5a3d1c;
+        --warn: #e0a030;
+        --warn-ink: #f0c070;
+        --warn-bg: #2a2212;
+        --warn-line: #5c4618;
+        --map-bg: #1a2724;
+        --land: #22322e;
+        --land-line: #3d524b;
+        --profile-line: #8fc1b3;
+        --profile-area: rgba(143, 193, 179, .12);
+        --icon: #8fc1b3;
+    }
+
+    [data-theme="dark"] .trek-dialog,
+    [data-theme="dark"] .share-menu {
+        box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .9);
+    }
+
+    [data-theme="dark"] .trek-map .leaflet-popup-content-wrapper,
+    [data-theme="dark"] .trek-map .leaflet-popup-tip {
+        background: var(--surface);
+        color: var(--ink);
+    }
+
+    [data-theme="dark"] .leaflet-bar a,
+    [data-theme="dark"] .leaflet-control-layers {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--line);
+    }
+
+    [data-theme="dark"] .trek-map .leaflet-tile-pane {
+        filter: brightness(.78) contrast(1.05) saturate(.85);
+    }
+
+    [data-theme="dark"] .share-menu a:hover,
+    [data-theme="dark"] .share-menu button:hover {
+        background: var(--mist);
     }
 }
 

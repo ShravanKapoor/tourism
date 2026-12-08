@@ -1143,6 +1143,9 @@ setupScrollProgress();
 setupNav();
 $$('.js-near-me').forEach(b => b.addEventListener('click', nearMe));
 
+// Light / dark theme
+TT.setupTheme($('#themeToggle'));
+
 // Offline app
 TT.registerSW('../sw.js');
 TT.setupInstall($('#installApp'));

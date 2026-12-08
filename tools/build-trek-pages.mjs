@@ -72,6 +72,10 @@ function head({ title, description, canonical, base, image, imageAlt, jsonLd, ex
     <meta property="og:image:alt" content="${esc(imageAlt)}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0b201c">
+    <script>
+        // Set light or dark before the page draws: saved choice, else the device setting.
+        try { document.documentElement.dataset.theme = localStorage.getItem('tt-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) { }
+    </script>
     <link rel="manifest" href="${base}../manifest.webmanifest">
     <link rel="icon" href="${base}images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="${base}images/favicon-32.png" sizes="32x32" type="image/png">
@@ -103,6 +107,9 @@ function siteHeader(base, here) {
                 ${link(`${base}#match`, 'Trek match', 'match')}
             </nav>
             <div class="header-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark mode" hidden>
+                    <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                </button>
                 <button type="button" class="btn btn-ghost" id="installApp" hidden>
                     <i class="bi bi-download" aria-hidden="true"></i><span class="hide-sm"> Install app</span>
                 </button>
