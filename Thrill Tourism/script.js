@@ -439,6 +439,30 @@ const TREKS = [
             months: [7, 8, 9], tags: ['lake', 'meadow'],
             route: ['Aharbal', 'Kongwatan', 'Mahinag', 'Konsarnag Lake'],
             summary: 'Past the Aharbal waterfall and up through Pir Panjal meadows to a long glacial lake that stays partly frozen into summer.'
+        },
+        {
+            id: 'warwan-valley', name: 'Warwan Valley', short: 'Warwan',
+            region: 'Kishtwar to Pahalgam', base: 'Inshan', mapQuery: 'Warwan Valley',
+            lat: 33.77, lng: 75.48, maxAlt: 4500, days: 7, km: 70, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['valley', 'meadow', 'pass'],
+            route: ['Inshan', 'Sukhnoi', 'Warwan meadows', 'Lonvilad Gali', 'Aru (Pahalgam)'],
+            summary: 'One of the most remote valleys in Kashmir: days of unbroken meadows and shepherd camps, then a glacier pass over to Aru near Pahalgam.'
+        },
+        {
+            id: 'kailash-kund', name: 'Kailash Kund', short: 'Kailash Kund',
+            region: 'Bhaderwah, Doda', base: 'Bhaderwah', mapQuery: 'Kailash Kund, Bhaderwah',
+            lat: 32.9, lng: 75.8, maxAlt: 4400, days: 3, km: 35, difficulty: 'moderate',
+            months: [7, 8], tags: ['lake', 'temple'],
+            route: ['Bhaderwah', 'Kailash Kund'],
+            summary: 'A sacred high lake of the Vasuki Nag above Bhaderwah, visited by thousands on the August yatra and quiet the rest of the short summer.'
+        },
+        {
+            id: 'alpather-lake', name: 'Alpather Lake', short: 'Alpather',
+            region: 'Gulmarg', base: 'Gulmarg', mapQuery: 'Alpather Lake',
+            lat: 34.02, lng: 74.34, maxAlt: 3850, days: 1, km: 13, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Gulmarg', 'Kongdori', 'Alpather Lake'],
+            summary: 'A glacial lake below Apharwat peak, frozen until early summer, reached by a steep walk above Gulmarg. Close to the Line of Control, so access can be restricted.'
         }
     ]),
 
@@ -608,6 +632,30 @@ const TREKS = [
             months: [7, 8, 9], tags: ['summit'],
             route: ['Kibber', 'Kanamo Base', 'Kanamo summit'],
             summary: 'A non-technical but very high trekking summit above Kibber. Only for fit, well-acclimatised trekkers with a guide.'
+        },
+        {
+            id: 'spiti-left-bank', name: 'Spiti Left Bank', short: 'Left Bank',
+            region: 'Spiti Valley', base: 'Dhankar', mapQuery: 'Demul, Spiti',
+            lat: 32.19, lng: 78.17, maxAlt: 4500, days: 4, km: 40, difficulty: 'moderate',
+            months: [6, 7, 8, 9, 10], tags: ['valley', 'temple', 'ridge'],
+            route: ['Dhankar', 'Lhalung', 'Demul', 'Komic', 'Langza'],
+            summary: 'Village to village along the high left bank of the Spiti river, staying in homestays and visiting old monasteries at Lhalung and Komic.'
+        },
+        {
+            id: 'baralacha-chandratal', name: 'Baralacha La to Chandratal', short: 'Baralacha',
+            region: 'Lahaul & Spiti', base: 'Baralacha La', mapQuery: 'Baralacha La',
+            lat: 32.6, lng: 77.5, maxAlt: 4890, days: 4, km: 45, difficulty: 'moderate',
+            months: [7, 8, 9], tags: ['lake', 'pass', 'valley'],
+            route: ['Baralacha La', 'Tokpo Yongma', 'Tokpo Gongma', 'Chandratal Lake'],
+            summary: 'Down the open valley of the young Chandra river, with cold stream crossings, to finish at Chandratal lake.'
+        },
+        {
+            id: 'kibber-ki', name: 'Kibber to Ki via Gete', short: 'Kibber–Ki',
+            region: 'Spiti Valley', base: 'Kibber', mapQuery: 'Gete, Spiti',
+            lat: 32.31, lng: 78.04, maxAlt: 4300, days: 1, km: 12, difficulty: 'easy',
+            months: [5, 6, 7, 8, 9, 10], tags: ['temple', 'valley'],
+            route: ['Kibber', 'Gete', 'Tashigang', 'Ki Monastery'],
+            summary: 'An easy day linking some of the highest villages in Spiti and ending at Ki Monastery. Good for acclimatising before higher treks.'
         }
     ]),
 
