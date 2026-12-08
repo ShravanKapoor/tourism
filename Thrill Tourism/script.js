@@ -651,6 +651,22 @@ const TREKS = [
             months: [3, 4, 5, 10, 11, 12], tags: ['temple', 'forest'],
             route: ['Yuksom', 'Tashiding', 'Pemayangtse', 'Pelling'],
             summary: 'Village and forest paths linking the old monasteries of West Sikkim, with Kangchenjunga on the skyline.'
+        },
+        {
+            id: 'green-lake', name: 'Green Lake (Kangchenjunga NE face)', short: 'Green Lake',
+            region: 'North Sikkim', base: 'Lachen', mapQuery: 'Green Lake, Sikkim',
+            lat: 27.77, lng: 88.28, maxAlt: 4935, days: 12, km: 110, difficulty: 'hard',
+            months: [4, 5, 10], tags: ['lake', 'glacier', 'valley'],
+            route: ['Lachen', 'Zema', 'Tallem', 'Jakthang', 'Yabuk', 'Rest Camp', 'Green Lake'],
+            summary: 'Up the Zemu glacier to the meadows below the north-east face of Kangchenjunga. A restricted area: it needs special permission from the Sikkim government and is often closed.'
+        },
+        {
+            id: 'rachela', name: 'Neora Valley to Rachela', short: 'Rachela',
+            region: 'Kalimpong', base: 'Lava', mapQuery: 'Rachela Pass',
+            lat: 27.13, lng: 88.8, maxAlt: 3150, days: 3, km: 30, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['forest', 'ridge'],
+            route: ['Lava', 'Neora Valley National Park', 'Rachela Dara'],
+            summary: 'Through the dense, wet forest of Neora Valley National Park, home of the red panda, to a ridge on the Sikkim and Bhutan borders with Kangchenjunga in view. Needs a park permit.'
         }
     ]),
 
@@ -782,6 +798,78 @@ const TREKS = [
             months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'forest'],
             route: ['Jumla', 'Chere Chaur', 'Sinja', 'Ghurchi Lagna', 'Rara Lake'],
             summary: 'Nepal\'s biggest lake, ringed by pine forest in the far west, far from the busy trekking regions.'
+        },
+        {
+            id: 'mera-peak', name: 'Mera Peak', short: 'Mera Peak',
+            region: 'Hinku valley', base: 'Lukla', mapQuery: 'Mera Peak',
+            lat: 27.71, lng: 86.87, maxAlt: 6476, days: 16, km: 110, difficulty: 'hard',
+            months: [4, 5, 10, 11], tags: ['summit', 'glacier'],
+            route: ['Lukla', 'Zatrwa La', 'Kothe', 'Thaknak', 'Khare', 'Mera High Camp', 'Mera Peak summit'],
+            summary: 'Nepal\'s highest trekking peak: a long glacier climb with a view of five 8,000 m peaks, Everest included. Needs a climbing permit, crampons and a guide.'
+        },
+        {
+            id: 'island-peak', name: 'Island Peak (Imja Tse)', short: 'Island Peak',
+            region: 'Khumbu', base: 'Lukla', mapQuery: 'Island Peak',
+            lat: 27.92, lng: 86.94, maxAlt: 6189, days: 18, km: 130, difficulty: 'hard',
+            months: [4, 5, 10, 11], tags: ['summit', 'glacier'],
+            route: ['Lukla', 'Namche Bazaar', 'Tengboche', 'Dingboche', 'Chhukung', 'Island Peak Base Camp', 'Island Peak summit'],
+            summary: 'A popular first Himalayan summit in the Everest region, climbed on fixed ropes with a ladder or two across crevasses. Needs a climbing permit and guide.'
+        },
+        {
+            id: 'upper-dolpo', name: 'Upper Dolpo to Shey Gompa', short: 'Upper Dolpo',
+            region: 'Dolpa', base: 'Juphal', mapQuery: 'Shey Gompa',
+            lat: 29.37, lng: 83.15, maxAlt: 5360, days: 21, km: 190, difficulty: 'hard',
+            months: [5, 6, 7, 8, 9, 10], tags: ['pass', 'temple', 'lake'],
+            route: ['Juphal', 'Ringmo', 'Phoksundo Lake', 'Kang La', 'Shey Gompa', 'Saldang', 'Do Tarap', 'Juphal'],
+            summary: 'The route of The Snow Leopard: past Phoksundo Lake and over high passes to the Crystal Mountain and the ancient monastery at Shey. An expensive restricted-area permit is required.'
+        },
+        {
+            id: 'nar-phu', name: 'Nar Phu Valley', short: 'Nar Phu',
+            region: 'Annapurna', base: 'Koto', mapQuery: 'Phu, Nepal',
+            lat: 28.75, lng: 84.25, maxAlt: 5320, days: 10, km: 100, difficulty: 'hard',
+            months: [3, 4, 5, 9, 10, 11], tags: ['valley', 'pass', 'temple'],
+            route: ['Koto', 'Meta', 'Kyang', 'Phu', 'Nar', 'Kang La', 'Ngawal'],
+            summary: 'A hidden side valley of the Annapurna Circuit with medieval stone villages, crossing Kang La to rejoin the circuit. A restricted area: permit and guide required.'
+        },
+        {
+            id: 'phoksundo', name: 'Shey Phoksundo Lake', short: 'Phoksundo',
+            region: 'Lower Dolpo', base: 'Juphal', mapQuery: 'Phoksundo Lake',
+            lat: 29.2, lng: 82.95, maxAlt: 3611, days: 8, km: 70, difficulty: 'moderate',
+            months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'valley', 'temple'],
+            route: ['Juphal', 'Dunai', 'Chhepka', 'Ringmo', 'Phoksundo Lake'],
+            summary: 'To Nepal\'s deepest lake, an unreal turquoise, past Nepal\'s highest waterfall to the Bon village of Ringmo. Needs a Lower Dolpo permit.'
+        },
+        {
+            id: 'khopra-danda', name: 'Khopra Danda', short: 'Khopra',
+            region: 'Annapurna', base: 'Nayapul', mapQuery: 'Khopra Danda',
+            lat: 28.48, lng: 83.69, maxAlt: 3660, days: 7, km: 55, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['ridge', 'lake', 'meadow'],
+            route: ['Nayapul', 'Ghorepani', 'Swanta', 'Chistibung', 'Khopra Danda', 'Khayer Lake (optional)', 'Tadapani'],
+            summary: 'A quieter alternative to Poon Hill, on community lodges up to a ridge facing Dhaulagiri and Annapurna South, with a side trip to holy Khayer Lake (about 4,500 m).'
+        },
+        {
+            id: 'pikey-peak', name: 'Pikey Peak', short: 'Pikey',
+            region: 'Solukhumbu', base: 'Dhap', mapQuery: 'Pikey Peak',
+            lat: 27.56, lng: 86.58, maxAlt: 4065, days: 5, km: 45, difficulty: 'easy',
+            months: [3, 4, 5, 10, 11, 12], tags: ['summit', 'ridge', 'temple'],
+            route: ['Dhap', 'Jhapre', 'Pikey Base Camp', 'Pikey Peak', 'Junbesi', 'Phaplu'],
+            summary: 'A short, quiet trek in the lower Everest region to a summit with a wide view from Kanchenjunga to Everest, through Sherpa villages.'
+        },
+        {
+            id: 'helambu', name: 'Helambu', short: 'Helambu',
+            region: 'Langtang National Park', base: 'Sundarijal', mapQuery: 'Tharepati, Nepal',
+            lat: 28.02, lng: 85.52, maxAlt: 3690, days: 6, km: 70, difficulty: 'easy',
+            months: [3, 4, 5, 10, 11, 12], tags: ['ridge', 'forest', 'temple'],
+            route: ['Sundarijal', 'Chisapani', 'Kutumsang', 'Tharepati', 'Melamchi Gaon'],
+            summary: 'Starts on the edge of Kathmandu and climbs through rhododendron forest and Hyolmo villages to Tharepati, with Langtang peaks in view.'
+        },
+        {
+            id: 'tamang-heritage', name: 'Tamang Heritage Trail', short: 'Tamang Trail',
+            region: 'Rasuwa', base: 'Syabrubesi', mapQuery: 'Gatlang, Nepal',
+            lat: 28.2, lng: 85.3, maxAlt: 3165, days: 6, km: 60, difficulty: 'easy',
+            months: [3, 4, 5, 10, 11, 12], tags: ['temple', 'ridge', 'hot-spring'],
+            route: ['Syabrubesi', 'Gatlang', 'Tatopani', 'Nagthali', 'Thuman', 'Briddim'],
+            summary: 'Homestays in Tamang villages near the Tibet border, with natural hot springs at Tatopani and a Langtang view from Nagthali.'
         }
     ]),
 
