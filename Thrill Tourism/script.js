@@ -394,6 +394,38 @@ const TREKS = [
             months: [6, 7, 8, 9], tags: ['pass', 'temple', 'valley'],
             route: ['Lamayuru', 'Prinkiti La', 'Wanla', 'Hinju', 'Konze La', 'Sumdo Chenmo', 'Dungdung La', 'Chilling'],
             summary: 'From the moonland around Lamayuru monastery over two high passes to the Zanskar river, with homestays in tiny villages.'
+        },
+        {
+            id: 'kang-yatse-2', name: 'Kang Yatse II', short: 'Kang Yatse II',
+            region: 'Markha Valley', base: 'Chilling', mapQuery: 'Kang Yatse',
+            lat: 33.78, lng: 77.61, maxAlt: 6250, days: 9, km: 70, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['summit', 'glacier', 'valley'],
+            route: ['Chilling', 'Skiu', 'Markha', 'Hankar', 'Nimaling', 'Kang Yatse Base Camp', 'Kang Yatse II summit'],
+            summary: 'The Markha Valley trek with a summit at the end: a non-technical but very high climb on snow from Nimaling. Needs crampons, a guide and an Indian Mountaineering Foundation permit.'
+        },
+        {
+            id: 'lasermo-la', name: 'Phyang to Hunder over Lasermo La', short: 'Lasermo La',
+            region: 'Leh to Nubra', base: 'Phyang', mapQuery: 'Lasermo La',
+            lat: 34.4, lng: 77.45, maxAlt: 5438, days: 6, km: 60, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'valley'],
+            route: ['Phyang', 'Phyang Phu', 'Lasermo La base', 'Lasermo La', 'Hunder Dok', 'Hunder'],
+            summary: 'From Phyang monastery near Leh over the Ladakh range to the sand dunes and Bactrian camels of Hunder in the Nubra valley.'
+        },
+        {
+            id: 'stok-la', name: 'Zingchen to Stok over Stok La', short: 'Stok La',
+            region: 'Hemis National Park', base: 'Zingchen', mapQuery: 'Stok La',
+            lat: 33.98, lng: 77.45, maxAlt: 4850, days: 3, km: 25, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['pass', 'valley'],
+            route: ['Zingchen', 'Rumbak', 'Mankorma', 'Stok La', 'Stok'],
+            summary: 'A short pass crossing through Hemis National Park, from the Rumbak gorge to Stok village and its palace. A good acclimatisation trek near Leh.'
+        },
+        {
+            id: 'rumbak-snow-leopard', name: 'Rumbak Snow Leopard Trek', short: 'Snow Leopard',
+            region: 'Hemis National Park', base: 'Zingchen', mapQuery: 'Rumbak, Hemis National Park',
+            lat: 34.03, lng: 77.41, maxAlt: 4000, days: 6, km: 30, difficulty: 'moderate',
+            months: [1, 2, 3], tags: ['valley', 'ridge'],
+            route: ['Zingchen', 'Rumbak', 'Husing valley', 'Tarbuns', 'Rumbak'],
+            summary: 'A winter trek in the Rumbak and Husing valleys with spotters, looking for snow leopards, blue sheep and Ladakh urial. Nights fall to around -20 °C.'
         }
     ]),
 
@@ -421,6 +453,30 @@ const TREKS = [
             months: [7, 8, 9], tags: ['pass', 'temple', 'valley'],
             route: ['Lamayuru', 'Wanla', 'Photoksar', 'Sirsir La', 'Singge La', 'Lingshed', 'Hanumil', 'Pishu', 'Karsha', 'Padum'],
             summary: 'The great Zanskar traverse: a chain of high passes linking Lamayuru to Padum past Lingshed and Karsha monasteries.'
+        },
+        {
+            id: 'phuktal', name: 'Phuktal Monastery', short: 'Phuktal',
+            region: 'Lungnak valley', base: 'Purne', mapQuery: 'Phuktal Monastery',
+            lat: 33.2443, lng: 77.18, maxAlt: 3850, days: 2, km: 16, difficulty: 'easy',
+            months: [6, 7, 8, 9], tags: ['temple', 'valley'],
+            route: ['Purne', 'Lungnak river trail', 'Phuktal Gompa', 'Purne'],
+            summary: 'A walk along the Lungnak river to Phuktal, a monastery built into a cave in a cliff face more than 600 years ago.'
+        },
+        {
+            id: 'umasi-la', name: 'Padum to Kishtwar over Umasi La', short: 'Umasi La',
+            region: 'Zanskar to Paddar', base: 'Padum', mapQuery: 'Umasi La',
+            lat: 33.38, lng: 76.47, maxAlt: 5340, days: 7, km: 75, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'glacier'],
+            route: ['Padum', 'Ating', 'Bardan', 'Umasi La base', 'Umasi La', 'Machail', 'Gulabgarh'],
+            summary: 'An old traders\' route over a glaciated pass from Zanskar down into the Paddar valley of Kishtwar. Ropes and an experienced guide are needed.'
+        },
+        {
+            id: 'kang-la-miyar', name: 'Miyar Valley over Kang La', short: 'Kang La',
+            region: 'Lahaul to Zanskar', base: 'Changut', mapQuery: 'Kang La, Zanskar',
+            lat: 33.02, lng: 76.8, maxAlt: 5450, days: 10, km: 110, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'glacier', 'valley', 'meadow'],
+            route: ['Changut', 'Miyar valley', 'Miyar glacier', 'Kang La', 'Ating'],
+            summary: 'Up the flowered Miyar valley in Lahaul, along the Miyar glacier and over the Kang La into Zanskar. Long glacier days with crevasses.'
         }
     ]),
 
@@ -1428,7 +1484,7 @@ function renderChartTabs() {
 function renderChart(animate = false) {
     const svg = $('#altChart');
     const treks = TREKS.filter(t => chartArea === 'all' || t.area === chartArea).sort((a, b) => a.maxAlt - b.maxAlt);
-    const top = 30, bottom = 380, left = 50, right = 20, maxY = 6000;
+    const top = 30, bottom = 380, left = 50, right = 20, maxY = Math.ceil(MAX_ALT / 1000) * 1000;
     // Wide enough that every peak stays readable; the chart scrolls sideways when needed.
     const step = Math.max((1000 - left - right) / treks.length, 46);
     const W = left + right + step * treks.length;
@@ -1440,7 +1496,7 @@ function renderChart(animate = false) {
     svg.style.maxWidth = treks.length < 5 ? '720px' : '';
     svg.classList.toggle('dense', step < 62);
 
-    const grid = [0, 1000, 2000, 3000, 4000, 5000, 6000].map(v =>
+    const grid = Array.from({ length: maxY / 1000 + 1 }, (_, i) => i * 1000).map(v =>
         `<line x1="${left}" x2="${W - right}" y1="${y(v)}" y2="${y(v)}"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end">${v ? fmt(v) : '0 m'}</text>`).join('');
 
     const peaks = treks.map((t, i) => {
