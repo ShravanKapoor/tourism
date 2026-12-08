@@ -1,0 +1,357 @@
+/* Trek pages, the A–Z index and the credits page. Loaded after style.css. */
+
+.trek-page main {
+    padding-bottom: 4rem;
+}
+
+.crumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .5rem;
+    padding-block: 1rem .8rem;
+    font-size: .85rem;
+    color: var(--stone);
+}
+
+.crumbs li + li::before {
+    content: "/";
+    margin-right: .5rem;
+    color: var(--line);
+}
+
+.crumbs a {
+    color: var(--stone);
+}
+
+.crumbs [aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.tp-hero {
+    position: relative;
+    aspect-ratio: 1160 / 440;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--pine-2);
+}
+
+.tp-hero svg,
+.tp-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tp-hero .photo-credit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2rem 1rem .6rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .6));
+}
+
+.tp {
+    max-width: 880px;
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 1.75rem;
+}
+
+.tp-head h1 {
+    margin-top: .6rem;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -.01em;
+}
+
+.tp-region {
+    margin-top: .4rem;
+    color: var(--stone);
+}
+
+.tp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.tp-actions .btn[aria-pressed="true"] {
+    border-color: var(--ink);
+}
+
+.tp-summary {
+    font-size: 1.12rem;
+    max-width: 65ch;
+}
+
+.tp .notice {
+    margin: 0;
+}
+
+.tp-section {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.tp-section h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: .9rem;
+}
+
+.tp-note {
+    margin-top: .6rem;
+    color: var(--stone);
+}
+
+.near {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+}
+
+.near a,
+.az-list a {
+    display: grid;
+    gap: .3rem;
+    justify-items: start;
+    height: 100%;
+    padding: .9rem 1rem;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    transition: border-color .2s, transform .2s var(--ease);
+}
+
+.near a:hover,
+.az-list a:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+}
+
+.near b,
+.az-list b {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-stretch: 108%;
+}
+
+.near-meta {
+    font-size: .8rem;
+    color: var(--stone);
+}
+
+.print-only {
+    display: none;
+}
+
+/* A–Z index and credits */
+
+.az .tp-head {
+    padding-block: 1.5rem 1rem;
+}
+
+.az .tp-head h1 {
+    margin-top: .4rem;
+}
+
+.az .tp-summary {
+    margin-top: .6rem;
+}
+
+.az .tp-summary a {
+    color: var(--signal-ink);
+}
+
+.az-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1rem;
+}
+
+.az-jump .chip {
+    text-decoration: none;
+}
+
+.az-group {
+    padding-top: 1.75rem;
+}
+
+.az-group h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: .9rem;
+}
+
+.az-count {
+    font-size: .9rem;
+    color: var(--stone);
+    vertical-align: middle;
+}
+
+.az-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: .6rem;
+}
+
+.az-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    font-size: .8rem;
+    color: var(--stone);
+}
+
+.credits {
+    list-style: none;
+    display: grid;
+    gap: .8rem;
+}
+
+.credits li {
+    padding: .8rem 1rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: .9rem;
+}
+
+.credits a {
+    color: var(--ink);
+}
+
+@media (max-width: 640px) {
+    .tp-hero {
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+    }
+
+    .tp .dlg-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .near {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Printable trek sheet */
+
+@media print {
+    @page {
+        margin: 14mm;
+    }
+
+    body {
+        background: #fff;
+        font-size: 10.5pt;
+    }
+
+    .site-header,
+    .site-footer,
+    .crumbs,
+    .no-print,
+    .skip-link,
+    .prof-tip,
+    .share-menu {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    .trek-page main {
+        padding: 0;
+    }
+
+    .wrap {
+        padding: 0;
+        max-width: none;
+    }
+
+    .tp-hero {
+        aspect-ratio: 1160 / 300;
+        border-radius: 8px;
+    }
+
+    .tp {
+        max-width: none;
+        gap: .6rem;
+        padding-top: .8rem;
+    }
+
+    .tp-head h1 {
+        font-size: 24pt;
+    }
+
+    .tp-summary {
+        font-size: 11pt;
+    }
+
+    .tp-section {
+        padding-top: .6rem;
+        break-inside: avoid-page;
+    }
+
+    #days {
+        break-inside: auto;
+    }
+
+    .tp-section h2 {
+        font-size: 14pt;
+        margin-bottom: .4rem;
+    }
+
+    .profile {
+        break-inside: avoid;
+    }
+
+    .itin li {
+        padding: .25rem 0;
+        break-inside: avoid;
+    }
+
+    .wx-days li,
+    .dlg-stats div,
+    .acclim {
+        background: #fff;
+    }
+
+    .pack input {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 11px;
+        height: 11px;
+        border: 1.5px solid #000;
+        border-radius: 2px;
+    }
+
+    .pack input:checked+span {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .print-foot {
+        margin-top: .8rem;
+        font-size: 8.5pt;
+        color: var(--stone);
+    }
+
+    *,
+    *::before,
+    *::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        animation: none !important;
+        transition: none !important;
+    }
+}

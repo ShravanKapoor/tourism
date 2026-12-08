@@ -7,7 +7,18 @@
     <title>Thrill Tourism</title>
     <meta name="description"
         content="Find Himalayan and Karakoram treks across India, Pakistan, Nepal, Bhutan and Tibet by difficulty, altitude and season, and see every trailhead on a map.">
+    <link rel="canonical" href="https://shravankapoor.github.io/tourism/Thrill%20Tourism/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Thrill Tourism">
+    <meta property="og:title" content="Thrill Tourism: Himalayan and Karakoram treks">
+    <meta property="og:description"
+        content="Find Himalayan and Karakoram treks by difficulty, altitude and season, with day-by-day plans, live weather and a map of every trailhead.">
+    <meta property="og:url" content="https://shravankapoor.github.io/tourism/Thrill%20Tourism/">
+    <meta property="og:image" content="https://shravankapoor.github.io/tourism/Thrill%20Tourism/images/og-default.jpg">
+    <meta property="og:image:alt" content="Thrill Tourism: Himalayan treks">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0b201c">
+    <link rel="manifest" href="../manifest.webmanifest">
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -26,6 +37,10 @@
     <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
         crossorigin="anonymous"></script>
+    <script defer src="treks.js"></script>
+    <script defer src="itineraries.js"></script>
+    <script defer src="trek-photos.js"></script>
+    <script defer src="trek-tools.js"></script>
     <script defer src="script.js"></script>
 </head>
 
@@ -47,6 +62,9 @@
                 <a href="#notes">Trail notes</a>
             </nav>
             <div class="header-actions">
+                <button type="button" class="btn btn-ghost" id="installApp" hidden>
+                    <i class="bi bi-download" aria-hidden="true"></i><span class="hide-sm"> Install app</span>
+                </button>
                 <button type="button" class="btn btn-ghost js-near-me" aria-label="Sort treks by distance from me">
                     <i class="bi bi-cursor-fill" aria-hidden="true"></i><span class="hide-sm"> Near me</span>
                 </button>
@@ -394,6 +412,16 @@
             <p class="dlg-summary" id="dlgSummary"></p>
             <p class="notice notice-alt" id="dlgAms" hidden></p>
 
+            <section class="dlg-wx" aria-labelledby="dlgWxTitle">
+                <h3 id="dlgWxTitle">Weather this week</h3>
+                <div class="wx" id="dlgWx"></div>
+            </section>
+
+            <details class="dlg-days" id="dlgDaysBox">
+                <summary><h3>Day by day</h3> <span class="dlg-days-hint" id="dlgDaysHint"></span></summary>
+                <div id="dlgDays"></div>
+            </details>
+
             <h3>Route</h3>
             <ol class="route" id="dlgRoute"></ol>
 
@@ -408,9 +436,18 @@
             <ul class="pack" id="dlgPack"></ul>
 
             <div class="dlg-actions">
+                <a class="btn btn-ghost" id="dlgPage">
+                    <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Full trek page
+                </a>
+                <button type="button" class="btn btn-ghost" id="dlgShare">
+                    <i class="bi bi-share" aria-hidden="true"></i> Share
+                </button>
+                <a class="btn btn-ghost" id="dlgPrint" target="_blank" rel="noopener">
+                    <i class="bi bi-printer" aria-hidden="true"></i> Print sheet
+                </a>
                 <button type="button" class="btn btn-ghost" id="dlgFav"></button>
                 <a class="btn btn-ghost" id="dlgDirections" target="_blank" rel="noopener">
-                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in Google Maps
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Google Maps
                 </a>
                 <button type="button" class="btn btn-signal" id="dlgMap">
                     <i class="bi bi-map" aria-hidden="true"></i> Show on map

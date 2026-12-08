@@ -1,0 +1,16 @@
+{
+    "name": "Thrill Tourism: Himalayan treks",
+    "short_name": "Thrill Treks",
+    "description": "Find Himalayan and Karakoram treks by difficulty, altitude and season, with day-by-day plans you can keep offline.",
+    "id": "./Thrill%20Tourism/",
+    "start_url": "./Thrill%20Tourism/?source=app",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#f6f8f6",
+    "theme_color": "#0b201c",
+    "icons": [
+        { "src": "Thrill%20Tourism/images/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "Thrill%20Tourism/images/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "Thrill%20Tourism/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

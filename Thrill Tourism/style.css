@@ -806,6 +806,19 @@ input[type="range"] {
     cursor: pointer;
 }
 
+.trek-art img.trek-photo[hidden],
+.dlg-art.no-photo img,
+.dlg-art.no-photo .photo-credit {
+    display: none;
+}
+
+.dlg-days-hint {
+    margin-left: .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--stone);
+}
+
 .trek-open::after {
     content: "";
     position: absolute;
@@ -1976,6 +1989,418 @@ input[type="range"] {
 
 .dlg-actions .btn-signal {
     margin-left: auto;
+}
+
+/* ---------- Weather (Open-Meteo) ---------- */
+
+.wx-days {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .4rem;
+}
+
+.wx-days li {
+    display: grid;
+    justify-items: center;
+    gap: .15rem;
+    padding: .7rem .3rem;
+    border-radius: 12px;
+    background: var(--snow);
+    border: 1px solid var(--line);
+    text-align: center;
+    font-size: .8rem;
+}
+
+.wx-day {
+    font: 700 .68rem/1 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--stone);
+}
+
+.wx-icon {
+    font-size: 1.5rem;
+    color: var(--pine-3);
+    margin-block: .2rem;
+}
+
+.wx-label {
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.wx-temp {
+    font-size: .85rem;
+    color: var(--stone);
+}
+
+.wx-temp b {
+    color: var(--ink);
+}
+
+.wx-wet,
+.wx-wind {
+    color: var(--stone);
+    font-size: .75rem;
+}
+
+.wx-wind {
+    color: var(--signal-ink);
+    font-weight: 600;
+}
+
+.wx-note,
+.wx-loading {
+    margin-top: .6rem;
+    font-size: .85rem;
+    color: var(--stone);
+}
+
+.wx-note a {
+    color: var(--ink);
+}
+
+/* ---------- Day by day: acclimatisation check and altitude profile ---------- */
+
+.acclim {
+    display: flex;
+    gap: .8rem;
+    align-items: flex-start;
+    padding: .9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--snow);
+}
+
+.acclim > .bi {
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+.acclim-good > .bi {
+    color: var(--easy);
+}
+
+.acclim-warning {
+    background: #fff7e8;
+    border-color: #f1d49a;
+}
+
+.acclim-warning > .bi {
+    color: #b26b00;
+}
+
+.acclim-head {
+    font-weight: 600;
+}
+
+.acclim-label {
+    display: inline-block;
+    margin-right: .35rem;
+    padding: .05em .55em;
+    border-radius: 999px;
+    font: 700 .68rem/1.6 var(--font-mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--easy);
+    vertical-align: .1em;
+}
+
+.acclim-warning .acclim-label {
+    background: #b26b00;
+}
+
+.acclim p + p {
+    margin-top: .2rem;
+    color: var(--stone);
+    font-size: .92rem;
+}
+
+.profile {
+    margin-top: 1rem;
+}
+
+.prof-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1.2rem;
+    font-size: .82rem;
+    color: var(--stone);
+    margin-bottom: .4rem;
+}
+
+.prof-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.lg-line {
+    width: 22px;
+    height: 2px;
+    background: #2d5148;
+    position: relative;
+}
+
+.lg-line::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: -3.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2d5148;
+}
+
+.lg-high {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--stone);
+    background: #fff;
+}
+
+.lg-warn {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 11px solid #b26b00;
+}
+
+.profile-plot {
+    position: relative;
+}
+
+.profile-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.prof-axis {
+    font: 500 11px var(--font-mono);
+    fill: var(--stone);
+}
+
+.prof-ref,
+.prof-flag {
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+}
+
+.prof-ref {
+    font: 600 11px var(--font-body);
+    fill: var(--stone);
+}
+
+.prof-flag {
+    font: 700 11px var(--font-mono);
+    fill: var(--ink);
+}
+
+.prof-hit {
+    cursor: crosshair;
+}
+
+.prof-hit.on {
+    fill: rgba(45, 81, 72, .07);
+}
+
+.prof-tip {
+    position: absolute;
+    top: 0;
+    display: grid;
+    gap: .1rem;
+    max-width: 260px;
+    padding: .55rem .7rem;
+    border-radius: 10px;
+    background: var(--pine);
+    color: #fff;
+    font-size: .8rem;
+    line-height: 1.35;
+    pointer-events: none;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5);
+}
+
+.prof-tip span {
+    color: rgba(255, 255, 255, .8);
+}
+
+.profile figcaption {
+    margin-top: .3rem;
+    font-size: .8rem;
+    color: var(--stone);
+}
+
+.itin {
+    list-style: none;
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.itin li {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr auto;
+    gap: .2rem .8rem;
+    align-items: baseline;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.itin-day {
+    font: 700 .72rem/1.4 var(--font-mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--stone);
+}
+
+.itin-alt {
+    text-align: right;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.itin-alt small {
+    display: block;
+    font-weight: 500;
+    color: var(--stone);
+}
+
+.itin-flag {
+    grid-column: 2 / -1;
+    font-size: .85rem;
+    color: #8a5200;
+    font-weight: 600;
+}
+
+.itin-flag .bi {
+    color: #b26b00;
+}
+
+/* ---------- Share menu and photo credits ---------- */
+
+.share-menu {
+    position: absolute;
+    z-index: 20;
+    display: grid;
+    min-width: 190px;
+    padding: .35rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .35);
+}
+
+.share-menu a,
+.share-menu button {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem .7rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.share-menu a:hover,
+.share-menu button:hover {
+    background: var(--mist);
+}
+
+.photo-credit {
+    font-size: .72rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, .9);
+}
+
+.photo-credit a {
+    color: inherit;
+}
+
+.trek-art img.trek-photo,
+.dlg-art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dlg-art {
+    position: relative;
+    overflow: hidden;
+}
+
+.dlg-art .photo-credit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.6rem .9rem .5rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, .6));
+}
+
+.dlg-wx,
+.dlg-days {
+    border-top: 1px solid var(--line);
+    padding-top: .5rem;
+}
+
+.dlg-days summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.dlg-days summary::-webkit-details-marker {
+    display: none;
+}
+
+.dlg-days summary h3 {
+    display: inline;
+}
+
+.dlg-days summary::after {
+    content: "\F282";
+    font-family: bootstrap-icons;
+    float: right;
+    transition: transform .2s;
+}
+
+.dlg-days[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.dlg-days > :not(summary) {
+    margin-top: .8rem;
+}
+
+@media (max-width: 640px) {
+    .wx-days {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .itin li {
+        grid-template-columns: 1fr auto;
+    }
+
+    .itin-day {
+        grid-column: 1 / -1;
+    }
+
+    .itin-flag {
+        grid-column: 1 / -1;
+    }
 }
 
 /* ---------- Responsive ---------- */
