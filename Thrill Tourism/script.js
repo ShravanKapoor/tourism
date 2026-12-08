@@ -861,6 +861,49 @@ const TREKS = [
         }
     ]),
 
+    ...inArea('Azad Kashmir', 'Pakistan', [
+        {
+            id: 'ratti-gali', name: 'Ratti Gali Lake', short: 'Ratti Gali',
+            region: 'Neelum Valley', base: 'Dowarian', mapQuery: 'Ratti Gali Lake',
+            lat: 34.83, lng: 74.06, maxAlt: 3700, days: 2, km: 24, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Dowarian', 'Ratti Gali base camp', 'Ratti Gali Lake'],
+            summary: 'A glacial lake ringed by snowy peaks and flower meadows above the Neelum valley. Most people take a jeep to base camp and walk the last stretch.'
+        },
+        {
+            id: 'chitta-katha', name: 'Chitta Katha Lake', short: 'Chitta Katha',
+            region: 'Neelum Valley', base: 'Kel', mapQuery: 'Chitta Katha Lake',
+            lat: 34.93, lng: 74.47, maxAlt: 4100, days: 4, km: 40, difficulty: 'hard',
+            months: [7, 8], tags: ['lake', 'meadow', 'glacier'],
+            route: ['Kel', 'Domel', 'Utli Domel', 'Chitta Katha Lake'],
+            summary: 'A steep climb from Kel through the Domel meadows to a high lake below Hari Parbat peak, often with snow on its banks in midsummer.'
+        },
+        {
+            id: 'shounter-lake', name: 'Shounter Lake', short: 'Shounter',
+            region: 'Neelum Valley', base: 'Kel', mapQuery: 'Shounter Lake',
+            lat: 34.96, lng: 74.38, maxAlt: 3100, days: 2, km: 28, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'valley'],
+            route: ['Kel', 'Shounter valley', 'Shounter Lake'],
+            summary: 'Up the Shounter valley from Kel to a quiet lake in a wide green bowl, on the old route towards the Shounter Pass and Astore.'
+        },
+        {
+            id: 'arang-kel', name: 'Arang Kel', short: 'Arang Kel',
+            region: 'Neelum Valley', base: 'Kel', mapQuery: 'Arang Kel',
+            lat: 34.82, lng: 74.37, maxAlt: 2500, days: 1, km: 4, difficulty: 'easy',
+            months: [5, 6, 7, 8, 9, 10], tags: ['meadow', 'forest'],
+            route: ['Kel', 'Neelum river footbridge', 'Arang Kel'],
+            summary: 'A short, steep climb (or a cable car) from Kel to a village of wooden houses on a meadow high above the river.'
+        },
+        {
+            id: 'ganga-choti', name: 'Ganga Choti', short: 'Ganga Choti',
+            region: 'Bagh', base: 'Sudhan Gali', mapQuery: 'Ganga Choti',
+            lat: 34.06, lng: 73.77, maxAlt: 3050, days: 1, km: 10, difficulty: 'easy',
+            months: [4, 5, 6, 7, 8, 9, 10], tags: ['summit', 'meadow'],
+            route: ['Sudhan Gali', 'Ganga Choti summit'],
+            summary: 'A day hike from Sudhan Gali to an open summit with a view over the Pir Panjal and, on a clear day, Nanga Parbat.'
+        }
+    ]),
+
     ...inArea('Tibet', 'Tibet', [
         {
             id: 'kailash-kora', name: 'Mount Kailash Kora', short: 'Kailash',
@@ -932,7 +975,8 @@ const AREAS = {
     'Bhutan': 'Treks must be booked through a licensed Bhutanese tour operator and done with a guide. Visitors pay a Sustainable Development Fee for each night; Indian citizens pay a much lower rate. Fees change, so check before you book.',
     'Arunachal Pradesh': 'Indian citizens need an Inner Line Permit, and foreign nationals a Protected Area Permit. National parks such as Namdapha need a separate entry permit, and remote routes should be done with a local guide.',
     'Gilgit-Baltistan': 'Administered by Pakistan and also claimed by India. You need a Pakistani visa, which Indian citizens rarely get for tourism. Restricted zones such as the Baltoro (K2) and Snow Lake need a trekking permit through a licensed Pakistani operator.',
-    'Khyber Pakhtunkhwa': 'You need a Pakistani visa, which Indian citizens rarely get for tourism. Some valleys ask foreign visitors to register with the police, so check current security advice before you go.'
+    'Khyber Pakhtunkhwa': 'You need a Pakistani visa, which Indian citizens rarely get for tourism. Some valleys ask foreign visitors to register with the police, so check current security advice before you go.',
+    'Azad Kashmir': 'Administered by Pakistan as Azad Jammu & Kashmir and also claimed by India. You need a Pakistani visa, which Indian citizens rarely get for tourism. The Neelum valley runs along the Line of Control, so foreign visitors may need a No Objection Certificate. Check current security advice before you go.'
 };
 const AREA_ORDER = Object.keys(AREAS);
 
