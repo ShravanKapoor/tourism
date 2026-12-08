@@ -283,7 +283,8 @@ h3 {
 }
 
 .brand img {
-    height: 24px;
+    display: block;
+    height: 32px;
     width: auto;
 }
 
@@ -1726,8 +1727,14 @@ input[type="range"] {
 .footer-inner {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: .5rem;
+    gap: .75rem 1.5rem;
+}
+
+.footer-logo {
+    height: 32px;
+    width: auto;
 }
 
 .beta {

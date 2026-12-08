@@ -25,8 +25,7 @@ Trek facts (altitudes, distances, days, seasons, coordinates) and permit rules a
 - `Thrill Tourism/index.html`: the landing page
 - `Thrill Tourism/style.css`: all styles
 - `Thrill Tourism/script.js`: trek data and all interactive behaviour
-- `Thrill Tourism/image.jpg`: logo
-- `Thrill Tourism/images/`: photo used behind the hosts section (Unsplash). Trek cards draw their own mountain artwork.
+- `Thrill Tourism/images/`: the logo (`logo.svg`, and `logo-reversed.svg` for dark backgrounds), site icons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) and the photo behind the hosts section (Unsplash). Trek cards draw their own mountain artwork. The logo source is the "Thrill Tourism Logo" Figma file.
 - `index.html`: redirects to the landing page, so the site also works from the repo root (for example on GitHub Pages)
 
 ## Run locally
