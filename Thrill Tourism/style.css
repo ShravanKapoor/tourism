@@ -1438,6 +1438,8 @@ input[type="range"] {
 
 .map-list .mono {
     margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
     font-size: .8rem;
     color: var(--stone);
 }

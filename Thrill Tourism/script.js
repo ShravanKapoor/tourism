@@ -743,6 +743,124 @@ const TREKS = [
         }
     ]),
 
+    ...inArea('Gilgit-Baltistan', 'Pakistan', [
+        {
+            id: 'k2-base-camp', name: 'K2 Base Camp & Gondogoro La', short: 'K2 Base Camp',
+            region: 'Baltoro, Karakoram', base: 'Askole', mapQuery: 'K2 Base Camp',
+            lat: 35.84, lng: 76.51, maxAlt: 5585, days: 16, km: 170, difficulty: 'hard',
+            months: [6, 7, 8], tags: ['glacier', 'pass'],
+            route: ['Askole', 'Jhola', 'Paiju', 'Urdukas', 'Goro II', 'Concordia', 'K2 Base Camp', 'Ali Camp', 'Gondogoro La', 'Hushe'],
+            summary: 'Up the Baltoro glacier to Concordia, where K2, Broad Peak and the Gasherbrums stand together, then out over the Gondogoro La on fixed ropes. If the pass is closed, return the way you came.'
+        },
+        {
+            id: 'snow-lake-hispar', name: 'Snow Lake & Hispar La', short: 'Snow Lake',
+            region: 'Biafo & Hispar glaciers', base: 'Askole', mapQuery: 'Snow Lake, Karakoram',
+            lat: 35.98, lng: 75.78, maxAlt: 5151, days: 18, km: 120, difficulty: 'hard',
+            months: [6, 7, 8], tags: ['glacier', 'pass'],
+            route: ['Askole', 'Namla', 'Mango', 'Baintha', 'Karpogoro', 'Snow Lake', 'Hispar La', 'Hispar', 'Nagar'],
+            summary: 'A long glacier traverse up the Biafo to the ice basin of Snow Lake and over the Hispar La: one of the longest glacier journeys outside the polar regions. Rope and crevasse skills needed.'
+        },
+        {
+            id: 'fairy-meadows', name: 'Fairy Meadows & Nanga Parbat Base Camp', short: 'Fairy Meadows',
+            region: 'Diamer', base: 'Tato', mapQuery: 'Fairy Meadows',
+            lat: 35.39, lng: 74.58, maxAlt: 3967, days: 3, km: 30, difficulty: 'easy',
+            months: [6, 7, 8, 9], tags: ['meadow', 'glacier', 'forest'],
+            route: ['Raikot Bridge', 'Tato', 'Fairy Meadows', 'Beyal Camp', 'Nanga Parbat Base Camp'],
+            summary: 'A jeep ride to Tato, then a walk up to the pine meadows facing the Raikot face of Nanga Parbat, and on along the glacier to base camp.'
+        },
+        {
+            id: 'rupal-face', name: 'Nanga Parbat Rupal Face', short: 'Rupal Face',
+            region: 'Astore', base: 'Tarashing', mapQuery: 'Rupal Valley',
+            lat: 35.15, lng: 74.65, maxAlt: 3700, days: 4, km: 36, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['valley', 'glacier', 'meadow'],
+            route: ['Tarashing', 'Rupal village', 'Herrligkoffer Base Camp', 'Latobo', 'Shaigiri'],
+            summary: 'Into the Rupal valley beneath the south face of Nanga Parbat, one of the highest mountain walls on Earth, camping in shepherds\' meadows.'
+        },
+        {
+            id: 'rakaposhi-base-camp', name: 'Rakaposhi Base Camp', short: 'Rakaposhi BC',
+            region: 'Nagar', base: 'Minapin', mapQuery: 'Rakaposhi Base Camp',
+            lat: 36.15, lng: 74.53, maxAlt: 3500, days: 2, km: 20, difficulty: 'moderate',
+            months: [5, 6, 7, 8, 9, 10], tags: ['glacier', 'meadow'],
+            route: ['Minapin', 'Hapakun', 'Tagafari', 'Rakaposhi Base Camp'],
+            summary: 'A steep climb from Minapin to the Tagafari meadow on the edge of the Minapin glacier, right under the north face of Rakaposhi.'
+        },
+        {
+            id: 'rush-lake', name: 'Rush Lake', short: 'Rush Lake',
+            region: 'Nagar', base: 'Hoper', mapQuery: 'Rush Lake, Nagar',
+            lat: 36.17, lng: 74.87, maxAlt: 4694, days: 5, km: 40, difficulty: 'hard',
+            months: [6, 7, 8, 9], tags: ['lake', 'glacier'],
+            route: ['Hoper', 'Hopar glacier', 'Barpu', 'Phahi Phari', 'Chidin Harai', 'Rush Lake'],
+            summary: 'Along the Barpu glacier to one of the highest alpine lakes in the world, with views of Spantik and the Batura peaks.'
+        },
+        {
+            id: 'patundas', name: 'Patundas Meadows', short: 'Patundas',
+            region: 'Upper Hunza (Gojal)', base: 'Passu', mapQuery: 'Patundas, Passu',
+            lat: 36.47, lng: 74.82, maxAlt: 4200, days: 3, km: 30, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['meadow', 'glacier', 'ridge'],
+            route: ['Passu', 'Passu glacier', 'Patundas'],
+            summary: 'Above the Passu glacier to a high grazing plateau with a view down onto the Batura and Passu glaciers and the Passu Cones.'
+        },
+        {
+            id: 'shimshal-pass', name: 'Shimshal Pass', short: 'Shimshal Pass',
+            region: 'Upper Hunza (Gojal)', base: 'Shimshal', mapQuery: 'Shimshal Pass',
+            lat: 36.44, lng: 75.8, maxAlt: 4735, days: 7, km: 70, difficulty: 'hard',
+            months: [6, 7, 8], tags: ['pass', 'valley', 'lake'],
+            route: ['Shimshal', 'Gar-e-Sar', 'Arbab Purien', 'Shuijerab', 'Shimshal Pass', 'Shuwert'],
+            summary: 'The summer route of the Shimshal yak herders to their high pastures on the Pamir, with lakes at the pass.'
+        },
+        {
+            id: 'naltar-lakes', name: 'Naltar Lakes', short: 'Naltar',
+            region: 'Gilgit', base: 'Naltar', mapQuery: 'Naltar Valley',
+            lat: 36.2, lng: 74.19, maxAlt: 3100, days: 2, km: 24, difficulty: 'easy',
+            months: [5, 6, 7, 8, 9, 10], tags: ['lake', 'forest'],
+            route: ['Naltar Bala', 'Satrangi Lake', 'Blue Lake', 'Bashkiri Lake'],
+            summary: 'Pine forest and a chain of clear, coloured lakes in the Naltar valley above Gilgit. An easy introduction to the region.'
+        },
+        {
+            id: 'ultar-meadow', name: 'Ultar Meadow', short: 'Ultar',
+            region: 'Hunza', base: 'Karimabad', mapQuery: 'Ultar Meadow',
+            lat: 36.33, lng: 74.67, maxAlt: 3300, days: 1, km: 10, difficulty: 'moderate',
+            months: [5, 6, 7, 8, 9, 10], tags: ['meadow', 'glacier'],
+            route: ['Karimabad', 'Baltit Fort', 'Ultar Nala', 'Ultar Meadow'],
+            summary: 'From Baltit Fort in Karimabad up the Ultar gorge to a shepherd\'s meadow under the Ultar glacier and Ladyfinger Peak.'
+        }
+    ]),
+
+    ...inArea('Khyber Pakhtunkhwa', 'Pakistan', [
+        {
+            id: 'ansoo-lake', name: 'Saiful Muluk to Ansoo Lake', short: 'Ansoo Lake',
+            region: 'Kaghan Valley', base: 'Naran', mapQuery: 'Ansoo Lake',
+            lat: 34.85, lng: 73.72, maxAlt: 4245, days: 2, km: 24, difficulty: 'hard',
+            months: [7, 8], tags: ['lake', 'meadow'],
+            route: ['Naran', 'Lake Saiful Muluk', 'Ansoo Lake'],
+            summary: 'From the well-known Lake Saiful Muluk up to Ansoo Lake, a high tarn shaped like a teardrop. Only snow-free in high summer.'
+        },
+        {
+            id: 'kumrat-katora', name: 'Kumrat to Katora Lake', short: 'Katora Lake',
+            region: 'Upper Dir', base: 'Thal', mapQuery: 'Katora Lake, Kumrat',
+            lat: 35.45, lng: 72.18, maxAlt: 3500, days: 3, km: 30, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'meadow', 'forest'],
+            route: ['Thal', 'Kumrat valley', 'Jahaz Banda', 'Katora Lake'],
+            summary: 'Through the deodar forest of Kumrat to the Jahaz Banda meadows and on to a bowl-shaped lake under the Hindu Kush.'
+        },
+        {
+            id: 'makra-peak', name: 'Makra Peak', short: 'Makra Peak',
+            region: 'Kaghan Valley', base: 'Shogran', mapQuery: 'Makra Peak',
+            lat: 34.6, lng: 73.5, maxAlt: 3885, days: 2, km: 18, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['summit', 'meadow'],
+            route: ['Shogran', 'Siri Paye', 'Makra Peak'],
+            summary: 'From the meadows of Siri Paye above Shogran to a summit looking across the Kaghan valley and towards Nanga Parbat.'
+        },
+        {
+            id: 'mushkpuri', name: 'Mushkpuri Top', short: 'Mushkpuri',
+            region: 'Galyat', base: 'Dunga Gali', mapQuery: 'Mushkpuri Top',
+            lat: 34.07, lng: 73.4, maxAlt: 2800, days: 1, km: 8, difficulty: 'easy',
+            months: [3, 4, 5, 6, 9, 10, 11], tags: ['summit', 'forest'],
+            route: ['Dunga Gali', 'Mushkpuri Top'],
+            summary: 'A short forest walk from Dunga Gali to an open summit above the hill stations of the Galyat, near Islamabad.'
+        }
+    ]),
+
     ...inArea('Tibet', 'Tibet', [
         {
             id: 'kailash-kora', name: 'Mount Kailash Kora', short: 'Kailash',
@@ -812,7 +930,9 @@ const AREAS = {
     'Tibet': 'Foreign visitors need a Tibet Travel Permit through a licensed Tibetan tour operator and must travel with a guide. Kailash and Everest need further permits.',
     'Sikkim & Darjeeling': 'Khangchendzonga National Park needs a park permit and a registered guide; foreign nationals also need a Restricted Area Permit. Singalila (Sandakphu) needs a park permit and local guide.',
     'Bhutan': 'Treks must be booked through a licensed Bhutanese tour operator and done with a guide. Visitors pay a Sustainable Development Fee for each night; Indian citizens pay a much lower rate. Fees change, so check before you book.',
-    'Arunachal Pradesh': 'Indian citizens need an Inner Line Permit, and foreign nationals a Protected Area Permit. National parks such as Namdapha need a separate entry permit, and remote routes should be done with a local guide.'
+    'Arunachal Pradesh': 'Indian citizens need an Inner Line Permit, and foreign nationals a Protected Area Permit. National parks such as Namdapha need a separate entry permit, and remote routes should be done with a local guide.',
+    'Gilgit-Baltistan': 'Administered by Pakistan and also claimed by India. You need a Pakistani visa, which Indian citizens rarely get for tourism. Restricted zones such as the Baltoro (K2) and Snow Lake need a trekking permit through a licensed Pakistani operator.',
+    'Khyber Pakhtunkhwa': 'You need a Pakistani visa, which Indian citizens rarely get for tourism. Some valleys ask foreign visitors to register with the police, so check current security advice before you go.'
 };
 const AREA_ORDER = Object.keys(AREAS);
 
@@ -1434,6 +1554,7 @@ const QUESTIONS = [
             { v: 'Nepal', icon: 'bi-geo-alt', t: 'Nepal', s: 'Everest, Annapurna, Langtang, Manaslu' },
             { v: 'Tibet', icon: 'bi-geo-alt', t: 'Tibet', s: 'Kailash, Everest north side, old monastery trails' },
             { v: 'Bhutan', icon: 'bi-geo-alt', t: 'Bhutan', s: 'Druk Path, Jomolhari, the Snowman' },
+            { v: 'Pakistan', icon: 'bi-geo-alt', t: 'Pakistan', s: 'K2, Nanga Parbat, Hunza, Kaghan' },
             { v: 'any', icon: 'bi-globe-asia-australia', t: 'Anywhere', s: 'Surprise me' }
         ]
     },
@@ -1633,7 +1754,7 @@ function initLeaflet(el) {
 
 /* ---------- Fallback: a drawn map without tiles ---------- */
 
-const SCHEMATIC = { w: 1000, h: 500, lon: [72.8, 97.2], lat: [26.4, 35.4] };
+const SCHEMATIC = { w: 1000, h: 520, lon: [71.2, 97.2], lat: [26.2, 37.6] };
 
 function project(lat, lng) {
     const { w, h, lon, lat: la } = SCHEMATIC;
@@ -1646,10 +1767,10 @@ function renderSchematic(el) {
     const crest = [[35.3, 73.6], [34.3, 75.4], [33.2, 76.6], [32.3, 77.7], [31.2, 78.6], [30.4, 79.9], [29.8, 81], [29.1, 82.5],
         [28.6, 84], [28.2, 85.6], [27.95, 86.9], [27.75, 88.2], [27.9, 89.6], [27.85, 91], [27.8, 92.5], [28.3, 94], [28.6, 95.5], [28.3, 96.8]];
     const line = crest.map(([la, lo], i) => `${i ? 'L' : 'M'}${project(la, lo).map(v => v.toFixed(1)).join(' ')}`).join(' ');
-    const labels = [['TIBET (CHINA)', 32.4, 86], ['NEPAL', 29.35, 82.6], ['INDIA', 27.4, 78.5], ['BHUTAN', 26.75, 90.2], ['ARUNACHAL', 27.05, 94.4]]
+    const labels = [['TIBET (CHINA)', 32.4, 86], ['NEPAL', 29.35, 82.6], ['INDIA', 27.4, 78.5], ['BHUTAN', 26.75, 90.2], ['PAKISTAN', 31.2, 73.4], ['ARUNACHAL', 27.05, 94.4]]
         .map(([n, la, lo]) => { const [x, y] = project(la, lo); return `<text class="country" x="${x}" y="${y}">${n}</text>`; }).join('');
     const grid = [74, 78, 82, 86, 90, 94].map(lo => { const [x] = project(30, lo); return `<line x1="${x}" x2="${x}" y1="0" y2="${h}"/>`; }).join('')
-        + [28, 30, 32, 34].map(la => { const [, y] = project(la, 80); return `<line x1="0" x2="${w}" y1="${y}" y2="${y}"/>`; }).join('');
+        + [28, 30, 32, 34, 36].map(la => { const [, y] = project(la, 80); return `<line x1="0" x2="${w}" y1="${y}" y2="${y}"/>`; }).join('');
     const pins = TREKS.map(t => {
         const [x, y] = project(t.lat, t.lng);
         return `<g class="s-pin ${t.difficulty}" data-id="${t.id}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" tabindex="0" role="button"
