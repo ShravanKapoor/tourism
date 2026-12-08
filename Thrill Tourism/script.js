@@ -159,7 +159,7 @@ const TREKS = [
         }
     ]),
 
-    ...inArea('Kashmir', 'India', [
+    ...inArea('Jammu & Kashmir', 'India', [
         {
             id: 'kashmir-great-lakes', name: 'Kashmir Great Lakes', short: 'Great Lakes',
             region: 'Sonamarg', base: 'Sonamarg', mapQuery: 'Gadsar Lake, Kashmir',
@@ -175,6 +175,62 @@ const TREKS = [
             months: [7, 8, 9], tags: ['lake', 'meadow'],
             route: ['Aru', 'Lidderwat', 'Shekwas', 'Tarsar Lake', 'Sundersar Lake', 'Marsar viewpoint'],
             summary: 'Twin turquoise lakes above the Lidder valley, with easy riverside camps in between.'
+        },
+        {
+            id: 'amarnath', name: 'Amarnath Yatra', short: 'Amarnath',
+            region: 'Pahalgam', base: 'Chandanwari', mapQuery: 'Amarnath Cave',
+            lat: 34.215, lng: 75.501, maxAlt: 4276, days: 4, km: 46, difficulty: 'moderate',
+            months: [7, 8], tags: ['temple', 'pass', 'lake'],
+            route: ['Chandanwari', 'Pissu Top', 'Sheshnag Lake', 'Mahagunas Pass', 'Panchtarni', 'Amarnath Cave', 'Baltal'],
+            summary: 'The Pahalgam pilgrim route to the ice lingam of the Amarnath cave, past Sheshnag lake and over Mahagunas Pass. Open only during the yatra in July and August, with compulsory registration and a health certificate.'
+        },
+        {
+            id: 'kolahoi-glacier', name: 'Kolahoi Glacier', short: 'Kolahoi',
+            region: 'Pahalgam', base: 'Aru', mapQuery: 'Kolahoi Glacier',
+            lat: 34.2, lng: 75.27, maxAlt: 3800, days: 4, km: 40, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['glacier', 'meadow', 'valley'],
+            route: ['Aru', 'Lidderwat', 'Satlanjan', 'Kolahoi Glacier'],
+            summary: 'Up the Lidder valley past shepherd huts to the snout of the Kolahoi glacier, below the sharp pyramid of Kolahoi peak.'
+        },
+        {
+            id: 'tulian-lake', name: 'Tulian Lake', short: 'Tulian',
+            region: 'Pahalgam', base: 'Pahalgam', mapQuery: 'Tulian Lake',
+            lat: 33.99, lng: 75.37, maxAlt: 3684, days: 2, km: 32, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Pahalgam', 'Baisaran meadow', 'Dhabiyan', 'Tulian Lake'],
+            summary: 'A steep climb above Pahalgam through the Baisaran meadow to a high lake that holds floating ice well into summer.'
+        },
+        {
+            id: 'gangabal-lake', name: 'Naranag to Gangabal Lake', short: 'Gangabal',
+            region: 'Ganderbal', base: 'Naranag', mapQuery: 'Gangabal Lake',
+            lat: 34.43, lng: 74.93, maxAlt: 3570, days: 3, km: 30, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Naranag', 'Butsheri', 'Trunkhal', 'Nundkol Lake', 'Gangabal Lake'],
+            summary: 'A relentless climb from the ancient temples of Naranag to the twin lakes of Nundkol and Gangabal below the Harmukh glaciers.'
+        },
+        {
+            id: 'mahadev-peak', name: 'Mahadev Peak', short: 'Mahadev',
+            region: 'Srinagar', base: 'Fakir Gujri', mapQuery: 'Mahadev Peak, Srinagar',
+            lat: 34.13, lng: 74.98, maxAlt: 3966, days: 1, km: 16, difficulty: 'hard',
+            months: [5, 6, 7, 8, 9, 10], tags: ['summit'],
+            route: ['Fakir Gujri', 'Lidwas', 'Mahadev summit'],
+            summary: 'The peak that looms over Srinagar: a long, steep day climb above Dachigam with views over Dal Lake and the Pir Panjal.'
+        },
+        {
+            id: 'thajiwas-glacier', name: 'Thajiwas Glacier', short: 'Thajiwas',
+            region: 'Sonamarg', base: 'Sonamarg', mapQuery: 'Thajiwas Glacier',
+            lat: 34.27, lng: 75.33, maxAlt: 3050, days: 1, km: 8, difficulty: 'easy',
+            months: [5, 6, 7, 8, 9, 10], tags: ['glacier', 'meadow'],
+            route: ['Sonamarg', 'Thajiwas meadow', 'Thajiwas Glacier'],
+            summary: 'A gentle half-day walk from Sonamarg through pine and meadow to a glacier that keeps its snow through the summer.'
+        },
+        {
+            id: 'vaishno-devi', name: 'Vaishno Devi & Bhairon Ghati', short: 'Vaishno Devi',
+            region: 'Reasi', base: 'Katra', mapQuery: 'Vaishno Devi Bhawan',
+            lat: 33.03, lng: 74.948, maxAlt: 2017, days: 1, km: 28, difficulty: 'easy',
+            months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], tags: ['temple'],
+            route: ['Katra', 'Banganga', 'Ardhkuwari', 'Vaishno Devi Bhawan', 'Bhairon Ghati'],
+            summary: 'One of the most-walked mountain paths in India: a paved pilgrim trail from Katra to the cave shrine of Mata Vaishno Devi, open all year, day and night. A yatra registration slip is required.'
         }
     ]),
 
@@ -372,7 +428,7 @@ function inArea(area, country, list) {
 // Regions in map order (west to east), with a note on permits and access.
 // Rules change, so the dialog asks people to check before they travel.
 const AREAS = {
-    'Kashmir': 'Carry photo ID: the army checks it at posts along the route. Weather turns fast on the passes, so go with a registered operator.',
+    'Jammu & Kashmir': 'Carry photo ID: there are security checks along many routes. The Amarnath and Vaishno Devi yatras need registration. Weather turns fast on the high passes, so go with a registered operator.',
     'Ladakh': 'Spend two or three days in Leh (about 3,500 m) before you start. Areas near the border need an Inner Line Permit.',
     'Zanskar': 'Acclimatise in Leh first. Chadar runs only while the river is frozen solid and must be booked through a registered operator, with a medical check in Leh.',
     'Himachal Pradesh': 'Some routes cross national parks or high passes that need a forest department permit. Glacier crossings should be done with a registered guide.',
@@ -393,7 +449,7 @@ const MONTH_NOTES = [
     'Spring. Rhododendrons flower from Sikkim to the Annapurnas, and the Everest region gets busy. Mid-altitude Himalayan treks open.',
     'Peak spring season in Nepal and the eastern Himalaya. Most Indian trails are open, though high passes can still hold old snow.',
     'Long days and open passes. The monsoon reaches Sikkim, Nepal and Uttarakhand late in the month, so Ladakh and Kashmir open up.',
-    'Monsoon. Landslides and swollen streams in Uttarakhand, Himachal, Sikkim and Nepal. Head for rain-shadow Ladakh, Zanskar, Spiti and Tibet, or the Valley of Flowers in bloom.',
+    'Monsoon. Landslides and swollen streams in Uttarakhand, Himachal, Sikkim and Nepal. Head for rain-shadow Ladakh, Zanskar, Spiti and Tibet, the Valley of Flowers in bloom, or the Amarnath yatra in Kashmir.',
     'Monsoon continues. Kashmir, Ladakh, Spiti and Tibet are at their best; check road conditions before you travel elsewhere.',
     'After the monsoon: clear skies and green meadows. The best month for high passes in India, and the autumn season begins in Nepal.',
     'Crisp, clear weather everywhere. Peak season in Nepal and Sikkim, and excellent for passes and lakes before the first snow.',
