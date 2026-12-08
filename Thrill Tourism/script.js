@@ -649,6 +649,100 @@ const TREKS = [
         }
     ]),
 
+    ...inArea('Bhutan', 'Bhutan', [
+        {
+            id: 'druk-path', name: 'Druk Path', short: 'Druk Path',
+            region: 'Paro to Thimphu', base: 'Paro', mapQuery: 'Jimilang Tsho, Bhutan',
+            lat: 27.53, lng: 89.53, maxAlt: 4235, days: 6, km: 54, difficulty: 'moderate',
+            months: [3, 4, 5, 9, 10, 11], tags: ['lake', 'ridge', 'temple'],
+            route: ['Paro (National Museum)', 'Jele Dzong', 'Jangchulakha', 'Jimilang Tsho', 'Simkota Tsho', 'Phajoding', 'Thimphu'],
+            summary: 'The classic Bhutan trek: an old trade path over the ridge between Paro and Thimphu, past dzongs, high lakes and views of Gangkar Puensum.'
+        },
+        {
+            id: 'jomolhari', name: 'Jomolhari Trek', short: 'Jomolhari',
+            region: 'Paro', base: 'Drukgyel Dzong', mapQuery: 'Jangothang, Bhutan',
+            lat: 27.82, lng: 89.3, maxAlt: 4870, days: 9, km: 95, difficulty: 'hard',
+            months: [4, 5, 6, 9, 10, 11], tags: ['pass', 'valley', 'temple'],
+            route: ['Drukgyel Dzong', 'Shana', 'Thangthangkha', 'Jangothang', 'Nyile La', 'Lingshi', 'Shodu', 'Barshong', 'Dodena'],
+            summary: 'Up the Paro Chhu to the base camp below Jomolhari, then over Nyile La to Lingshi Dzong and down to Thimphu. Yak herders\' country.'
+        },
+        {
+            id: 'laya-gasa', name: 'Laya Gasa Trek', short: 'Laya Gasa',
+            region: 'Paro to Gasa', base: 'Drukgyel Dzong', mapQuery: 'Laya, Bhutan',
+            lat: 28.06, lng: 89.69, maxAlt: 5005, days: 14, km: 215, difficulty: 'hard',
+            months: [4, 5, 6, 9, 10], tags: ['pass', 'valley', 'hot-spring'],
+            route: ['Drukgyel Dzong', 'Jangothang', 'Lingshi', 'Chebisa', 'Robluthang', 'Sinche La', 'Limithang', 'Laya', 'Koina', 'Gasa hot springs'],
+            summary: 'Past Jomolhari and over a string of high passes to Laya, a village known for its conical bamboo hats, finishing at the Gasa hot springs.'
+        },
+        {
+            id: 'snowman', name: 'Snowman Trek', short: 'Snowman',
+            region: 'Lunana', base: 'Drukgyel Dzong', mapQuery: 'Thanza, Lunana, Bhutan',
+            lat: 28.07, lng: 90.23, maxAlt: 5320, days: 25, km: 340, difficulty: 'hard',
+            months: [9, 10], tags: ['pass', 'glacier', 'lake', 'valley'],
+            route: ['Drukgyel Dzong', 'Jangothang', 'Lingshi', 'Laya', 'Rodophu', 'Gangla Karchung La', 'Thanza', 'Rinchen Zoe La', 'Tshochena', 'Sephu'],
+            summary: 'One of the hardest treks in the world: about 25 days through remote Lunana with many passes above 5,000 m. Only possible in a short autumn window, and snow often closes it.'
+        },
+        {
+            id: 'dagala', name: 'Dagala Thousand Lakes', short: 'Dagala Lakes',
+            region: 'Thimphu', base: 'Genekha', mapQuery: 'Dagala, Bhutan',
+            lat: 27.27, lng: 89.6, maxAlt: 4520, days: 6, km: 48, difficulty: 'moderate',
+            months: [4, 5, 9, 10], tags: ['lake', 'meadow', 'pass'],
+            route: ['Genekha', 'Gur', 'Labatamba', 'Panka', 'Talakha', 'Chamgang'],
+            summary: 'A quiet trek south of Thimphu among dozens of small high lakes, with a view along the whole Bhutan Himalaya on a clear day.'
+        },
+        {
+            id: 'bumthang-owl', name: 'Bumthang Owl Trek', short: 'Owl Trek',
+            region: 'Bumthang', base: 'Menchugang', mapQuery: 'Bumthang, Bhutan',
+            lat: 27.58, lng: 90.73, maxAlt: 3870, days: 3, km: 30, difficulty: 'easy',
+            months: [3, 4, 5, 9, 10, 11, 12], tags: ['forest', 'temple', 'ridge'],
+            route: ['Menchugang', 'Drangela', 'Kitiphu', 'Jakar Dzong'],
+            summary: 'A short trek in central Bhutan through village and blue-pine forest, where owls call at night, ending above Jakar Dzong.'
+        },
+        {
+            id: 'tigers-nest', name: 'Tiger\'s Nest (Paro Taktsang)', short: 'Tiger\'s Nest',
+            region: 'Paro', base: 'Ramthangkha', mapQuery: 'Paro Taktsang',
+            lat: 27.4916, lng: 89.3634, maxAlt: 3120, days: 1, km: 9, difficulty: 'easy',
+            months: [1, 2, 3, 4, 5, 6, 9, 10, 11, 12], tags: ['temple', 'forest'],
+            route: ['Ramthangkha car park', 'Cafeteria viewpoint', 'Paro Taktsang'],
+            summary: 'The famous monastery on a cliff 900 m above the Paro valley: a steep half-day hike through pine forest to the temple door.'
+        },
+        {
+            id: 'merak-sakteng', name: 'Merak–Sakteng Trek', short: 'Merak–Sakteng',
+            region: 'Trashigang', base: 'Chaling', mapQuery: 'Merak, Bhutan',
+            lat: 27.33, lng: 91.95, maxAlt: 4150, days: 4, km: 50, difficulty: 'moderate',
+            months: [3, 4, 5, 9, 10, 11], tags: ['valley', 'pass', 'temple'],
+            route: ['Chaling', 'Mindrula', 'Merak', 'Nachung La', 'Miksa Teng', 'Sakteng', 'Joenkhar'],
+            summary: 'Through the eastern Bhutan home of the semi-nomadic Brokpa people, linking the villages of Merak and Sakteng over Nachung La.'
+        }
+    ]),
+
+    ...inArea('Arunachal Pradesh', 'India', [
+        {
+            id: 'talle-valley', name: 'Talle Valley', short: 'Talle Valley',
+            region: 'Ziro, Lower Subansiri', base: 'Pange', mapQuery: 'Talle Valley Wildlife Sanctuary',
+            lat: 27.62, lng: 93.92, maxAlt: 2400, days: 3, km: 32, difficulty: 'moderate',
+            months: [10, 11, 12, 1, 2, 3, 4], tags: ['forest', 'valley'],
+            route: ['Ziro', 'Pange', 'Talle Valley'],
+            summary: 'From the rice fields of the Apatani plateau at Ziro into the fir and bamboo forest of the Talle Valley sanctuary. Go with a local guide.'
+        },
+        {
+            id: 'namdapha', name: 'Namdapha: Deban to Firmbase', short: 'Namdapha',
+            region: 'Changlang', base: 'Deban', mapQuery: 'Namdapha National Park',
+            lat: 27.5, lng: 96.5, maxAlt: 600, days: 6, km: 60, difficulty: 'moderate',
+            months: [10, 11, 12, 1, 2, 3], tags: ['forest', 'valley'],
+            route: ['Deban', 'Hornbill', 'Haldibari', 'Bulbulia', 'Firmbase'],
+            summary: 'A low rainforest trek in one of India\'s largest national parks, with hornbills, gibbons and river crossings. Leeches after rain; a park permit and guide are required.'
+        },
+        {
+            id: 'mechuka', name: 'Mechuka Valley Walks', short: 'Mechuka',
+            region: 'Shi Yomi', base: 'Mechuka', mapQuery: 'Mechuka, Arunachal Pradesh',
+            lat: 28.6, lng: 94.12, maxAlt: 2300, days: 3, km: 25, difficulty: 'easy',
+            months: [3, 4, 5, 10, 11], tags: ['valley', 'temple', 'meadow'],
+            route: ['Mechuka', 'Samten Yongcha Monastery', 'Dorjeeling village', 'Siyom river'],
+            summary: 'Gentle walks around a wide Himalayan valley near the Tibet border, to a centuries-old hilltop monastery and Memba villages.'
+        }
+    ]),
+
     ...inArea('Tibet', 'Tibet', [
         {
             id: 'kailash-kora', name: 'Mount Kailash Kora', short: 'Kailash',
@@ -716,7 +810,9 @@ const AREAS = {
     'Uttarakhand': 'Treks in national parks and sanctuaries need a forest department permit and entry fee, usually arranged by your trek operator.',
     'Nepal': 'Treks need a national park or conservation area permit. Foreign trekkers are generally required to go with a licensed guide, and restricted areas such as Manaslu need a special permit.',
     'Tibet': 'Foreign visitors need a Tibet Travel Permit through a licensed Tibetan tour operator and must travel with a guide. Kailash and Everest need further permits.',
-    'Sikkim & Darjeeling': 'Khangchendzonga National Park needs a park permit and a registered guide; foreign nationals also need a Restricted Area Permit. Singalila (Sandakphu) needs a park permit and local guide.'
+    'Sikkim & Darjeeling': 'Khangchendzonga National Park needs a park permit and a registered guide; foreign nationals also need a Restricted Area Permit. Singalila (Sandakphu) needs a park permit and local guide.',
+    'Bhutan': 'Treks must be booked through a licensed Bhutanese tour operator and done with a guide. Visitors pay a Sustainable Development Fee for each night; Indian citizens pay a much lower rate. Fees change, so check before you book.',
+    'Arunachal Pradesh': 'Indian citizens need an Inner Line Permit, and foreign nationals a Protected Area Permit. National parks such as Namdapha need a separate entry permit, and remote routes should be done with a local guide.'
 };
 const AREA_ORDER = Object.keys(AREAS);
 
@@ -1329,14 +1425,15 @@ const QUESTIONS = [
         key: 'days', q: 'How many days can you spend on the trail?', options: [
             { v: 2, icon: 'bi-calendar-event', t: 'A weekend', s: '1 to 2 days' },
             { v: 7, icon: 'bi-calendar-week', t: 'About a week', s: '3 to 7 days' },
-            { v: 21, icon: 'bi-calendar-range', t: 'Two weeks or more', s: 'Up to 3 weeks' }
+            { v: 28, icon: 'bi-calendar-range', t: 'Two weeks or more', s: 'Up to four weeks' }
         ]
     },
     {
         key: 'where', q: 'Where would you like to go?', options: [
-            { v: 'India', icon: 'bi-geo-alt', t: 'Indian Himalaya', s: 'Kashmir and Ladakh to Uttarakhand and Sikkim' },
+            { v: 'India', icon: 'bi-geo-alt', t: 'Indian Himalaya', s: 'Kashmir and Ladakh to Sikkim and Arunachal' },
             { v: 'Nepal', icon: 'bi-geo-alt', t: 'Nepal', s: 'Everest, Annapurna, Langtang, Manaslu' },
             { v: 'Tibet', icon: 'bi-geo-alt', t: 'Tibet', s: 'Kailash, Everest north side, old monastery trails' },
+            { v: 'Bhutan', icon: 'bi-geo-alt', t: 'Bhutan', s: 'Druk Path, Jomolhari, the Snowman' },
             { v: 'any', icon: 'bi-globe-asia-australia', t: 'Anywhere', s: 'Surprise me' }
         ]
     },
@@ -1536,7 +1633,7 @@ function initLeaflet(el) {
 
 /* ---------- Fallback: a drawn map without tiles ---------- */
 
-const SCHEMATIC = { w: 1000, h: 560, lon: [72.8, 92.4], lat: [26.4, 35.4] };
+const SCHEMATIC = { w: 1000, h: 500, lon: [72.8, 97.2], lat: [26.4, 35.4] };
 
 function project(lat, lng) {
     const { w, h, lon, lat: la } = SCHEMATIC;
@@ -1547,11 +1644,11 @@ function renderSchematic(el) {
     const { w, h } = SCHEMATIC;
     // The main Himalayan crest, roughly, as a guide line.
     const crest = [[35.3, 73.6], [34.3, 75.4], [33.2, 76.6], [32.3, 77.7], [31.2, 78.6], [30.4, 79.9], [29.8, 81], [29.1, 82.5],
-        [28.6, 84], [28.2, 85.6], [27.95, 86.9], [27.75, 88.2], [27.9, 89.6], [27.85, 91], [27.6, 92.3]];
+        [28.6, 84], [28.2, 85.6], [27.95, 86.9], [27.75, 88.2], [27.9, 89.6], [27.85, 91], [27.8, 92.5], [28.3, 94], [28.6, 95.5], [28.3, 96.8]];
     const line = crest.map(([la, lo], i) => `${i ? 'L' : 'M'}${project(la, lo).map(v => v.toFixed(1)).join(' ')}`).join(' ');
-    const labels = [['TIBET (CHINA)', 32.4, 86], ['NEPAL', 29.35, 82.6], ['INDIA', 27.4, 78.5], ['BHUTAN', 27.35, 90.5]]
+    const labels = [['TIBET (CHINA)', 32.4, 86], ['NEPAL', 29.35, 82.6], ['INDIA', 27.4, 78.5], ['BHUTAN', 26.75, 90.2], ['ARUNACHAL', 27.05, 94.4]]
         .map(([n, la, lo]) => { const [x, y] = project(la, lo); return `<text class="country" x="${x}" y="${y}">${n}</text>`; }).join('');
-    const grid = [74, 78, 82, 86, 90].map(lo => { const [x] = project(30, lo); return `<line x1="${x}" x2="${x}" y1="0" y2="${h}"/>`; }).join('')
+    const grid = [74, 78, 82, 86, 90, 94].map(lo => { const [x] = project(30, lo); return `<line x1="${x}" x2="${x}" y1="0" y2="${h}"/>`; }).join('')
         + [28, 30, 32, 34].map(la => { const [, y] = project(la, 80); return `<line x1="0" x2="${w}" y1="${y}" y2="${y}"/>`; }).join('');
     const pins = TREKS.map(t => {
         const [x, y] = project(t.lat, t.lng);
