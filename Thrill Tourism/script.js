@@ -105,6 +105,54 @@ const TREKS = [
             months: [7, 8, 9], tags: ['pass', 'glacier'],
             route: ['Barshaini', 'Kheerganga', 'Tunda Bhuj', 'Thakur Kuan', 'Odi Thach', 'Mantalai Lake', 'Pin Parvati Pass', 'Mud'],
             summary: 'A long, expedition-style crossing from the Parvati Valley over glaciers into the Pin Valley of Spiti. For experienced trekkers with a guide.'
+        },
+        {
+            id: 'sar-pass', name: 'Sar Pass', short: 'Sar Pass',
+            region: 'Parvati Valley', base: 'Kasol', mapQuery: 'Sar Pass, Himachal Pradesh',
+            lat: 32.05, lng: 77.37, maxAlt: 4220, days: 5, km: 48, difficulty: 'moderate',
+            months: [5, 6, 9, 10], tags: ['pass', 'meadow', 'forest'],
+            route: ['Kasol', 'Grahan', 'Min Thach', 'Nagaru', 'Sar Pass', 'Biskeri Thach', 'Barshaini'],
+            summary: 'A classic first snow-pass trek above the Parvati Valley, with a long slide down the far side of the pass and camps in forest clearings.'
+        },
+        {
+            id: 'buran-ghati', name: 'Buran Ghati', short: 'Buran Ghati',
+            region: 'Shimla district', base: 'Janglik', mapQuery: 'Buran Ghati, Himachal Pradesh',
+            lat: 31.38, lng: 78.02, maxAlt: 4578, days: 7, km: 37, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['pass', 'meadow', 'forest'],
+            route: ['Janglik', 'Dayara', 'Litham', 'Dhunda', 'Buran Ghati', 'Munirang', 'Barua'],
+            summary: 'Huge meadows and a steep snow wall at the top of the pass, finished with a rappel down into the Kinnaur valley.'
+        },
+        {
+            id: 'shrikhand-mahadev', name: 'Shrikhand Mahadev', short: 'Shrikhand',
+            region: 'Kullu district', base: 'Jaon', mapQuery: 'Shrikhand Mahadev',
+            lat: 31.49, lng: 77.55, maxAlt: 5227, days: 5, km: 64, difficulty: 'hard',
+            months: [7], tags: ['temple', 'summit', 'lake'],
+            route: ['Jaon', 'Singhad', 'Thachru', 'Kali Ghati', 'Bhim Dwar', 'Parvati Bagh', 'Nain Sarovar', 'Shrikhand Mahadev'],
+            summary: 'One of the toughest pilgrim treks in India, climbing to a rock shrine at over 5,200 m. Only open during the July yatra, with registration.'
+        },
+        {
+            id: 'manimahesh-lake', name: 'Manimahesh Lake', short: 'Manimahesh',
+            region: 'Chamba', base: 'Hadsar', mapQuery: 'Manimahesh Lake',
+            lat: 32.396, lng: 76.636, maxAlt: 4080, days: 3, km: 26, difficulty: 'moderate',
+            months: [6, 7, 8, 9], tags: ['lake', 'temple'],
+            route: ['Hadsar', 'Dhancho', 'Gauri Kund', 'Manimahesh Lake'],
+            summary: 'A sacred lake below Manimahesh Kailash. Thousands of pilgrims walk here during the yatra in August and September.'
+        },
+        {
+            id: 'thamsar-pass', name: 'Bir to Bara Bhangal over Thamsar Pass', short: 'Thamsar',
+            region: 'Kangra', base: 'Billing', mapQuery: 'Thamsar Pass',
+            lat: 32.17, lng: 76.85, maxAlt: 4665, days: 8, km: 70, difficulty: 'hard',
+            months: [6, 9, 10], tags: ['pass', 'valley'],
+            route: ['Billing', 'Rajgunda', 'Plachak', 'Panhartu', 'Thamsar Pass', 'Marhi', 'Bara Bhangal'],
+            summary: 'From the paragliding hills of Bir over the Dhauladhar to Bara Bhangal, one of the most remote villages in Himachal.'
+        },
+        {
+            id: 'bijli-mahadev', name: 'Bijli Mahadev', short: 'Bijli Mahadev',
+            region: 'Kullu', base: 'Chansari', mapQuery: 'Bijli Mahadev Temple',
+            lat: 31.928, lng: 77.178, maxAlt: 2460, days: 1, km: 6, difficulty: 'easy',
+            months: [3, 4, 5, 6, 9, 10, 11, 12], tags: ['temple', 'ridge'],
+            route: ['Chansari', 'Bijli Mahadev temple'],
+            summary: 'A short, steep walk through pine forest to a hilltop temple with a view over the Kullu and Parvati valleys.'
         }
     ]),
 
@@ -156,6 +204,78 @@ const TREKS = [
             months: [10, 11, 12, 1, 2, 3, 4, 5], tags: ['meadow', 'forest'],
             route: ['Raithal', 'Gui', 'Dayara Bugyal', 'Bakaria Top'],
             summary: 'Some of the widest high meadows in India, green in autumn and deep in snow in winter, with the Gangotri peaks on the skyline.'
+        },
+        {
+            id: 'rupin-pass', name: 'Rupin Pass', short: 'Rupin Pass',
+            region: 'Uttarkashi to Kinnaur', base: 'Dhaula', mapQuery: 'Rupin Pass',
+            lat: 31.29, lng: 78.16, maxAlt: 4650, days: 8, km: 52, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['pass', 'valley', 'forest'],
+            route: ['Dhaula', 'Sewa', 'Jhaka', 'Saruwas Thach', 'Dhanderas Thach', 'Upper Waterfall', 'Rupin Pass', 'Ronti Gad', 'Sangla'],
+            summary: 'Hanging villages, a three-tier waterfall and a snow gully to the pass, crossing from Uttarakhand into the Kinnaur valley of Himachal.'
+        },
+        {
+            id: 'bali-pass', name: 'Bali Pass', short: 'Bali Pass',
+            region: 'Uttarkashi', base: 'Sankri', mapQuery: 'Bali Pass, Uttarakhand',
+            lat: 31.03, lng: 78.48, maxAlt: 4950, days: 8, km: 60, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['pass', 'valley'],
+            route: ['Sankri', 'Taluka', 'Seema', 'Ruinsara Tal', 'Odari', 'Bali Pass', 'Lower Dhamni', 'Yamunotri'],
+            summary: 'A high crossing from the Har Ki Dun area past Ruinsara lake to Yamunotri, with Swargarohini and Bandarpoonch close by.'
+        },
+        {
+            id: 'kuari-pass', name: 'Kuari Pass', short: 'Kuari Pass',
+            region: 'Chamoli', base: 'Dhak', mapQuery: 'Kuari Pass, Uttarakhand',
+            lat: 30.5, lng: 79.65, maxAlt: 3640, days: 6, km: 33, difficulty: 'easy',
+            months: [10, 11, 12, 1, 2, 3, 4], tags: ['pass', 'meadow', 'forest'],
+            route: ['Dhak', 'Gulling', 'Tali', 'Kuari Pass', 'Khullara'],
+            summary: 'The old Curzon Trail: oak forest and open meadows to a pass facing Nanda Devi, Dronagiri and the Garhwal giants.'
+        },
+        {
+            id: 'pangarchulla', name: 'Pangarchulla Peak', short: 'Pangarchulla',
+            region: 'Chamoli', base: 'Dhak', mapQuery: 'Pangarchulla Peak',
+            lat: 30.54, lng: 79.62, maxAlt: 4590, days: 6, km: 35, difficulty: 'hard',
+            months: [3, 4, 5], tags: ['summit', 'meadow'],
+            route: ['Dhak', 'Gulling', 'Khullara', 'Pangarchulla Base', 'Pangarchulla summit'],
+            summary: 'A real summit climb on snow and boulders, beyond Kuari Pass, with a wide view of Nanda Devi and Kamet.'
+        },
+        {
+            id: 'gaumukh-tapovan', name: 'Gaumukh & Tapovan', short: 'Tapovan',
+            region: 'Uttarkashi', base: 'Gangotri', mapQuery: 'Tapovan, Gangotri',
+            lat: 30.91, lng: 79.1, maxAlt: 4463, days: 6, km: 46, difficulty: 'moderate',
+            months: [5, 6, 9, 10], tags: ['glacier', 'meadow', 'temple'],
+            route: ['Gangotri', 'Chirbasa', 'Bhojbasa', 'Gaumukh', 'Tapovan'],
+            summary: 'To the snout of the Gangotri glacier, the source of the Ganga, and the meadow of Tapovan at the foot of Shivling. Daily permits are limited.'
+        },
+        {
+            id: 'nag-tibba', name: 'Nag Tibba', short: 'Nag Tibba',
+            region: 'Tehri Garhwal', base: 'Pantwari', mapQuery: 'Nag Tibba, Uttarakhand',
+            lat: 30.58, lng: 78.14, maxAlt: 3022, days: 2, km: 16, difficulty: 'easy',
+            months: [10, 11, 12, 1, 2, 3, 4, 5, 6], tags: ['summit', 'forest'],
+            route: ['Pantwari', 'Goat Village', 'Nag Tibba base', 'Nag Tibba summit'],
+            summary: 'The easiest high viewpoint near Mussoorie and Dehradun: a weekend climb to a summit facing Bandarpoonch and the Gangotri peaks.'
+        },
+        {
+            id: 'kedarnath', name: 'Kedarnath', short: 'Kedarnath',
+            region: 'Rudraprayag', base: 'Gaurikund', mapQuery: 'Kedarnath Temple',
+            lat: 30.735, lng: 79.067, maxAlt: 3583, days: 2, km: 32, difficulty: 'easy',
+            months: [5, 6, 9, 10], tags: ['temple', 'valley'],
+            route: ['Gaurikund', 'Jungle Chatti', 'Bhimbali', 'Linchauli', 'Kedarnath'],
+            summary: 'The paved pilgrim path to the Kedarnath temple, one of the Char Dham, beneath the Kedarnath peaks. The temple opens from about May to November.'
+        },
+        {
+            id: 'pindari-glacier', name: 'Pindari Glacier', short: 'Pindari',
+            region: 'Bageshwar', base: 'Loharkhet', mapQuery: 'Pindari Glacier',
+            lat: 30.27, lng: 80.0, maxAlt: 3660, days: 6, km: 90, difficulty: 'moderate',
+            months: [4, 5, 6, 9, 10, 11], tags: ['glacier', 'valley', 'forest'],
+            route: ['Loharkhet', 'Dhakuri', 'Khati', 'Dwali', 'Phurkia', 'Zero Point'],
+            summary: 'The classic Kumaon trek, through villages and forest to the zero point of the Pindari glacier below Nanda Kot.'
+        },
+        {
+            id: 'satopanth-tal', name: 'Satopanth Tal', short: 'Satopanth',
+            region: 'Chamoli', base: 'Mana', mapQuery: 'Satopanth Lake',
+            lat: 30.8, lng: 79.38, maxAlt: 4600, days: 5, km: 44, difficulty: 'hard',
+            months: [6, 9, 10], tags: ['lake', 'glacier', 'temple'],
+            route: ['Mana', 'Laxmi Van', 'Chakrateerth', 'Satopanth Tal'],
+            summary: 'Beyond the last village of Mana along the Alaknanda glacier to a triangular sacred lake below Chaukhamba.'
         }
     ]),
 
@@ -231,6 +351,14 @@ const TREKS = [
             months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], tags: ['temple'],
             route: ['Katra', 'Banganga', 'Ardhkuwari', 'Vaishno Devi Bhawan', 'Bhairon Ghati'],
             summary: 'One of the most-walked mountain paths in India: a paved pilgrim trail from Katra to the cave shrine of Mata Vaishno Devi, open all year, day and night. A yatra registration slip is required.'
+        },
+        {
+            id: 'konsarnag', name: 'Konsarnag Lake', short: 'Konsarnag',
+            region: 'Kulgam', base: 'Aharbal', mapQuery: 'Konsarnag Lake',
+            lat: 33.51, lng: 74.77, maxAlt: 3800, days: 4, km: 40, difficulty: 'moderate',
+            months: [7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Aharbal', 'Kongwatan', 'Mahinag', 'Konsarnag Lake'],
+            summary: 'Past the Aharbal waterfall and up through Pir Panjal meadows to a long glacial lake that stays partly frozen into summer.'
         }
     ]),
 
@@ -258,6 +386,14 @@ const TREKS = [
             months: [7, 8, 9], tags: ['lake', 'pass'],
             route: ['Rumtse', 'Kyamar', 'Tisaling', 'Pangunagu (Tso Kar)', 'Nuruchan', 'Gyama', 'Korzok, Tso Moriri'],
             summary: 'A high, remote crossing of the Changthang plateau past nomad camps and wild asses to the deep blue Tso Moriri.'
+        },
+        {
+            id: 'lamayuru-chilling', name: 'Lamayuru to Chilling', short: 'Lamayuru',
+            region: 'Sham & Zanskar range', base: 'Lamayuru', mapQuery: 'Lamayuru Monastery',
+            lat: 34.1, lng: 76.95, maxAlt: 4950, days: 5, km: 70, difficulty: 'hard',
+            months: [6, 7, 8, 9], tags: ['pass', 'temple', 'valley'],
+            route: ['Lamayuru', 'Prinkiti La', 'Wanla', 'Hinju', 'Konze La', 'Sumdo Chenmo', 'Dungdung La', 'Chilling'],
+            summary: 'From the moonland around Lamayuru monastery over two high passes to the Zanskar river, with homestays in tiny villages.'
         }
     ]),
 
@@ -277,6 +413,14 @@ const TREKS = [
             months: [7, 8, 9], tags: ['pass', 'temple', 'valley'],
             route: ['Darcha', 'Palamo', 'Zanskar Sumdo', 'Lakhang', 'Shingo La', 'Kargyak', 'Purne', 'Phugtal Monastery', 'Padum'],
             summary: 'An old trade route from Lahaul into the heart of Zanskar, passing Phugtal, a monastery built into a cliff cave.'
+        },
+        {
+            id: 'lamayuru-padum', name: 'Lamayuru to Padum', short: 'Lamayuru–Padum',
+            region: 'Zanskar', base: 'Lamayuru', mapQuery: 'Singge La, Zanskar',
+            lat: 33.85, lng: 76.85, maxAlt: 5050, days: 10, km: 150, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['pass', 'temple', 'valley'],
+            route: ['Lamayuru', 'Wanla', 'Photoksar', 'Sirsir La', 'Singge La', 'Lingshed', 'Hanumil', 'Pishu', 'Karsha', 'Padum'],
+            summary: 'The great Zanskar traverse: a chain of high passes linking Lamayuru to Padum past Lingshed and Karsha monasteries.'
         }
     ]),
 
@@ -304,6 +448,30 @@ const TREKS = [
             months: [7, 8, 9], tags: ['pass', 'glacier', 'lake'],
             route: ['Kibber', 'Dumla', 'Thaltak', 'Borochen', 'Parang La', 'Datang Yongma', 'Kiangdom', 'Korzok, Tso Moriri'],
             summary: 'An ancient trade route from Spiti over a glacier pass and down the long Pare Chu valley to Tso Moriri.'
+        },
+        {
+            id: 'chandratal', name: 'Chandratal Lake', short: 'Chandratal',
+            region: 'Lahaul & Spiti', base: 'Batal', mapQuery: 'Chandratal Lake',
+            lat: 32.48, lng: 77.62, maxAlt: 4300, days: 2, km: 18, difficulty: 'easy',
+            months: [6, 7, 8, 9], tags: ['lake', 'meadow'],
+            route: ['Batal', 'Chandratal Lake'],
+            summary: 'The crescent "moon lake" on a high plateau near Kunzum La, a short walk with camps under some of the darkest skies in India.'
+        },
+        {
+            id: 'langza-komic', name: 'Langza, Hikkim & Komic', short: 'Langza',
+            region: 'Spiti Valley', base: 'Langza', mapQuery: 'Langza, Spiti',
+            lat: 32.25, lng: 78.1, maxAlt: 4587, days: 3, km: 20, difficulty: 'easy',
+            months: [5, 6, 7, 8, 9, 10], tags: ['valley', 'temple'],
+            route: ['Langza', 'Hikkim', 'Komic'],
+            summary: 'A walk between some of the highest villages in the world: the Buddha of Langza, the post office at Hikkim and the monastery at Komic.'
+        },
+        {
+            id: 'kanamo-peak', name: 'Kanamo Peak', short: 'Kanamo',
+            region: 'Spiti Valley', base: 'Kibber', mapQuery: 'Kanamo Peak',
+            lat: 32.37, lng: 78.07, maxAlt: 5964, days: 4, km: 30, difficulty: 'hard',
+            months: [7, 8, 9], tags: ['summit'],
+            route: ['Kibber', 'Kanamo Base', 'Kanamo summit'],
+            summary: 'A non-technical but very high trekking summit above Kibber. Only for fit, well-acclimatised trekkers with a guide.'
         }
     ]),
 
@@ -331,6 +499,22 @@ const TREKS = [
             months: [3, 4, 5, 10, 11, 12], tags: ['ridge', 'summit'],
             route: ['Manebhanjan', 'Tumling', 'Kalipokhri', 'Sandakphu', 'Sabargram', 'Phalut', 'Gorkhey'],
             summary: 'A ridge walk on the India–Nepal border with four of the five highest mountains in view: Everest, Kangchenjunga, Lhotse and Makalu.'
+        },
+        {
+            id: 'hilley-barsey', name: 'Hilley to Barsey', short: 'Barsey',
+            region: 'West Sikkim', base: 'Hilley', mapQuery: 'Barsey Rhododendron Sanctuary',
+            lat: 27.13, lng: 88.1, maxAlt: 3000, days: 1, km: 8, difficulty: 'easy',
+            months: [3, 4, 5, 10, 11], tags: ['forest', 'ridge'],
+            route: ['Hilley', 'Barsey Rhododendron Sanctuary', 'Guras Kunj'],
+            summary: 'An easy forest walk that turns red and pink when the rhododendrons flower in spring, with Kangchenjunga at the end.'
+        },
+        {
+            id: 'sikkim-monastery', name: 'Sikkim Monastery Trek', short: 'Monasteries',
+            region: 'West Sikkim', base: 'Yuksom', mapQuery: 'Tashiding Monastery',
+            lat: 27.3, lng: 88.25, maxAlt: 2100, days: 3, km: 40, difficulty: 'easy',
+            months: [3, 4, 5, 10, 11, 12], tags: ['temple', 'forest'],
+            route: ['Yuksom', 'Tashiding', 'Pemayangtse', 'Pelling'],
+            summary: 'Village and forest paths linking the old monasteries of West Sikkim, with Kangchenjunga on the skyline.'
         }
     ]),
 
@@ -390,6 +574,78 @@ const TREKS = [
             months: [3, 4, 5, 9, 10, 11], tags: ['pass', 'valley', 'temple'],
             route: ['Soti Khola', 'Jagat', 'Deng', 'Namrung', 'Samagaon', 'Samdo', 'Dharmasala', 'Larkya La', 'Bimthang', 'Dharapani'],
             summary: 'A wilder, quieter circuit round the world\'s eighth-highest mountain, crossing the Larkya La. A restricted area, so a permit and guide are required.'
+        },
+        {
+            id: 'kanchenjunga-base-camp', name: 'Kanchenjunga Base Camp', short: 'Kangchen. BC',
+            region: 'Taplejung', base: 'Taplejung', mapQuery: 'Pang Pema, Nepal',
+            lat: 27.79, lng: 88.06, maxAlt: 5143, days: 20, km: 220, difficulty: 'hard',
+            months: [3, 4, 5, 10, 11], tags: ['glacier', 'valley'],
+            route: ['Taplejung', 'Sekathum', 'Amjilosa', 'Gyabla', 'Ghunsa', 'Kambachen', 'Lhonak', 'Pang Pema'],
+            summary: 'A long, remote trek to the north face of the world\'s third-highest mountain. A restricted area: a special permit and guide are required.'
+        },
+        {
+            id: 'upper-mustang', name: 'Upper Mustang', short: 'Mustang',
+            region: 'Mustang', base: 'Jomsom', mapQuery: 'Lo Manthang',
+            lat: 29.18, lng: 83.96, maxAlt: 4000, days: 12, km: 120, difficulty: 'moderate',
+            months: [3, 4, 5, 6, 7, 8, 9, 10, 11], tags: ['valley', 'temple'],
+            route: ['Jomsom', 'Kagbeni', 'Chele', 'Ghiling', 'Tsarang', 'Lo Manthang'],
+            summary: 'The walled city of Lo Manthang and red cliffs full of caves, in the rain shadow so it can be walked in the monsoon. Needs an expensive restricted-area permit.'
+        },
+        {
+            id: 'mardi-himal', name: 'Mardi Himal', short: 'Mardi Himal',
+            region: 'Annapurna', base: 'Kande', mapQuery: 'Mardi Himal Base Camp',
+            lat: 28.47, lng: 83.92, maxAlt: 4500, days: 6, km: 40, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['ridge', 'forest'],
+            route: ['Kande', 'Forest Camp', 'Low Camp', 'High Camp', 'Mardi Himal Base Camp'],
+            summary: 'A quieter ridge trek straight up towards Machhapuchhre, through rhododendron forest to a base camp under the Fishtail.'
+        },
+        {
+            id: 'three-passes', name: 'Everest Three Passes', short: 'Three Passes',
+            region: 'Khumbu', base: 'Lukla', mapQuery: 'Kongma La, Nepal',
+            lat: 27.93, lng: 86.86, maxAlt: 5535, days: 18, km: 160, difficulty: 'hard',
+            months: [4, 5, 10, 11], tags: ['pass', 'glacier', 'lake'],
+            route: ['Lukla', 'Namche Bazaar', 'Kongma La', 'Everest Base Camp', 'Cho La', 'Gokyo', 'Renjo La', 'Namche Bazaar'],
+            summary: 'The toughest Everest-region circuit, crossing Kongma La, Cho La and Renjo La and taking in Everest Base Camp and Gokyo.'
+        },
+        {
+            id: 'tsum-valley', name: 'Tsum Valley', short: 'Tsum',
+            region: 'Gorkha', base: 'Soti Khola', mapQuery: 'Mu Gompa, Nepal',
+            lat: 28.6, lng: 85.07, maxAlt: 3700, days: 14, km: 110, difficulty: 'moderate',
+            months: [3, 4, 5, 9, 10, 11], tags: ['valley', 'temple'],
+            route: ['Soti Khola', 'Jagat', 'Lokpa', 'Chumling', 'Chhokangparo', 'Mu Gompa'],
+            summary: 'A hidden Buddhist valley near the Tibetan border, with mani walls and monasteries. A restricted area: permit and guide required.'
+        },
+        {
+            id: 'makalu-base-camp', name: 'Makalu Base Camp', short: 'Makalu BC',
+            region: 'Makalu Barun', base: 'Num', mapQuery: 'Makalu Base Camp',
+            lat: 27.87, lng: 87.08, maxAlt: 4870, days: 16, km: 150, difficulty: 'hard',
+            months: [4, 5, 10, 11], tags: ['valley', 'glacier', 'forest'],
+            route: ['Num', 'Seduwa', 'Tashigaon', 'Khongma', 'Shipton La', 'Langmale', 'Makalu Base Camp'],
+            summary: 'Through deep forest and over Shipton La into the Barun valley, to the foot of Makalu, the fifth-highest mountain.'
+        },
+        {
+            id: 'dhaulagiri-circuit', name: 'Dhaulagiri Circuit', short: 'Dhaulagiri',
+            region: 'Myagdi', base: 'Darbang', mapQuery: 'French Pass, Nepal',
+            lat: 28.76, lng: 83.46, maxAlt: 5360, days: 16, km: 150, difficulty: 'hard',
+            months: [4, 5, 9, 10], tags: ['pass', 'glacier'],
+            route: ['Darbang', 'Italian Base Camp', 'Dhaulagiri Base Camp', 'French Pass', 'Hidden Valley', 'Dhampus Pass', 'Marpha'],
+            summary: 'A serious glacier circuit round Dhaulagiri, crossing French Pass and Hidden Valley. Tents and an experienced crew are needed.'
+        },
+        {
+            id: 'gosaikunda', name: 'Gosaikunda Lakes', short: 'Gosaikunda',
+            region: 'Langtang', base: 'Dhunche', mapQuery: 'Gosaikunda Lake',
+            lat: 28.083, lng: 85.414, maxAlt: 4610, days: 6, km: 60, difficulty: 'moderate',
+            months: [3, 4, 5, 10, 11], tags: ['lake', 'pass', 'temple'],
+            route: ['Dhunche', 'Sing Gompa', 'Laurebina', 'Gosaikunda', 'Laurebina La', 'Ghopte'],
+            summary: 'Sacred alpine lakes on the way from Langtang towards Helambu, with a crossing of the Laurebina La.'
+        },
+        {
+            id: 'rara-lake', name: 'Rara Lake', short: 'Rara',
+            region: 'Mugu', base: 'Jumla', mapQuery: 'Rara Lake',
+            lat: 29.53, lng: 82.09, maxAlt: 3500, days: 7, km: 80, difficulty: 'moderate',
+            months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'forest'],
+            route: ['Jumla', 'Chere Chaur', 'Sinja', 'Ghurchi Lagna', 'Rara Lake'],
+            summary: 'Nepal\'s biggest lake, ringed by pine forest in the far west, far from the busy trekking regions.'
         }
     ]),
 
@@ -417,6 +673,30 @@ const TREKS = [
             months: [5, 6, 9, 10], tags: ['pass', 'temple', 'lake'],
             route: ['Ganden Monastery', 'Hepu', 'Shuga La', 'Yamalung Hermitage', 'Samye Monastery'],
             summary: 'A pilgrim trail between two great monasteries, over two high passes and past nomad camps and small lakes.'
+        },
+        {
+            id: 'manasarovar-kora', name: 'Lake Manasarovar Kora', short: 'Manasarovar',
+            region: 'Ngari', base: 'Hor Qu', mapQuery: 'Lake Manasarovar',
+            lat: 30.67, lng: 81.47, maxAlt: 4590, days: 4, km: 90, difficulty: 'moderate',
+            months: [5, 6, 7, 8, 9], tags: ['lake', 'temple'],
+            route: ['Hor Qu', 'Chiu Gompa', 'Langbona', 'Trugo Gompa', 'Hor Qu'],
+            summary: 'A walk round the holy lake beside Mount Kailash, stopping at small monasteries on the shore.'
+        },
+        {
+            id: 'tsurphu-yangpachen', name: 'Tsurphu to Yangpachen', short: 'Tsurphu',
+            region: 'Lhasa', base: 'Tsurphu Monastery', mapQuery: 'Tsurphu Monastery',
+            lat: 29.9, lng: 90.55, maxAlt: 5300, days: 4, km: 60, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['pass', 'temple'],
+            route: ['Tsurphu Monastery', 'Leten', 'Lasar La', 'Bartso', 'Yangpachen'],
+            summary: 'From the seat of the Karmapa over high passes and nomad pastures to the hot springs of Yangpachen.'
+        },
+        {
+            id: 'kangshung-face', name: 'Everest Kangshung (East) Face', short: 'Kangshung',
+            region: 'Shigatse', base: 'Kharta', mapQuery: 'Kangshung Face',
+            lat: 28.0, lng: 87.1, maxAlt: 5330, days: 10, km: 110, difficulty: 'hard',
+            months: [5, 9, 10], tags: ['pass', 'glacier', 'lake'],
+            route: ['Kharta', 'Shao La', 'Langma La', 'Kangshung Base Camp'],
+            summary: 'One of the most beautiful and least visited treks in Tibet, over Langma La to the wild east face of Everest.'
         }
     ])
 ];
@@ -650,6 +930,7 @@ const state = {
     region: 'all',
     sort: 'alt-desc',
     savedOnly: false,
+    shown: 0,
     userPos: null,
     favourites: new Set(storageGet('tt-favourites', [])),
     packed: storageGet('tt-packed', {})
@@ -680,8 +961,12 @@ const els = {
     empty: $('#emptyState'),
     savedOnly: $('#savedOnly'),
     savedCount: $('#savedCount'),
-    locationMessage: $('#locationMessage')
+    locationMessage: $('#locationMessage'),
+    more: $('#showMore')
 };
+
+// Cards are shown a page at a time; the map and count always cover the whole list.
+const PAGE = 16;
 
 function fillFinderOptions() {
     MONTH_NAMES.forEach((name, i) => els.month.add(new Option(name, i + 1)));
@@ -754,7 +1039,9 @@ let firstFinderRender = true;
 
 function renderFinder() {
     const list = filteredTreks();
-    els.grid.innerHTML = list.map(cardHtml).join('');
+    state.shown = Math.max(state.shown, PAGE);
+    els.grid.innerHTML = list.slice(0, state.shown).map(cardHtml).join('');
+    updateShowMore(list.length);
     els.empty.hidden = list.length > 0;
     els.savedCount.textContent = state.favourites.size;
     els.savedOnly.setAttribute('aria-pressed', state.savedOnly);
@@ -779,6 +1066,24 @@ function renderFinder() {
     updateMap(list);
 }
 
+function updateShowMore(total) {
+    const left = total - state.shown;
+    els.more.hidden = left <= 0;
+    if (left > 0) els.more.querySelector('span').textContent = `Show ${Math.min(left, PAGE)} more (${left} left)`;
+}
+
+function showMore() {
+    const list = filteredTreks();
+    const from = state.shown;
+    state.shown += PAGE;
+    els.grid.insertAdjacentHTML('beforeend', list.slice(from, state.shown).map(cardHtml).join(''));
+    const cards = $$('.trek-card', els.grid).slice(from);
+    if (M) animateIn(cards, { opacity: [0, 1], y: [24, 0] }, { delay: M.stagger(0.04), duration: 0.5 });
+    cards.forEach(addTilt);
+    updateShowMore(list.length);
+    if (cards.length) cards[0].querySelector('.trek-open').focus({ preventScroll: true });
+}
+
 function addTilt(card) {
     if (!M || !window.matchMedia('(hover: hover)').matches) return;
     card.addEventListener('pointermove', e => {
@@ -800,6 +1105,7 @@ function readFinder() {
     state.month = Number(els.month.value);
     state.region = els.region.value;
     state.sort = els.sort.value;
+    state.shown = PAGE;
     els.maxDaysOut.textContent = state.maxDays;
 }
 
@@ -814,7 +1120,8 @@ function resetFinder() {
 function bindFinder() {
     $('#finder').addEventListener('input', () => { readFinder(); renderFinder(); });
     $('#finder').addEventListener('submit', e => e.preventDefault());
-    els.savedOnly.addEventListener('click', () => { state.savedOnly = !state.savedOnly; renderFinder(); });
+    els.savedOnly.addEventListener('click', () => { state.savedOnly = !state.savedOnly; state.shown = PAGE; renderFinder(); });
+    els.more.addEventListener('click', showMore);
     $('#resetFilters').addEventListener('click', resetFinder);
     $('#emptyReset').addEventListener('click', resetFinder);
 
@@ -1022,7 +1329,7 @@ const QUESTIONS = [
         key: 'days', q: 'How many days can you spend on the trail?', options: [
             { v: 2, icon: 'bi-calendar-event', t: 'A weekend', s: '1 to 2 days' },
             { v: 7, icon: 'bi-calendar-week', t: 'About a week', s: '3 to 7 days' },
-            { v: 14, icon: 'bi-calendar-range', t: 'Two weeks', s: 'Up to 14 days' }
+            { v: 21, icon: 'bi-calendar-range', t: 'Two weeks or more', s: 'Up to 3 weeks' }
         ]
     },
     {

@@ -873,6 +873,16 @@ input[type="range"] {
     color: #fff;
 }
 
+.show-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.show-more .btn[hidden] {
+    display: none;
+}
+
 .empty {
     text-align: center;
     padding: 3rem 1rem;
