@@ -2172,14 +2172,21 @@ input[type="range"] {
     border-bottom: 11px solid #b26b00;
 }
 
+.dlg-body > *,
+.profile {
+    min-width: 0;
+}
+
 .profile-plot {
     position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
 }
 
 .profile-svg {
     width: 100%;
+    min-width: 560px;
     height: auto;
-    overflow: visible;
 }
 
 .prof-axis {
