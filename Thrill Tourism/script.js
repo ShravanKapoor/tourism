@@ -937,6 +937,54 @@ const TREKS = [
             months: [3, 4, 5, 9, 10, 11], tags: ['valley', 'pass', 'temple'],
             route: ['Chaling', 'Mindrula', 'Merak', 'Nachung La', 'Miksa Teng', 'Sakteng', 'Joenkhar'],
             summary: 'Through the eastern Bhutan home of the semi-nomadic Brokpa people, linking the villages of Merak and Sakteng over Nachung La.'
+        },
+        {
+            id: 'bumdra', name: 'Bumdra Trek', short: 'Bumdra',
+            region: 'Paro', base: 'Sang Choekor', mapQuery: 'Bumdra Monastery',
+            lat: 27.51, lng: 89.37, maxAlt: 3800, days: 2, km: 16, difficulty: 'moderate',
+            months: [3, 4, 5, 9, 10, 11, 12], tags: ['temple', 'ridge', 'meadow'],
+            route: ['Sang Choekor', 'Choe Tse Lhakhang', 'Bumdra camp', 'Tiger\'s Nest', 'Ramthangkha'],
+            summary: 'An overnight trek to camp beside a cliff-side monastery high above Paro, coming down the next day by way of Tiger\'s Nest.'
+        },
+        {
+            id: 'gangtey', name: 'Gangtey Trek', short: 'Gangtey',
+            region: 'Phobjikha valley', base: 'Gangtey', mapQuery: 'Gangtey Monastery',
+            lat: 27.46, lng: 90.17, maxAlt: 3480, days: 3, km: 35, difficulty: 'moderate',
+            months: [3, 4, 5, 9, 10, 11], tags: ['valley', 'forest', 'temple'],
+            route: ['Gangtey', 'Gogona', 'Khotokha', 'Tikke Zampa'],
+            summary: 'From the wide glacial Phobjikha valley, winter home of the black-necked crane, through forest and over low passes past remote villages.'
+        },
+        {
+            id: 'dur-hot-springs', name: 'Dur Hot Springs Trek', short: 'Dur Tsachu',
+            region: 'Bumthang', base: 'Dur', mapQuery: 'Dur Tsachu, Bhutan',
+            lat: 27.85, lng: 90.85, maxAlt: 4700, days: 8, km: 80, difficulty: 'hard',
+            months: [4, 5, 9, 10], tags: ['hot-spring', 'lake', 'pass'],
+            route: ['Dur', 'Juli La', 'Dur Tsachu', 'Dur'],
+            summary: 'A long route into the wilds north of Bumthang, over high passes and past lakes to soak in the remote Dur hot springs.'
+        },
+        {
+            id: 'rodang-la', name: 'Rodang La Trek', short: 'Rodang La',
+            region: 'Bumthang to Trashiyangtse', base: 'Bumthang', mapQuery: 'Rodang La',
+            lat: 27.65, lng: 91.15, maxAlt: 4160, days: 10, km: 120, difficulty: 'hard',
+            months: [4, 5, 9, 10, 11], tags: ['pass', 'forest', 'valley'],
+            route: ['Bumthang', 'Ngang Lhakhang', 'Rodang La', 'Trashiyangtse'],
+            summary: 'The old trade route from central to eastern Bhutan, with one of the steepest descents in the country into the Kurtoe region.'
+        },
+        {
+            id: 'saga-la', name: 'Saga La Trek', short: 'Saga La',
+            region: 'Haa to Paro', base: 'Haa', mapQuery: 'Saga La, Bhutan',
+            lat: 27.4, lng: 89.3, maxAlt: 3800, days: 2, km: 25, difficulty: 'moderate',
+            months: [3, 4, 5, 9, 10, 11], tags: ['pass', 'forest', 'temple'],
+            route: ['Haa', 'Talung', 'Saga La', 'Paro (Drukgyel)'],
+            summary: 'A short crossing of the ridge between the quiet Haa valley and Paro, through rhododendron forest with Jomolhari in view from the pass.'
+        },
+        {
+            id: 'nabji-korphu', name: 'Nabji Korphu Trail', short: 'Nabji Korphu',
+            region: 'Trongsa', base: 'Riotala', mapQuery: 'Nabji, Bhutan',
+            lat: 27.15, lng: 90.48, maxAlt: 1600, days: 6, km: 60, difficulty: 'easy',
+            months: [1, 2, 3, 4, 10, 11, 12], tags: ['forest', 'temple', 'valley'],
+            route: ['Riotala', 'Nabji', 'Korphu', 'Nimshong'],
+            summary: 'A low, warm winter trek run by the local community, through Jigme Singye Wangchuck National Park, home of the golden langur, staying in Monpa villages.'
         }
     ]),
 
@@ -1176,6 +1224,22 @@ const TREKS = [
             months: [5, 9, 10], tags: ['pass', 'glacier', 'lake'],
             route: ['Kharta', 'Shao La', 'Langma La', 'Kangshung Base Camp'],
             summary: 'One of the most beautiful and least visited treks in Tibet, over Langma La to the wild east face of Everest.'
+        },
+        {
+            id: 'namtso', name: 'Namtso Lake & Tashi Dor', short: 'Namtso',
+            region: 'Damxung', base: 'Tashi Dor', mapQuery: 'Namtso Lake',
+            lat: 30.8, lng: 90.85, maxAlt: 4750, days: 2, km: 15, difficulty: 'moderate',
+            months: [5, 6, 7, 8, 9, 10], tags: ['lake', 'temple'],
+            route: ['Tashi Dor', 'Tashi Dor kora', 'Hermitage caves', 'Tashi Dor'],
+            summary: 'A kora round the Tashi Dor headland on Namtso, one of the highest salt lakes in the world, past meditation caves and prayer flags with the Nyenchen Tanglha range behind.'
+        },
+        {
+            id: 'lhamo-latso', name: 'Lhamo La-tso Oracle Lake', short: 'Lhamo La-tso',
+            region: 'Gyatsa', base: 'Chokorgyel', mapQuery: 'Lhamo La-tso',
+            lat: 29.15, lng: 92.38, maxAlt: 5300, days: 2, km: 20, difficulty: 'hard',
+            months: [5, 6, 7, 8, 9, 10], tags: ['lake', 'temple', 'ridge'],
+            route: ['Chokorgyel Monastery', 'Lhamo La-tso viewpoint ridge'],
+            summary: 'The sacred "oracle lake" where searches for a new Dalai Lama look for visions. A steep climb from Chokorgyel to a ridge above the lake. Needs extra permits and is sometimes closed.'
         }
     ])
 ];

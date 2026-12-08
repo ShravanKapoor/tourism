@@ -7,7 +7,7 @@ Status: beta. Everything runs in the browser; there is no backend yet.
 ## Features
 
 - Hero with a layered mountain scene that moves with scrolling and the pointer
-- 141 treks in fourteen regions: Jammu & Kashmir, Ladakh, Zanskar, Himachal Pradesh, Spiti, Uttarakhand, Sikkim & Darjeeling, Arunachal Pradesh, Nepal, Bhutan, Gilgit-Baltistan, Khyber Pakhtunkhwa, Azad Kashmir and Tibet
+- 149 treks in fourteen regions: Jammu & Kashmir, Ladakh, Zanskar, Himachal Pradesh, Spiti, Uttarakhand, Sikkim & Darjeeling, Arunachal Pradesh, Nepal, Bhutan, Gilgit-Baltistan, Khyber Pakhtunkhwa, Azad Kashmir and Tibet
 - Trek finder: search, difficulty, number of days, month, region, sorting and saved favourites
 - Trail map ([Leaflet](https://leafletjs.com) with OpenTopoMap terrain or OpenStreetMap streets): a pin for every trek, region buttons that zoom in, and pins and list that follow the finder's filters. If Leaflet can't load, a simplified drawn map is shown instead
 - Altitude chart comparing every trek's high point against the 2,500 m altitude-sickness line, with a tab for each region
