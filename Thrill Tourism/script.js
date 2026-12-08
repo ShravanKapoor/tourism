@@ -153,6 +153,38 @@ const TREKS = [
             months: [3, 4, 5, 6, 9, 10, 11, 12], tags: ['temple', 'ridge'],
             route: ['Chansari', 'Bijli Mahadev temple'],
             summary: 'A short, steep walk through pine forest to a hilltop temple with a view over the Kullu and Parvati valleys.'
+        },
+        {
+            id: 'lamkhaga-pass', name: 'Lamkhaga Pass', short: 'Lamkhaga',
+            region: 'Kinnaur to Harsil', base: 'Chitkul', mapQuery: 'Lamkhaga Pass',
+            lat: 31.27, lng: 78.58, maxAlt: 5282, days: 8, km: 75, difficulty: 'hard',
+            months: [6, 9, 10], tags: ['pass', 'glacier', 'valley'],
+            route: ['Chitkul', 'Rani Kanda', 'Nithal Thach', 'Lamkhaga Pass', 'Jalandhari Gad', 'Harsil'],
+            summary: 'A high, remote crossing from Chitkul, the last village in the Baspa valley, over to Harsil in Uttarakhand. Near the border, so permits are needed on both sides.'
+        },
+        {
+            id: 'kalihani-pass', name: 'Kalihani Pass', short: 'Kalihani',
+            region: 'Manali to Bara Bhangal', base: 'Manali', mapQuery: 'Kalihani Pass',
+            lat: 32.21, lng: 76.98, maxAlt: 4725, days: 7, km: 65, difficulty: 'hard',
+            months: [6, 9, 10], tags: ['pass', 'meadow', 'glacier'],
+            route: ['Manali', 'Lamadugh', 'Riyali Thach', 'Kalihani base', 'Kalihani Pass', 'Bara Bhangal'],
+            summary: 'From the hills behind Manali through high shepherds\' meadows and over a glaciated pass to the isolated village of Bara Bhangal.'
+        },
+        {
+            id: 'kugti-pass', name: 'Kugti Pass', short: 'Kugti Pass',
+            region: 'Bharmour to Lahaul', base: 'Kugti', mapQuery: 'Kugti Pass',
+            lat: 32.6, lng: 76.73, maxAlt: 5040, days: 6, km: 55, difficulty: 'hard',
+            months: [6, 7, 9], tags: ['pass', 'temple', 'valley'],
+            route: ['Kugti', 'Kartik Swami temple', 'Kugti Pass base', 'Kugti Pass', 'Lahaul (Chandrabhaga valley)'],
+            summary: 'An old Gaddi shepherds\' route from the Budhil valley past the Kartik Swami temple and over the Pir Panjal into Lahaul.'
+        },
+        {
+            id: 'kinner-kailash', name: 'Kinner Kailash Yatra', short: 'Kinner Kailash',
+            region: 'Kinnaur', base: 'Tangling', mapQuery: 'Kinner Kailash',
+            lat: 31.53, lng: 78.38, maxAlt: 4800, days: 3, km: 28, difficulty: 'hard',
+            months: [7, 8], tags: ['temple', 'lake', 'summit'],
+            route: ['Tangling', 'Ganesh Park', 'Parvati Kund', 'Kinner Kailash Shivling'],
+            summary: 'A very steep pilgrim climb from the Sutlej valley to a tall natural rock pillar facing the Kinner Kailash range. The yatra season is short, in July and August.'
         }
     ]),
 
@@ -276,6 +308,54 @@ const TREKS = [
             months: [6, 9, 10], tags: ['lake', 'glacier', 'temple'],
             route: ['Mana', 'Laxmi Van', 'Chakrateerth', 'Satopanth Tal'],
             summary: 'Beyond the last village of Mana along the Alaknanda glacier to a triangular sacred lake below Chaukhamba.'
+        },
+        {
+            id: 'roopkund', name: 'Roopkund', short: 'Roopkund',
+            region: 'Chamoli', base: 'Lohajung', mapQuery: 'Roopkund',
+            lat: 30.262, lng: 79.732, maxAlt: 5029, days: 8, km: 53, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['lake', 'meadow', 'ridge'],
+            route: ['Lohajung', 'Didna', 'Ali Bugyal', 'Bedni Bugyal', 'Pathar Nachauni', 'Bhagwabasa', 'Roopkund', 'Junargali'],
+            summary: 'The "mystery lake", with old skeletons in its ice, below Trishul. Camping on the Ali and Bedni meadows has been restricted since 2019 and the trek has been closed in some seasons, so check with the forest department first.'
+        },
+        {
+            id: 'kalindi-khal', name: 'Kalindi Khal', short: 'Kalindi Khal',
+            region: 'Gangotri to Badrinath', base: 'Gangotri', mapQuery: 'Kalindi Khal',
+            lat: 30.87, lng: 79.27, maxAlt: 5947, days: 14, km: 100, difficulty: 'hard',
+            months: [6, 9], tags: ['pass', 'glacier', 'lake'],
+            route: ['Gangotri', 'Bhojbasa', 'Nandanvan', 'Vasuki Tal', 'Khara Pathar', 'Sweta glacier', 'Kalindi Base', 'Kalindi Khal', 'Arwa Tal', 'Ghastoli', 'Badrinath'],
+            summary: 'One of the highest and hardest trekking passes in India: from Gangotri across the glaciers to Badrinath. Rope work and full expedition support are needed.'
+        },
+        {
+            id: 'kedartal', name: 'Kedartal', short: 'Kedartal',
+            region: 'Uttarkashi', base: 'Gangotri', mapQuery: 'Kedartal',
+            lat: 30.86, lng: 79.0, maxAlt: 4750, days: 6, km: 36, difficulty: 'hard',
+            months: [5, 6, 9, 10], tags: ['lake', 'glacier'],
+            route: ['Gangotri', 'Bhoj Kharak', 'Kedar Kharak', 'Kedartal'],
+            summary: 'A steep climb from Gangotri along the Kedar Ganga to a glacial lake under Thalay Sagar and Bhrigupanth. Exposed and loose in places.'
+        },
+        {
+            id: 'dodital-darwa', name: 'Dodital & Darwa Pass', short: 'Dodital',
+            region: 'Uttarkashi', base: 'Sangamchatti', mapQuery: 'Dodital Lake',
+            lat: 30.87, lng: 78.53, maxAlt: 4150, days: 5, km: 46, difficulty: 'moderate',
+            months: [4, 5, 6, 9, 10, 11], tags: ['lake', 'pass', 'forest'],
+            route: ['Sangamchatti', 'Agoda', 'Bebra', 'Dodital', 'Darwa Pass'],
+            summary: 'Oak and rhododendron forest to a trout lake at Dodital, then up to Darwa Pass for a close view of Bandarpoonch.'
+        },
+        {
+            id: 'phulara-ridge', name: 'Phulara Ridge', short: 'Phulara',
+            region: 'Govind Pashu Vihar', base: 'Sankri', mapQuery: 'Phulara Ridge',
+            lat: 31.04, lng: 78.23, maxAlt: 3700, days: 5, km: 30, difficulty: 'moderate',
+            months: [5, 6, 9, 10, 11], tags: ['ridge', 'meadow', 'forest'],
+            route: ['Sankri', 'Pushtara', 'Phulara Ridge', 'Sankri'],
+            summary: 'A rare ridge walk: for most of a day you walk along a grassy crest with Swargarohini and the Har Ki Dun peaks in view.'
+        },
+        {
+            id: 'milam-glacier', name: 'Milam Glacier', short: 'Milam',
+            region: 'Johar valley, Pithoragarh', base: 'Munsiyari', mapQuery: 'Milam Glacier',
+            lat: 30.47, lng: 80.1, maxAlt: 3900, days: 8, km: 100, difficulty: 'moderate',
+            months: [5, 6, 9, 10], tags: ['glacier', 'valley'],
+            route: ['Munsiyari', 'Lilam', 'Bugdiyar', 'Rilkot', 'Martoli', 'Milam', 'Milam glacier'],
+            summary: 'Along the Gori Ganga gorge to the old trading villages of the Johar valley and the snout of the Milam glacier. Needs an Inner Line Permit from Munsiyari.'
         }
     ]),
 
