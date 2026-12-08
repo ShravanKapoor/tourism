@@ -4,148 +4,383 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css"
-        integrity="sha384-b6lVK+yci+bfDmaY1u0zE8YYJt0TZxLEAFyYSLHId4xoVvsrQu3INevFKo+Xir8e" crossorigin="anonymous">
+    <title>Thrill Tourism</title>
+    <meta name="description"
+        content="Find Himalayan treks in Himachal Pradesh by difficulty, altitude and season, from Triund to Pin Parvati Pass.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+    <script defer src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"
+        integrity="sha384-lFfU+kVPBF9H3h8c1O+KQNuTRX7dilL8RZiy/kxQiYulHvYCHv4z+eba37GD2qTC"
         crossorigin="anonymous"></script>
     <script defer src="script.js"></script>
-    <title>Thrill Tourism</title>
 </head>
 
-<body class="bg-light" id="top">
-    <header class="sticky-top shadow-sm" id="siteHeader">
-        <nav class="navbar bg-light px-3 px-md-5">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="#top">
-                    <img src="image.jpg" alt="Thrill Tourism" width="118" height="24">
-                </a>
-                <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-primary js-near-me" aria-label="Near me">
-                        <i class="bi bi-cursor-fill"></i><span class="d-none d-sm-inline"> Near me</span>
-                    </button>
-                    <a href="#list-your-service" class="btn btn-outline-primary" aria-label="Add a listing">
-                        <i class="bi bi-plus-lg"></i><span class="d-none d-sm-inline"> Add a listing</span>
-                    </a>
-                </div>
-            </div>
-        </nav>
-        <nav class="navbar navbar-expand-lg bg-white px-3 px-md-5" aria-label="Main">
-            <div class="container-fluid">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#mainNav" aria-controls="mainNav"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+<body>
+    <a class="skip-link" href="#treks">Skip to the treks</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+        <div class="wrap header-inner">
+            <a class="brand" href="#top" aria-label="Thrill Tourism home">
+                <img src="image.jpg" alt="" width="118" height="24">
+            </a>
+            <nav class="main-nav" id="mainNav" aria-label="Main">
+                <a href="#treks">Treks</a>
+                <a href="#altitude">Altitude</a>
+                <a href="#seasons">Seasons</a>
+                <a href="#match">Trek match</a>
+                <a href="#notes">Trail notes</a>
+                <a href="#map">Map</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="btn btn-ghost js-near-me" aria-label="Sort treks by distance from me">
+                    <i class="bi bi-cursor-fill" aria-hidden="true"></i><span class="hide-sm"> Near me</span>
                 </button>
-                <div class="collapse navbar-collapse" id="mainNav">
-                    <ul class="navbar-nav fw-bold gap-lg-4">
-                        <li class="nav-item"><a class="nav-link" href="#top"><i class="bi bi-house-door"></i> Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#listings"><i class="bi bi-list"></i> All Listings</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#listings"><i class="bi bi-journal-text"></i> Blogs</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope"></i> Contact Us</a></li>
-                    </ul>
-                </div>
+                <a href="#host" class="btn btn-signal hide-sm">List your trek</a>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-controls="mainNav"
+                    aria-expanded="false" aria-label="Open menu">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                </button>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <main>
-        <section class="container mt-4 google-map" id="map" aria-label="Map">
-            <div class="ratio ratio-21x9 rounded-4 overflow-hidden shadow-sm map-frame">
-                <iframe id="mapFrame" title="Map"
-                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14001.635429696998!2d77.18302375!3d28.6774138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1690654035422!5m2!1sen!2sin"
-                    style="border:0;" allowfullscreen="" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-            <p class="text-center text-secondary small mt-2 mb-0" id="mapCaption" aria-live="polite">
-                Pick a place below to see it on the map.
-            </p>
-        </section>
+    <main id="top">
+        <!-- Hero: layered ranges, moved by scroll and pointer in script.js -->
+        <section class="hero" id="hero" aria-labelledby="heroTitle">
+            <svg class="hero-scene" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#0b201c" />
+                        <stop offset=".45" stop-color="#24504a" />
+                        <stop offset=".8" stop-color="#d99a73" />
+                        <stop offset="1" stop-color="#f3c79b" />
+                    </linearGradient>
+                    <radialGradient id="sunGlow">
+                        <stop offset="0" stop-color="#ffe2b8" stop-opacity=".95" />
+                        <stop offset=".35" stop-color="#ffb37a" stop-opacity=".45" />
+                        <stop offset="1" stop-color="#ffb37a" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="snowShade" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#ffffff" />
+                        <stop offset="1" stop-color="#cfe0e3" />
+                    </linearGradient>
+                </defs>
+                <rect width="1600" height="640" fill="url(#sky)" />
+                <g class="layer" data-depth="0.08">
+                    <circle cx="1120" cy="300" r="230" fill="url(#sunGlow)" />
+                    <circle cx="1120" cy="300" r="44" fill="#ffe7c4" />
+                </g>
+                <g class="layer clouds" data-depth="0.14">
+                    <ellipse class="cloud" cx="300" cy="170" rx="160" ry="18" fill="#ffffff" opacity=".18" />
+                    <ellipse class="cloud" cx="980" cy="120" rx="220" ry="16" fill="#ffffff" opacity=".14" />
+                    <ellipse class="cloud" cx="1400" cy="210" rx="140" ry="14" fill="#ffffff" opacity=".16" />
+                </g>
+                <g class="layer" data-depth="0.18">
+                    <path d="M0 640 L0 366 L12 372 L25 383 L38 386 L50 396 L62 393 L75 398 L88 402 L100 401 L112 398 L125 401 L138 405 L150 408 L162 411 L175 415 L188 408 L200 407 L212 412 L225 414 L238 407 L250 406 L262 408 L275 408 L288 400 L300 399 L312 402 L325 406 L338 403 L350 406 L362 409 L375 416 L388 428 L400 432 L412 428 L425 420 L438 416 L450 416 L462 420 L475 418 L488 420 L500 427 L512 425 L525 425 L538 433 L550 435 L562 440 L575 442 L588 439 L600 442 L612 444 L625 438 L638 435 L650 436 L662 442 L675 451 L688 455 L700 455 L712 457 L725 463 L738 466 L750 474 L762 482 L775 498 L788 500 L800 509 L812 511 L825 511 L838 505 L850 503 L862 502 L875 500 L888 505 L900 512 L912 502 L925 494 L938 493 L950 484 L962 487 L975 490 L988 487 L1000 483 L1012 485 L1025 481 L1038 478 L1050 480 L1062 480 L1075 486 L1088 486 L1100 479 L1112 477 L1125 470 L1138 466 L1150 465 L1162 457 L1175 453 L1188 456 L1200 455 L1212 458 L1225 454 L1238 449 L1250 449 L1262 448 L1275 440 L1288 435 L1300 424 L1312 425 L1325 424 L1338 427 L1350 431 L1362 427 L1375 429 L1388 430 L1400 438 L1412 442 L1425 439 L1438 439 L1450 444 L1462 449 L1475 450 L1488 444 L1500 442 L1512 441 L1525 435 L1538 428 L1550 420 L1562 410 L1575 403 L1588 398 L1600 398 L1600 640 Z" fill="#a9c1c2" />
+                    <path d="M0 436 L0 366 L12 372 L25 383 L38 386 L50 396 L62 393 L75 398 L88 402 L100 401 L112 398 L125 401 L138 405 L150 408 L162 411 L175 415 L188 408 L200 407 L212 412 L225 414 L238 407 L250 406 L262 408 L275 408 L288 400 L300 399 L312 402 L325 406 L338 403 L350 406 L362 409 L375 416 L388 428 L400 432 L412 428 L425 420 L438 416 L450 416 L462 420 L475 418 L488 420 L500 427 L512 425 L525 425 L538 433 L550 435 L562 436 L575 436 L588 436 L600 436 L612 436 L625 436 L638 435 L650 436 L662 436 L675 436 L688 436 L700 436 L712 436 L725 436 L738 436 L750 436 L762 436 L775 436 L788 436 L800 436 L812 436 L825 436 L838 436 L850 436 L862 436 L875 436 L888 436 L900 436 L912 436 L925 436 L938 436 L950 436 L962 436 L975 436 L988 436 L1000 436 L1012 436 L1025 436 L1038 436 L1050 436 L1062 436 L1075 436 L1088 436 L1100 436 L1112 436 L1125 436 L1138 436 L1150 436 L1162 436 L1175 436 L1188 436 L1200 436 L1212 436 L1225 436 L1238 436 L1250 436 L1262 436 L1275 436 L1288 435 L1300 424 L1312 425 L1325 424 L1338 427 L1350 431 L1362 427 L1375 429 L1388 430 L1400 436 L1412 436 L1425 436 L1438 436 L1450 436 L1462 436 L1475 436 L1488 436 L1500 436 L1512 436 L1525 435 L1538 428 L1550 420 L1562 410 L1575 403 L1588 398 L1600 398 L1600 436 Z" fill="url(#snowShade)" opacity=".92" />
+                </g>
+                <g class="layer" data-depth="0.32">
+                    <path d="M0 640 L0 535 L12 538 L25 537 L38 535 L50 536 L62 535 L75 534 L88 530 L100 531 L112 531 L125 529 L138 529 L150 528 L162 531 L175 530 L188 531 L200 529 L212 528 L225 522 L238 521 L250 520 L262 521 L275 519 L288 522 L300 523 L312 524 L325 526 L338 531 L350 532 L362 532 L375 534 L388 532 L400 532 L412 532 L425 536 L438 539 L450 544 L462 543 L475 545 L488 551 L500 553 L512 556 L525 556 L538 560 L550 566 L562 565 L575 567 L588 572 L600 576 L612 575 L625 576 L638 579 L650 581 L662 583 L675 582 L688 581 L700 582 L712 589 L725 597 L738 603 L750 606 L762 608 L775 610 L788 612 L800 616 L812 613 L825 607 L838 604 L850 599 L862 597 L875 592 L888 590 L900 587 L912 586 L925 586 L938 588 L950 588 L962 589 L975 587 L988 585 L1000 582 L1012 581 L1025 583 L1038 583 L1050 584 L1062 584 L1075 585 L1088 589 L1100 590 L1112 589 L1125 587 L1138 589 L1150 590 L1162 592 L1175 591 L1188 588 L1200 587 L1212 586 L1225 584 L1238 581 L1250 578 L1262 577 L1275 574 L1288 571 L1300 565 L1312 560 L1325 557 L1338 557 L1350 553 L1362 550 L1375 550 L1388 549 L1400 547 L1412 547 L1425 546 L1438 542 L1450 539 L1462 541 L1475 542 L1488 543 L1500 544 L1512 545 L1525 546 L1538 544 L1550 541 L1562 538 L1575 538 L1588 538 L1600 540 L1600 640 Z" fill="#5f837c" />
+                </g>
+                <g class="layer" data-depth="0.5">
+                    <path d="M0 640 L0 499 L12 499 L25 501 L38 501 L50 502 L62 500 L75 500 L88 498 L100 495 L112 496 L125 497 L138 501 L150 504 L162 505 L175 506 L188 505 L200 506 L212 504 L225 504 L238 505 L250 506 L262 507 L275 509 L288 511 L300 513 L312 512 L325 509 L338 507 L350 508 L362 510 L375 512 L388 512 L400 512 L412 510 L425 511 L438 510 L450 507 L462 508 L475 509 L488 507 L500 507 L512 503 L525 502 L538 502 L550 500 L562 499 L575 500 L588 499 L600 497 L612 496 L625 494 L638 493 L650 490 L662 488 L675 485 L688 482 L700 479 L712 480 L725 481 L738 481 L750 478 L762 476 L775 475 L788 474 L800 471 L812 470 L825 468 L838 467 L850 468 L862 469 L875 467 L888 465 L900 464 L912 463 L925 464 L938 464 L950 465 L962 463 L975 462 L988 461 L1000 462 L1012 464 L1025 465 L1038 465 L1050 466 L1062 465 L1075 465 L1088 467 L1100 468 L1112 467 L1125 465 L1138 464 L1150 462 L1162 463 L1175 463 L1188 465 L1200 464 L1212 462 L1225 458 L1238 458 L1250 457 L1262 455 L1275 454 L1288 450 L1300 449 L1312 445 L1325 442 L1338 441 L1350 439 L1362 440 L1375 438 L1388 437 L1400 436 L1412 434 L1425 433 L1438 431 L1450 432 L1462 430 L1475 428 L1488 428 L1500 429 L1512 425 L1525 423 L1538 417 L1550 412 L1562 410 L1575 406 L1588 407 L1600 405 L1600 640 Z" fill="#2d5148" />
+                </g>
+                <g class="layer" data-depth="0.7">
+                    <path d="M0 640 L0 550 L12 553 L25 553 L38 550 L50 549 L62 551 L75 549 L88 553 L100 556 L112 557 L125 556 L138 558 L150 559 L162 559 L175 560 L188 561 L200 558 L212 562 L225 561 L238 560 L250 562 L262 560 L275 559 L288 562 L300 562 L312 562 L325 560 L338 556 L350 553 L362 554 L375 556 L388 558 L400 555 L412 553 L425 554 L438 553 L450 555 L462 553 L475 550 L488 549 L500 549 L512 549 L525 545 L538 541 L550 538 L562 540 L575 537 L588 537 L600 538 L612 541 L625 540 L638 541 L650 540 L662 540 L675 537 L688 534 L700 534 L712 531 L725 531 L738 529 L750 530 L762 524 L775 520 L788 520 L800 518 L812 514 L825 514 L838 513 L850 515 L862 516 L875 516 L888 516 L900 518 L912 519 L925 522 L938 521 L950 522 L962 523 L975 521 L988 520 L1000 521 L1012 525 L1025 524 L1038 524 L1050 523 L1062 524 L1075 522 L1088 521 L1100 520 L1112 522 L1125 524 L1138 525 L1150 522 L1162 527 L1175 528 L1188 531 L1200 532 L1212 529 L1225 531 L1238 533 L1250 533 L1262 533 L1275 529 L1288 530 L1300 530 L1312 529 L1325 528 L1338 531 L1350 532 L1362 531 L1375 534 L1388 539 L1400 542 L1412 546 L1425 548 L1438 546 L1450 548 L1462 549 L1475 549 L1488 547 L1500 545 L1512 545 L1525 546 L1538 546 L1550 544 L1562 543 L1575 538 L1588 540 L1600 538 L1600 640 Z" fill="#173a32" />
+                    <path d="M0 640 L0 600 L0 607 L11 559 L23 607 L22 589 L35 536 L47 589 L42 610 L53 550 L64 610 L56 601 L65 558 L73 601 L70 595 L79 568 L87 595 L86 607 L94 554 L102 607 L97 588 L104 540 L112 588 L111 612 L120 578 L128 612 L127 601 L140 565 L153 601 L149 605 L162 571 L175 605 L174 597 L183 538 L192 597 L186 595 L193 564 L201 595 L199 596 L210 570 L221 596 L215 596 L224 540 L234 596 L230 611 L238 560 L245 611 L239 588 L251 535 L263 588 L261 588 L272 549 L282 588 L274 593 L287 560 L300 593 L297 596 L310 537 L322 596 L316 591 L328 546 L339 591 L337 589 L349 534 L361 589 L361 603 L370 573 L379 603 L378 601 L391 563 L403 601 L396 590 L404 552 L413 590 L407 592 L420 541 L433 592 L423 598 L433 536 L443 598 L437 599 L449 552 L461 599 L456 589 L468 561 L481 589 L476 606 L483 549 L491 606 L491 591 L503 542 L514 591 L509 595 L521 564 L533 595 L528 611 L540 549 L552 611 L547 599 L558 556 L570 599 L563 597 L571 557 L579 597 L579 600 L590 539 L600 600 L595 607 L603 578 L612 607 L611 607 L623 568 L634 607 L632 597 L643 547 L655 597 L652 606 L662 570 L672 606 L669 604 L682 567 L695 604 L690 594 L701 568 L711 594 L708 604 L720 561 L732 604 L730 606 L741 567 L752 606 L750 609 L762 570 L774 609 L771 600 L784 539 L797 600 L792 610 L804 579 L816 610 L811 606 L822 555 L834 606 L826 604 L837 550 L847 604 L842 603 L854 555 L866 603 L863 599 L871 572 L879 599 L877 603 L888 569 L899 603 L890 589 L899 546 L907 589 L901 593 L909 555 L918 593 L911 603 L921 560 L930 603 L927 588 L939 553 L952 588 L946 591 L955 555 L965 591 L963 603 L971 563 L978 603 L973 602 L982 556 L991 602 L990 608 L1000 552 L1009 608 L1007 602 L1015 563 L1022 602 L1020 603 L1032 542 L1045 603 L1039 591 L1046 532 L1053 591 L1050 603 L1058 555 L1066 603 L1065 593 L1075 554 L1084 593 L1079 611 L1088 550 L1098 611 L1097 612 L1105 564 L1114 612 L1111 612 L1119 571 L1128 612 L1125 591 L1135 555 L1145 591 L1142 607 L1150 565 L1159 607 L1158 595 L1168 568 L1178 595 L1178 594 L1186 540 L1195 594 L1189 603 L1198 541 L1206 603 L1203 606 L1213 557 L1224 606 L1216 601 L1225 547 L1234 601 L1229 599 L1240 562 L1250 599 L1245 589 L1255 536 L1266 589 L1259 609 L1272 567 L1284 609 L1280 598 L1291 572 L1303 598 L1299 600 L1310 548 L1321 600 L1320 608 L1329 569 L1339 608 L1333 590 L1345 553 L1357 590 L1355 595 L1365 544 L1374 595 L1373 599 L1380 541 L1388 599 L1385 592 L1394 548 L1403 592 L1400 594 L1408 538 L1415 594 L1414 589 L1425 534 L1436 589 L1434 605 L1447 544 L1460 605 L1450 603 L1458 547 L1466 603 L1466 595 L1474 543 L1482 595 L1481 598 L1492 567 L1503 598 L1495 591 L1503 542 L1510 591 L1506 602 L1514 573 L1521 602 L1520 598 L1527 541 L1535 598 L1531 611 L1541 563 L1551 611 L1546 592 L1557 564 L1568 592 L1565 601 L1577 557 L1590 601 L1586 594 L1596 559 L1607 594 L1600 600 L1600 640 Z" fill="#0b201c" />
+                </g>
+            </svg>
 
-        <section class="container my-5" id="listings" aria-labelledby="listingsHeading">
-            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
-                <div>
-                    <h2 class="fw-bold mb-1" id="listingsHeading">Explore places</h2>
-                    <p class="text-secondary mb-0" id="resultCount" aria-live="polite"></p>
+            <div class="wrap hero-content">
+                <p class="eyebrow hero-eyebrow">Himalayan treks · Himachal Pradesh</p>
+                <h1 class="hero-title" id="heroTitle">
+                    <span class="word" style="--i:0">Walk</span> <span class="word" style="--i:1">above</span>
+                    <span class="word" style="--i:2">the</span> <span class="word accent" style="--i:3">clouds.</span>
+                </h1>
+                <p class="hero-lede">Find your next trail by altitude, days and season, from a weekend ridge walk to
+                    a glacier crossing at 5,319&nbsp;m. Talk to hosts and guides directly, with no commission.</p>
+                <div class="hero-ctas">
+                    <a href="#treks" class="btn btn-signal btn-lg">Find your trek <i class="bi bi-arrow-down"
+                            aria-hidden="true"></i></a>
+                    <a href="#match" class="btn btn-glass btn-lg">Take the trek match</a>
                 </div>
-                <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <div class="input-group search-box">
-                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                        <input type="search" class="form-control" id="search" placeholder="Search places or cities"
-                            aria-label="Search places or cities">
+                <dl class="hero-stats">
+                    <div>
+                        <dt>Treks</dt>
+                        <dd><span class="count" data-to="12">12</span></dd>
                     </div>
-                    <button type="button" class="btn btn-primary js-near-me">
-                        <i class="bi bi-cursor-fill"></i> Near me
-                    </button>
-                </div>
+                    <div>
+                        <dt>Highest pass</dt>
+                        <dd><span class="count" data-to="5319">5,319</span> m</dd>
+                    </div>
+                    <div>
+                        <dt>Trail days</dt>
+                        <dd>1–<span class="count" data-to="11">11</span></dd>
+                    </div>
+                </dl>
             </div>
-
-            <div class="d-flex flex-wrap gap-2 mb-4" id="filters" role="group" aria-label="Filter by place"></div>
-
-            <p class="alert alert-warning d-none" id="locationMessage" role="status"></p>
-
-            <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-4" id="cards"></div>
-
-            <div class="text-center text-secondary py-5 d-none" id="emptyState">
-                <i class="bi bi-binoculars fs-1"></i>
-                <p class="mt-2 mb-3">No places match your search.</p>
-                <button type="button" class="btn btn-outline-primary" id="clearFilters">Clear filters</button>
-            </div>
-            <noscript>
-                <p class="alert alert-info">Turn on JavaScript to see the listings.</p>
-            </noscript>
+            <a href="#treks" class="scroll-cue" aria-label="Scroll to the treks"><span></span></a>
         </section>
 
-        <section class="container mb-5" id="list-your-service">
-            <div class="card p-4 p-md-5 text-center border-0 shadow-sm cta reveal">
-                <div class="card-body">
-                    <h2 class="card-title fw-bolder fs-2">List your tourism services for free</h2>
-                    <p class="card-text mt-4 fw-bold fs-5">Thrill tourism is an online platform that enables tourists to
-                        directly connect with hosts, without any commission fees.</p>
-                    <a href="#contact" class="btn btn-primary btn-lg mt-3">Publish your ad for free</a>
+        <!-- Trek finder -->
+        <section class="section" id="treks" aria-labelledby="treksTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Trek finder</p>
+                    <h2 id="treksTitle">Choose your trail</h2>
+                    <p class="section-lede">Filter by how hard, how long and when you want to go. Click a trek for
+                        its route, season and packing list.</p>
                 </div>
+
+                <form class="finder" id="finder" role="search" aria-label="Filter treks">
+                    <div class="field field-search">
+                        <label for="search">Search</label>
+                        <div class="input-icon">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                            <input type="search" id="search" placeholder="Trek, valley or village" autocomplete="off">
+                        </div>
+                    </div>
+                    <fieldset class="field">
+                        <legend>Difficulty</legend>
+                        <div class="segmented" id="difficulty">
+                            <label><input type="radio" name="difficulty" value="all" checked><span>All</span></label>
+                            <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+                            <label><input type="radio" name="difficulty" value="moderate"><span>Moderate</span></label>
+                            <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="field">
+                        <label for="maxDays">Up to <output id="maxDaysOut" for="maxDays">11</output> days</label>
+                        <input type="range" id="maxDays" min="1" max="11" value="11" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="month">Month</label>
+                        <select id="month">
+                            <option value="0">Any month</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="region">Region</label>
+                        <select id="region">
+                            <option value="all">All regions</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="sort">Sort by</label>
+                        <select id="sort">
+                            <option value="alt-desc">Highest first</option>
+                            <option value="alt-asc">Lowest first</option>
+                            <option value="days-asc">Shortest first</option>
+                            <option value="name">Name</option>
+                            <option value="distance" disabled>Nearest first (use Near me)</option>
+                        </select>
+                    </div>
+                </form>
+
+                <div class="finder-bar">
+                    <p id="resultCount" aria-live="polite"></p>
+                    <div class="finder-bar-actions">
+                        <button type="button" class="chip" id="savedOnly" aria-pressed="false">
+                            <i class="bi bi-heart" aria-hidden="true"></i> Saved <span id="savedCount">0</span>
+                        </button>
+                        <button type="button" class="chip" id="resetFilters">
+                            <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <p class="notice" id="locationMessage" role="status" hidden></p>
+
+                <div class="trek-grid" id="trekGrid"></div>
+
+                <div class="empty" id="emptyState" hidden>
+                    <i class="bi bi-signpost-split" aria-hidden="true"></i>
+                    <p>No trek matches those filters.</p>
+                    <button type="button" class="btn btn-ghost" id="emptyReset">Reset filters</button>
+                </div>
+                <noscript>
+                    <p class="notice">Turn on JavaScript to browse the treks.</p>
+                </noscript>
+            </div>
+        </section>
+
+        <!-- Altitude chart -->
+        <section class="section section-dark" id="altitude" aria-labelledby="altitudeTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Altitude</p>
+                    <h2 id="altitudeTitle">How high does each trail go?</h2>
+                    <p class="section-lede">Each peak is a trek's highest point. Above about 2,500 m some people get
+                        altitude sickness, so plan rest days and go up slowly.</p>
+                </div>
+                <div class="chart-wrap">
+                    <svg class="alt-chart" id="altChart" role="img" aria-labelledby="altChartTitle"></svg>
+                    <div class="chart-tip" id="chartTip" hidden></div>
+                </div>
+                <p class="chart-note">Heights are approximate. Tap a peak to open that trek.</p>
+            </div>
+        </section>
+
+        <!-- Season planner -->
+        <section class="section" id="seasons" aria-labelledby="seasonsTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Season planner</p>
+                    <h2 id="seasonsTitle">When can you go?</h2>
+                    <p class="section-lede">Pick a month to see which trails are usually open.</p>
+                </div>
+                <div class="months" id="months" role="tablist" aria-label="Months"></div>
+                <div class="season-panel" id="seasonPanel" role="tabpanel" aria-live="polite">
+                    <p class="season-note" id="seasonNote"></p>
+                    <ul class="season-list" id="seasonList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trek match quiz -->
+        <section class="section section-mist" id="match" aria-labelledby="matchTitle">
+            <div class="wrap match-wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Trek match</p>
+                    <h2 id="matchTitle">Not sure where to start?</h2>
+                    <p class="section-lede">Answer three questions and we'll suggest a trail.</p>
+                </div>
+                <div class="quiz" id="quiz">
+                    <div class="quiz-progress" aria-hidden="true"><span id="quizBar"></span></div>
+                    <div class="quiz-stage" id="quizStage" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trail notes -->
+        <section class="section" id="notes" aria-labelledby="notesTitle">
+            <div class="wrap notes-wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Trail notes</p>
+                    <h2 id="notesTitle">Before you set off</h2>
+                    <p class="section-lede">General advice for Himalayan trails. Always check local conditions with
+                        your guide or homestay host.</p>
+                </div>
+                <div class="notes">
+                    <details class="note" open>
+                        <summary><i class="bi bi-lungs" aria-hidden="true"></i> Altitude sickness</summary>
+                        <p>Above about 2,500 m, go up slowly and drink plenty of water. Headache, nausea, dizziness
+                            and unusual tiredness are early signs. If they get worse, stop climbing and go down.
+                            Don't push on to the pass.</p>
+                    </details>
+                    <details class="note">
+                        <summary><i class="bi bi-cloud-rain-heavy" aria-hidden="true"></i> Weather and monsoon
+                        </summary>
+                        <p>July and August bring heavy rain and landslides to most of Himachal. Rain-shadow routes
+                            such as Hampta Pass and Pin Parvati are the usual monsoon choices. Start early in the
+                            day, since afternoons often bring cloud and storms.</p>
+                    </details>
+                    <details class="note">
+                        <summary><i class="bi bi-backpack" aria-hidden="true"></i> What to pack</summary>
+                        <p>Layers, not one heavy jacket: a base layer, a fleece, a down or synthetic jacket and a
+                            rain shell. Add broken-in boots, a headlamp, sunglasses, sunscreen, a water filter or
+                            tablets, and a small first-aid kit. Each trek has a checklist you can tick off.</p>
+                    </details>
+                    <details class="note">
+                        <summary><i class="bi bi-recycle" aria-hidden="true"></i> Leave no trace</summary>
+                        <p>Carry all your rubbish back down, including wrappers and bottles. Use existing campsites,
+                            keep soap out of streams and lakes, and respect village temples and grazing land.</p>
+                    </details>
+                    <details class="note">
+                        <summary><i class="bi bi-person-badge" aria-hidden="true"></i> Guides and permits</summary>
+                        <p>For high passes and glacier crossings, go with a registered local guide. Some areas,
+                            such as national parks and the higher passes, need forest department permits, so check
+                            before you go.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map -->
+        <section class="section section-mist" id="map" aria-labelledby="mapTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <p class="eyebrow">Map</p>
+                    <h2 id="mapTitle">Where the trails start</h2>
+                    <p class="section-lede" id="mapCaption" aria-live="polite">Pick a trek to see its trailhead.</p>
+                </div>
+                <div class="map-layout">
+                    <div class="map-frame">
+                        <iframe id="mapFrame" title="Map of the selected trek"
+                            src="https://maps.google.com/maps?q=Himachal%20Pradesh&amp;z=7&amp;output=embed"
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <ul class="map-list" id="mapList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hosts -->
+        <section class="host" id="host" aria-labelledby="hostTitle">
+            <div class="wrap host-inner">
+                <p class="eyebrow">For hosts and guides</p>
+                <h2 id="hostTitle">List your trek services for free</h2>
+                <p>Thrill Tourism lets trekkers contact homestays, guides and porters directly, with no commission
+                    fees.</p>
+                <a href="#contact" class="btn btn-signal btn-lg">Publish your listing for free</a>
             </div>
         </section>
     </main>
 
-    <footer class="bg-white pt-5 pb-4" id="contact">
-        <div class="container d-flex flex-wrap justify-content-between gap-2">
-            <p class="mb-0">2023 <i class="bi bi-c-circle"></i> thrilltourism.com | Privacy Policy | Terms and
-                Conditions | Pricing</p>
-            <p class="text-danger mb-0">Beta version</p>
+    <footer class="site-footer" id="contact">
+        <div class="wrap footer-inner">
+            <p>© 2023 thrilltourism.com · Privacy Policy · Terms and Conditions · Pricing</p>
+            <p class="beta">Beta version</p>
         </div>
     </footer>
 
-    <div class="modal fade" id="placeModal" tabindex="-1" aria-labelledby="placeModalTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content overflow-hidden">
-                <img src="" alt="" class="modal-img" id="placeModalImg">
-                <div class="modal-header border-0 pb-0">
-                    <div>
-                        <span class="badge text-bg-primary" id="placeModalCategory"></span>
-                        <h2 class="modal-title fs-4 fw-bold mt-2" id="placeModalTitle"></h2>
-                        <p class="text-secondary mb-0"><i class="bi bi-geo-alt"></i> <span id="placeModalLocation"></span></p>
-                    </div>
-                    <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p id="placeModalText" class="mb-0"></p>
-                </div>
-                <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-outline-danger" id="placeModalFav"></button>
-                    <a class="btn btn-outline-secondary" id="placeModalDirections" target="_blank" rel="noopener">
-                        <i class="bi bi-box-arrow-up-right"></i> Open in Google Maps
-                    </a>
-                    <button type="button" class="btn btn-primary" id="placeModalMap">
-                        <i class="bi bi-map"></i> Show on map
-                    </button>
-                </div>
+    <!-- Altimeter: altitude climbs as you scroll -->
+    <div class="altimeter" id="altimeter" aria-hidden="true">
+        <i class="bi bi-triangle-fill"></i>
+        <span id="altimeterValue">1,000</span> m
+    </div>
+
+    <dialog class="trek-dialog" id="trekDialog" aria-labelledby="dlgTitle">
+        <div class="dlg-art" id="dlgArt"></div>
+        <button type="button" class="dlg-close" id="dlgClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+        <div class="dlg-body">
+            <div class="dlg-head">
+                <span class="pill" id="dlgDifficulty"></span>
+                <h2 id="dlgTitle"></h2>
+                <p class="dlg-region"><i class="bi bi-geo-alt" aria-hidden="true"></i> <span id="dlgRegion"></span>
+                </p>
+            </div>
+            <dl class="dlg-stats" id="dlgStats"></dl>
+            <p class="dlg-summary" id="dlgSummary"></p>
+            <p class="notice notice-alt" id="dlgAms" hidden></p>
+
+            <h3>Route</h3>
+            <ol class="route" id="dlgRoute"></ol>
+
+            <h3>Best months</h3>
+            <div class="season-strip season-strip-lg" id="dlgSeason"></div>
+
+            <h3>Packing checklist <span class="pack-count" id="packCount"></span></h3>
+            <div class="pack-bar" aria-hidden="true"><span id="packBar"></span></div>
+            <ul class="pack" id="dlgPack"></ul>
+
+            <div class="dlg-actions">
+                <button type="button" class="btn btn-ghost" id="dlgFav"></button>
+                <a class="btn btn-ghost" id="dlgDirections" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open in Google Maps
+                </a>
+                <button type="button" class="btn btn-signal" id="dlgMap">
+                    <i class="bi bi-map" aria-hidden="true"></i> Show on map
+                </button>
             </div>
         </div>
-    </div>
+    </dialog>
 </body>
 
 </html>

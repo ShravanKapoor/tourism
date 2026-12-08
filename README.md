@@ -1,26 +1,30 @@
 # Thrill Tourism
 
-A static landing page for Thrill Tourism, a platform where tourists can contact hosts directly with no commission fees. The page is built with HTML and Bootstrap 5.
+Thrill Tourism helps trekkers find Himalayan trails in Himachal Pradesh and contact local hosts and guides directly, with no commission fees. It is plain HTML, CSS and JavaScript, with no build step.
 
-Status: beta / prototype. Everything runs in the browser; there is no backend yet.
+Status: beta. Everything runs in the browser; there is no backend yet.
 
 ## Features
 
-- Listing cards built from data in `script.js` (edit the `PLACES` list to add or change a place)
-- Live search and filter chips by city
-- Save favourites with the heart button (remembered in the visitor's browser)
-- Click a card for a details popup with "Show on map" and "Open in Google Maps"
-- Click a card's location to move the map there
-- "Near me" uses the visitor's location to sort places by distance (needs https or localhost)
-- Hover and scroll animations, turned off for visitors who prefer reduced motion
+- Hero with a layered mountain scene that moves with scrolling and the pointer
+- Trek finder: search, difficulty, number of days, month, region, sorting and saved favourites
+- Altitude chart comparing every trek's high point against the 2,500 m altitude-sickness line
+- Season planner showing which treks are usually open in each month
+- Trek match: three questions that suggest a trek
+- Trek details: route, best months, altitude advice and a packing checklist that remembers what you've ticked
+- Map of each trailhead, and "Near me" to sort treks by distance (needs https or localhost)
+- Trail notes on altitude sickness, weather, packing, leave-no-trace and permits
+- Animations use [Motion](https://motion.dev) and turn off for visitors who prefer reduced motion
+
+Trek facts (altitudes, distances, days, seasons) are approximate. Edit the `TREKS` list at the top of `Thrill Tourism/script.js` to add or change a trek; every section updates from it.
 
 ## Structure
 
 - `Thrill Tourism/index.html`: the landing page
-- `Thrill Tourism/style.css`: custom styles (cards, animations, map)
-- `Thrill Tourism/script.js`: listing data and all interactive behaviour
+- `Thrill Tourism/style.css`: all styles
+- `Thrill Tourism/script.js`: trek data and all interactive behaviour
 - `Thrill Tourism/image.jpg`: logo
-- `Thrill Tourism/images/`: photos used on the listing cards (Unsplash)
+- `Thrill Tourism/images/`: photo used behind the hosts section (Unsplash). Trek cards draw their own mountain artwork.
 - `index.html`: redirects to the landing page, so the site also works from the repo root (for example on GitHub Pages)
 
 ## Run locally
