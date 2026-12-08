@@ -5,7 +5,7 @@
    - Map tiles and the weather forecast always come from the network.
    VERSION is rewritten by tools/build-trek-pages.mjs whenever the app files change. */
 
-const VERSION = 'tt-5b79a2df36';
+const VERSION = 'tt-ea3ccd7ef0';
 const CORE = `core-${VERSION}`;
 const PAGES = 'tt-pages';
 const LIBS = 'tt-libs';
